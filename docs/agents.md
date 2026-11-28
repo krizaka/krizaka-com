@@ -343,7 +343,7 @@
   **product** (`product=` by commercial id: `verikora`, `folioviv`, `sovkora`, `kridoc`, `blocks`), so each received message says what it is: the e-mail
   subject is `[support · Verikora] <name>` and the body has `Kind:` and `Product:` (`contactSubject`, `lib/contact.ts`). `contactHref(source, kind?, product?)`
   builds `/contact?topic=support&product=verikora&source=<slug>`. Old links keep working through `lib/contact-kinds.ts` (`topic=<old-name>`, `topic=enterprise`,
-  `product=<old-name>`…). The one exception here is the privacy officer's line on the privacy page (Quebec Law 25); `tests/no-public-email.test.mjs` guards it.
+  `product=<old-name>`…). No exception: the privacy officer's address (Quebec Law 25) is assembled from parts (`lib/privacy-officer.ts`) and shown only after a reader's click (`app/components/PrivacyOfficer.tsx`); without JavaScript the line links the form with the `privacy` kind. `tests/no-public-email.test.mjs`, `tests/build-no-address.test.mjs` and `scripts/check-privacy-officer.mjs` guard it.
 - **Environment variables are named by bounded context** (krizaka/.github#46): `<CONTEXT>_<THING>` with CONTEXT one of
   `APP_` `DATABASE_` `AUTH_` `MEDIA_` `MAIL_` `PUSH_` `PAYMENTS_` `REALTIME_` `ABUSE_` `OBSERVABILITY_` `AI_` `OPERATOR_` —
   never a product (`SOVKORA_…`) nor a vendor (`BUNNY_…`, `MAILGUN_…`): a vendor is a value (`MAIL_PROVIDER=mailgun`);
