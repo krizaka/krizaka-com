@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage as LegalTemplate } from "@krizaka/ui/legal-page";
+import PrivacyOfficer from "./PrivacyOfficer";
 import SiteBar from "./SiteBar";
 import { format, getDictionary } from "@/lib/i18n";
 import { buildAlternates, shareMetadata } from "@/lib/seo";
@@ -45,7 +46,13 @@ export default function LegalPage({ locale, page }: Readonly<{ locale: string; p
           // A section may name its anchor (`/privacy#accounts`, linked from blog.krizaka.com); the others are numbered.
           id: "id" in section && typeof section.id === "string" ? section.id : `section-${i + 1}`,
           title: section.title,
-          children: section.paragraphs.map((p) => <p key={p}>{format(p, COMPANY)}</p>),
+          children: [
+            ...section.paragraphs.map((p) => <p key={p}>{format(p, COMPANY)}</p>),
+            // The privacy officer's address is revealed by a click, never written in the HTML (lib/privacy-officer.ts).
+            ...(page === "privacy" && "id" in section && section.id === "privacy-officer"
+              ? [<PrivacyOfficer key="officer" />]
+              : []),
+          ],
         }))}
       />
     </main>

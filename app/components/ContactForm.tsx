@@ -6,7 +6,16 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CheckIcon, ChatIcon, FlagIcon, ForwardIcon, PlayIcon, UsersIcon, WarningIcon } from "@krizaka/icons";
+import {
+  CheckIcon,
+  ChatIcon,
+  FlagIcon,
+  ForwardIcon,
+  PlayIcon,
+  ShieldIcon,
+  UsersIcon,
+  WarningIcon,
+} from "@krizaka/icons";
 import { useI18n } from "./I18nProvider";
 import { presetFromQuery } from "@/lib/contact-products";
 import { format } from "@krizaka/i18n";
@@ -58,7 +67,13 @@ function verifyErrorText(errors: Record<string, string>, error: string | undefin
   return format(byCode[error ?? ""] ?? errors.other, { left: String(left ?? 0) });
 }
 
-const KIND_ICON = { support: ChatIcon, business: UsersIcon, demo: PlayIcon, other: FlagIcon } as const;
+const KIND_ICON = {
+  support: ChatIcon,
+  business: UsersIcon,
+  demo: PlayIcon,
+  privacy: ShieldIcon,
+  other: FlagIcon,
+} as const;
 
 /** Every link to this page carries ?source=<page>, and ?topic=<kind>&product=<product> when the page knows them: both are
     pre-selected from it — Support and Verikora from Verikora's footer, the building blocks from open source — and nothing is

@@ -685,6 +685,7 @@
         "support": "Support",
         "business": "Affaires",
         "demo": "Démo",
+        "privacy": "Vie privée",
         "other": "Autre chose"
       },
       "products": {
@@ -700,6 +701,7 @@
         "support": "Un produit que vous utilisez ou essayez : une question, un problème, quelque chose qui ne marche pas",
         "demo": "Voir Verikora à l'œuvre, avec quelqu'un de l'équipe",
         "business": "Modules sur mesure, adoption d'une IA souveraine, maintenance, intégration, revente ou partenariat de recherche",
+        "privacy": "Accéder à vos renseignements, les corriger ou les supprimer, retirer un consentement, déposer une plainte (Loi 25)",
         "other": "Presse, carrières, une question pour l'équipe"
       },
       "timeline": "Pour quand ?",
@@ -713,6 +715,7 @@
         "support": "Quel produit et où (page, étape), ce que vous attendiez, ce qui s'est passé…",
         "demo": "Votre situation en quelques mots, et à quel moment vous êtes disponible pour la démo…",
         "business": "Votre entreprise, ce que vous voulez construire ou adopter, où cela doit tourner (vos serveurs, le Canada) et pour quand…",
+        "privacy": "Ce que vous demandez (accès, correction, suppression, retrait de consentement, plainte) et l’adresse utilisée…",
         "other": "Comment pouvons-nous vous aider ?"
       },
       "counter": "{count} / {max}",
@@ -1235,6 +1238,11 @@
       "updated": "Dernière mise à jour : 5 novembre 2026",
       "toc": "Sur cette page",
       "privacy": {
+        "officer": {
+          "reveal": "Afficher l’adresse",
+          "revealed": "Adresse du responsable",
+          "form": "Ou écrire par le formulaire de contact"
+        },
         "metaTitle": "Politique de confidentialité — Krizaka",
         "metaDescription": "Ce que krizaka.com collecte (le formulaire de contact seulement), pourquoi, où cela va, qui le traite, et vos droits selon la Loi 25 du Québec, la LPRPDE et le RGPD.",
         "title": "Politique de confidentialité",
@@ -1253,8 +1261,8 @@
             "title": "Responsable de la protection des renseignements personnels",
             "paragraphs": [
               "En vertu de la Loi 25 du Québec, la personne responsable de la protection des renseignements personnels est publiée ici.",
-              "Responsable de la protection des renseignements personnels : le président de Technologies Krizaka Inc. — confidentialite@krizaka.com",
-              "Écrivez à cette adresse pour accéder à vos renseignements, les corriger ou les supprimer, retirer un consentement ou déposer une plainte ; nous répondons dans un délai de 30 jours."
+              "Responsable de la protection des renseignements personnels : le président de Technologies Krizaka Inc.",
+              "Écrivez au responsable pour accéder à vos renseignements, les corriger ou les supprimer, retirer un consentement ou déposer une plainte ; nous répondons dans un délai de 30 jours."
             ]
           },
           {

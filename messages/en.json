@@ -685,6 +685,7 @@
         "support": "Support",
         "business": "Business",
         "demo": "Demo",
+        "privacy": "Privacy",
         "other": "Something else"
       },
       "products": {
@@ -700,6 +701,7 @@
         "support": "A product you use or are trying: a question, a problem, something that does not work",
         "demo": "See Verikora at work, with someone from the team",
         "business": "Custom modules, sovereign AI adoption, maintenance, integration, reseller or research partnership",
+        "privacy": "Access, correct or delete your information, withdraw a consent, file a complaint (Law 25)",
         "other": "Press, careers, a question for the team"
       },
       "timeline": "When do you need it?",
@@ -713,6 +715,7 @@
         "support": "Which product and where (page, step), what you expected, what happened…",
         "demo": "Your situation in a few words, and when you are free for the demo…",
         "business": "Your company, what you want built or adopted, where it must run (your servers, Canada) and when…",
+        "privacy": "What you ask for (access, correction, deletion, withdrawal of consent, complaint) and the address you used…",
         "other": "How can we help?"
       },
       "counter": "{count} / {max}",
@@ -1235,6 +1238,11 @@
       "updated": "Last updated: November 5, 2026",
       "toc": "On this page",
       "privacy": {
+        "officer": {
+          "reveal": "Show the address",
+          "revealed": "Address of the privacy officer",
+          "form": "Or write through the contact form"
+        },
         "metaTitle": "Privacy Policy — Krizaka",
         "metaDescription": "What krizaka.com collects (the contact form only), why, where it goes, who processes it, and your rights under Québec's Law 25, PIPEDA and the GDPR.",
         "title": "Privacy Policy",
@@ -1253,8 +1261,8 @@
             "title": "Privacy officer",
             "paragraphs": [
               "Under Québec’s Law 25, the person in charge of the protection of personal information is published here.",
-              "Person in charge of the protection of personal information: the president of Technologies Krizaka Inc. — confidentialite@krizaka.com",
-              "Write to this address to access, correct or delete your information, withdraw a consent or file a complaint; we answer within 30 days."
+              "Person in charge of the protection of personal information: the president of Technologies Krizaka Inc.",
+              "Write to the privacy officer to access, correct or delete your information, withdraw a consent or file a complaint; we answer within 30 days."
             ]
           },
           {
