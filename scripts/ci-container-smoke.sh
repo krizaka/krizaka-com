@@ -55,3 +55,5 @@ node scripts/check-figures.mjs --base http://localhost:3000
 node scripts/check-arrival.mjs --base http://localhost:3000
 # « Le cadre » in a real browser: no ring on a heading focused by script, the ring for the keyboard on a control
 node scripts/check-focus-ring.mjs
+# The privacy officer's address is not in the HTML; a click (keyboard) reveals it; the contact form is the no-JS fallback (#5222).
+node scripts/check-privacy-officer.mjs --base http://localhost:3000
