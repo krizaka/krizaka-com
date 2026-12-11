@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.47.1](https://github.com/krizaka/krizaka-com/compare/v0.47.0...v0.47.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **copy:** the Krizaka Agents stamp says in-house and proprietary ([#843](https://github.com/krizaka/krizaka-com/issues/843)) ([ddcb2a5](https://github.com/krizaka/krizaka-com/commit/ddcb2a58d1a4a7d129154ab110dbf85f68db19bd))
+
 ## [0.47.0](https://github.com/krizaka/krizaka-com/compare/v0.46.1...v0.47.0) (2026-12-03)
 
 
