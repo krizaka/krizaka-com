@@ -9,6 +9,7 @@
 import { tool } from "./check-showcase-media.mjs";
 import { baseFromArgv, report } from "./site-pages.mjs";
 import { audioTracksOf, soundControlProblems } from "./sound-control-lib.mjs";
+import { mediaSettled } from "./page-settle.mjs";
 
 // The player's sound control, in both languages (messages site.story.world.labels.mute / unmute / volume).
 const SOUND_LABEL = /^(mute|unmute|volume|sound|son|couper le son|activer le son|rétablir le son)\b/i;
@@ -63,7 +64,7 @@ async function videosOf(browser, base, path) {
       await new Promise((resolve) => setTimeout(resolve, 200));
     }
   });
-  await page.waitForTimeout(2000);
+  await mediaSettled(page);
   const found = await page.evaluate(readVideos, SOUND_LABEL.source);
   await context.close();
   return found.filter((v) => v.file).map((v) => ({ page: path, ...v, audioTracks: tracksOf(v.file) }));

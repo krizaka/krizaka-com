@@ -8,14 +8,18 @@
 
 import { baseFromArgv, report } from "./site-pages.mjs";
 import { emptySnapshot, homeMediaProblems } from "./home-media-lib.mjs";
+import { mediaSettled } from "./page-settle.mjs";
 
 const SIZES = [
   { width: 360, height: 800 },
   { width: 1440, height: 900 },
 ];
 const LOCALES = ["fr", "en"];
-// @fixed: how long the page settles after its last scroll, long enough for any timer or lazy mount to show itself.
-const SETTLE_MS = 2500;
+// @fixed: how long the home is watched after it settled, long enough for any timer or lazy mount to show itself.
+const WATCH_MS = 2500;
+
+/** Runs in the page: what the home must never mount (a video, a carousel); null while it stays still. */
+const forbiddenMedia = () => document.querySelector('video, [aria-roledescription="carousel"]');
 
 /** The home's media, after the page is loaded and scrolled to its end. */
 async function snapshotOf(page, base, locale) {
@@ -33,7 +37,14 @@ async function snapshotOf(page, base, locale) {
     }
     window.scrollTo(0, document.body.scrollHeight);
   });
-  await page.waitForTimeout(SETTLE_MS);
+  await mediaSettled(page);
+  // Watch the settled home for the window a timer or a lazy mount would use: it ends early when one shows itself, and
+  // the snapshot below reports it; a window that passes with nothing mounted is the expected case.
+  await page.waitForFunction(forbiddenMedia, undefined, { timeout: WATCH_MS }).catch((error) => {
+    if (error?.name !== "TimeoutError") {
+      throw error;
+    }
+  });
   const dom = await page.evaluate(() => ({
     videos: document.querySelectorAll("video").length,
     carousels: document.querySelectorAll('[aria-roledescription="carousel"], section[aria-roledescription]').length,

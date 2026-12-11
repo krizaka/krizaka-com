@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { A11yCollector, auditPage, finish } from "@krizaka/a11y-audit";
 
 import { cases } from "./overflow-lib.mjs";
+import { settled } from "./page-settle.mjs";
 import { baseFromArgv, visitPages } from "./site-pages.mjs";
 
 export const WIDTHS = [390, 1440];
@@ -30,8 +31,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const routes = routesOf(await fetch(`${base}/sitemap.xml`).then((r) => r.text()));
   const a11y = new A11yCollector("krizaka-com");
   await visitPages(base, cases(routes, WIDTHS, THEMES), async (page, c) => {
-    await page.evaluate(() => document.fonts.ready);
-    await page.waitForTimeout(500);
+    await settled(page);
     a11y.add({ route: c.path, theme: c.theme }, await auditPage(page));
     return [];
   });

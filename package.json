@@ -43,7 +43,7 @@
     "@krizaka/time": "^0.2.0",
     "@krizaka/tokens": "^5.10.0",
     "@krizaka/ui": "^5.10.0",
-    "@krizaka/visits": "^0.2.0",
+    "@krizaka/visits": "^0.1.0",
     "next": "^16.4.6",
     "pg": "^8.23.1",
     "react": "19.3.1",
