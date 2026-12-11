@@ -279,7 +279,7 @@
         },
         "howWeBuild": {
           "line": "How we build our products: AI agents write the changes, automatic checks verify them, a person accepts or refuses them.",
-          "status": "Built for ourselves · not for sale for now",
+          "status": "In-house tool · proprietary",
           "works": "Works with Claude Code",
           "chaptersLabel": "The story, in the blog",
           "visitSite": "See the site",

@@ -115,8 +115,8 @@ function ProductRow({
 }
 
 /** Krizaka Agents (krizaka-internal#4183; the « How we build » row of #4111 folded in): the last row, after the offers. Same row
- *  style as a product, no price and no buy wording: its mark-less head, the state in words (« Built for ourselves · not for
- *  sale for now »), the line for everyone, « Works with Claude Code » as text, its site, « Write to us » (the contact form
+ *  style as a product, no price and no buy wording: its mark-less head, the state in words (« In-house tool · proprietary »)
+ *  the line for everyone, « Works with Claude Code » as text, its site, « Write to us » (the contact form
  *  with the topic preselected) and its blog chapters. */
 function AgentsRow({ t, locale }: Readonly<{ t: TranslationDictionary; locale: string }>) {
   const h = t.site.home.products.howWeBuild;
