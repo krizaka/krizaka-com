@@ -473,13 +473,13 @@ test("Krizaka Agents is the last row of the products: no price, no buy wording, 
   );
   const exact = {
     en: {
-      status: "Built for ourselves · not for sale for now",
+      status: "In-house tool · proprietary",
       works: "Works with Claude Code",
       writeToUs: "Write to us",
       line: "How we build our products: AI agents write the changes, automatic checks verify them, a person accepts or refuses them.",
     },
     fr: {
-      status: "Développé pour nous · pas à vendre pour l'instant",
+      status: "Outil interne · propriétaire",
       works: "Fonctionne avec Claude Code",
       writeToUs: "Nous écrire",
       line: "La façon dont nous construisons nos produits : des agents IA écrivent les changements, des contrôles les vérifient, une personne les accepte ou les refuse.",

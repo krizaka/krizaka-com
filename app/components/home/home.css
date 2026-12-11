@@ -280,7 +280,7 @@ html[data-intro="play"] .kz-intro-sweep {
   gap: 8px 14px;
 }
 .kz-row-head .kz-stamp {
-  /* a long status (« Développé pour nous · pas à vendre pour l'instant ») wraps instead of overflowing at 360 px */
+  /* a long status (« Outil interne · propriétaire ») wraps instead of overflowing at 360 px */
   white-space: normal;
   flex-shrink: 1;
   min-width: 0;
