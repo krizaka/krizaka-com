@@ -10,10 +10,11 @@
 import { START_PATHS } from "../lib/docs-start.ts";
 import { expectedRows, hubCases, hubProblems } from "./docs-hub-lib.mjs";
 import { frameProblem, overflowProblem } from "./overflow-lib.mjs";
+import { settled } from "./page-settle.mjs";
 import { baseFromArgv, report, visitPages } from "./site-pages.mjs";
 
 const problems = await visitPages(baseFromArgv(), hubCases(), async (page, c) => {
-  await page.waitForTimeout(800);
+  await settled(page);
   const seen = await page.evaluate(() => {
     const name = (el) =>
       el.tagName.toLowerCase() +

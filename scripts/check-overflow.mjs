@@ -5,13 +5,14 @@
    Exits 1 with one line per page, width and theme that scrolls sideways, naming the elements that pass the edge. */
 
 import { cases, edgeCulprits, FRAMED, frameProblem, overflowProblem, readingProblem } from "./overflow-lib.mjs";
+import { settled } from "./page-settle.mjs";
 import { baseFromArgv, report, visitPages } from "./site-pages.mjs";
 
 // `--only /films/` keeps the pages whose path contains it (the fast loop on one family of pages).
 const only = process.argv.includes("--only") ? process.argv[process.argv.indexOf("--only") + 1] : "";
 const all = cases().filter((c) => c.path.includes(only));
 const problems = await visitPages(baseFromArgv(), all, async (page, c) => {
-  await page.waitForTimeout(1500);
+  await settled(page);
   const { scrollWidth, width, items } = await page.evaluate(() => {
     const w = document.documentElement.clientWidth;
     // Walks up to the first ancestor that scrolls sideways or hides its content (clip rect / clip-path, the sr-only pattern).

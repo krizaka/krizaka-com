@@ -5,6 +5,7 @@
    Exits 1 with one line per arrival that does not behave. */
 
 import { PAGES, VIEWPORTS, arrivalProblems, footerProblems, isAnchor } from "./arrival-lib.mjs";
+import { settled } from "./page-settle.mjs";
 
 const i = process.argv.indexOf("--base");
 const base = (i > 0 ? process.argv[i + 1] : "http://localhost:3000").replace(/\/$/, "");
@@ -48,7 +49,7 @@ try {
       for (const link of links) {
         await page.goto(base + from, { waitUntil: "load", timeout: 60_000 });
         await toBottom(page);
-        await page.waitForTimeout(400);
+        await settled(page);
         const c = { vp: vp.name, from, ...link };
         const target = new URL(link.href, base);
         if (
@@ -68,7 +69,7 @@ try {
               target.pathname,
               { timeout: 30_000 },
             );
-          await page.waitForTimeout(1500);
+          await settled(page); // the focus and any scroll to the anchor have landed
           const r = await page.evaluate(
             ({ hash }) => {
               const h1 = document.querySelector("h1");
