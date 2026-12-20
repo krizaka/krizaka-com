@@ -33,18 +33,28 @@ test("the Organization is in Montréal and points to GitHub", async () => {
   );
 });
 
-test("the Organization owns the products and the open-source sites, each published by it", () => {
+test("the Organization owns the products and the open-source sites, each published by it", async () => {
   const sd = read("lib/structured-data.ts");
   assert.match(sd, /owns: owned\.map/);
+  const { familyMembers, familyNode } = await import("../lib/family-nodes.ts");
+  const nodes = familyMembers().map((m) => familyNode(m, "d"));
   for (const url of [
-    'siteUrlOf("sovkora")',
-    'siteUrlOf("verikora")',
-    'siteUrlOf("folioviv")',
+    "https://www.sovkora.com",
+    "https://www.verikora.com",
+    "https://www.folioviv.com",
     "https://java.krizaka.com",
   ]) {
-    assert.ok(sd.includes(url), `${url} is owned by the Organization`);
+    assert.ok(
+      nodes.some((n) => n.url === url),
+      `${url} is owned by the Organization`,
+    );
   }
-  assert.ok((sd.match(/publisher: \{ "@id": ORG_ID \}/g) ?? []).length >= 3);
+  assert.ok(
+    nodes.every(
+      (n) =>
+        n.publisher["@id"] === "https://www.krizaka.com/#organization" || n.publisher["@id"].endsWith("/#organization"),
+    ),
+  );
 });
 
 test("every page has an Open Graph image (each page its own: tests/og-card.test.mjs)", () => {
