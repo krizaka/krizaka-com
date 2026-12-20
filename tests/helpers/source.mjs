@@ -1,5 +1,6 @@
 // Layout-free reading of the site's sources (krizaka/.github#427): tests ask the TypeScript AST or the CSS tree, never a
 // regex over the text, so Prettier (or any editor) can lay the code out as it likes without breaking a test.
+import { org } from "@krizaka/org";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
 import postcss from "postcss";
@@ -185,8 +186,11 @@ export const templates = (file) =>
     ),
   );
 
-/** The products of lib/products.ts, read from the AST. */
-export const PRODUCT_RECORDS = () => records("lib/products.ts", "PRODUCTS");
+/** The products of lib/products.ts: the org's public products (`org.members`), the one list the site reads. */
+export const PRODUCT_RECORDS = () =>
+  org.members
+    .filter((m) => m.group === "products" && m.visibility === "public")
+    .map((m) => ({ id: m.id, name: m.name, siteUrl: m.urls.site, ...(m.urls.repo ? { repoUrl: m.urls.repo } : {}) }));
 
 /** The ids of the products that have a story chapter, a plate and a manifest to read: all but Kridoc (krizaka-internal#3559). */
 export const STORY_PRODUCT_IDS = () =>

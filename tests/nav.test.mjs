@@ -1,3 +1,4 @@
+import { siteUrlOf } from "../lib/product-hosts.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { siteById } from "@krizaka/ui/sites";
@@ -73,7 +74,7 @@ test("the family: every product on its own site, the stack on its subdomains, an
   );
   // A product is reached at its public address, its commercial www domain (@krizaka/org) — never a code-name or dev host.
   for (const p of products) {
-    assert.equal(p.siteUrl, `siteUrlOf("${p.id}")`, p.id);
+    assert.equal(p.siteUrl, siteUrlOf(p.id), p.id);
   }
   assert.deepEqual(stack, [
     { id: "ui", name: "Krizaka UI", url: "https://ui.krizaka.com" },

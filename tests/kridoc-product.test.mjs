@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { read } from "./helpers/source.mjs";
 import { brandOf, displayName, org } from "@krizaka/org";
 import { PRODUCTS } from "../lib/products.ts";
+import { familyMembers, familyNode } from "../lib/family-nodes.ts";
 import { productLines } from "../lib/llms-sections.ts";
 
 // Kridoc is shown like the other products (founder, 2026-11-14, krizaka-internal#3559): it left the products in design, joined
@@ -59,13 +60,12 @@ test("every surface PRODUCTS feeds carries Kridoc: nav, llms.txt, JSON-LD", () =
     .split("\n")
     .find((l) => l.startsWith("- Kridoc ("));
   assert.ok(line?.includes(`Site: ${kridoc.siteUrl}`) && line.includes(`source: ${kridoc.repoUrl}`));
-  // The Organization `owns` every FAMILY entry; Kridoc's node names its public source and its own licence (FSL-1.1-ALv2, not Apache).
-  const ld = read("lib/structured-data.ts");
-  assert.match(ld, /id: "kridoc",\s*name: displayName\("kridoc"\),\s*url: siteUrlOf\("kridoc"\)/);
-  const node = ld.slice(ld.indexOf('id: "kridoc"'), ld.indexOf('id: "krizaka-ui"'));
-  assert.match(node, /repo: "kridoc"/);
-  assert.match(node, /license: "https:\/\/spdx\.org\/licenses\/FSL-1\.1-ALv2"/);
-  assert.match(ld, /"repo" in f/);
+  // The Organization owns every org family member; Kridoc's node names its public source and its own licence (FSL-1.1-ALv2, not Apache).
+  const member = familyMembers().find((m) => m.id === "kridoc");
+  const node = familyNode(member, "d");
+  assert.equal(node.url, kridoc.siteUrl);
+  assert.equal(node.codeRepository, kridoc.repoUrl);
+  assert.equal(node.license, "https://spdx.org/licenses/FSL-1.1-ALv2");
   for (const l of ["en", "fr"]) assert.ok(messages[l].site.structuredData.family.kridoc, l);
 });
 

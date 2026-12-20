@@ -1536,8 +1536,11 @@
       "organization": "Krizaka (Technologies Krizaka Inc.) est un studio logiciel montréalais qui construit des produits open source — Sovkora, Verikora et Folioviv, chacun sur son propre site — et la pile qui les porte : Krizaka UI (ui.krizaka.com) et Krizaka Java (java.krizaka.com).",
       "family": {
         "sovkora": "Moteur d'orchestration d'IA souverain et sur site : conversation, connaissances, tâches et automatisation chez vous.",
-        "krizaka-ui": "Le design system de Krizaka : composants React et React Native, tokens, icônes, polices et graphiques.",
-        "krizaka-java": "Les briques Spring Boot de chaque service Krizaka, publiées sur Maven Central sous com.krizaka.",
+        "ui": "Le design system de Krizaka : composants React et React Native, tokens, icônes, polices et graphiques.",
+        "java": "Les briques Spring Boot de chaque service Krizaka, publiées sur Maven Central sous com.krizaka.",
+        "ts": "Les briques TypeScript partagées par chaque application web Krizaka : clients typés, formulaires, requêtes et outillage.",
+        "lab": "Le labo de Krizaka : expériences et prototypes ouverts avant qu’ils deviennent des produits ou des bibliothèques.",
+        "rust": "Les briques Rust des applications de bureau Krizaka : des crates de règles pures et des plugins Tauri.",
         "verikora": "Des baux, contrats et factures lus et vérifiés par Sovkora. En développement.",
         "folioviv": "Vos rendez-vous, vos factures et vos taxes, réglés, pour les salons, studios et travailleurs autonomes du Québec. En développement.",
         "kridoc": "Stockage de documents et fichiers d'entreprise, pensé pour la Loi 25 du Québec. En développement."

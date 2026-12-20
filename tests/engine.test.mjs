@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { PRODUCT_RECORDS } from "./helpers/source.mjs";
 
 // Sovkora is the engine every product's AI runs on (2026-10-16): the home and /products show it as the foundation (a
 // wide card, CardGrid `foundation`) with the other products as the cards it powers; /story's engine stage shows the
@@ -16,10 +17,10 @@ const uses = [...read("lib/engine-uses.ts").matchAll(/\{ id: "(\w+)", back: \[([
 );
 
 test("every use names a product of lib/products.ts, never the engine itself, and has words in both languages", () => {
-  const products = read("lib/products.ts");
+  const products = PRODUCT_RECORDS().map((r) => r.id);
   assert.ok(uses.length >= 2);
   for (const u of uses) {
-    assert.match(products, new RegExp(`id: "${u.id}"`), `${u.id} is a product`);
+    assert.ok(products.includes(u.id), `${u.id} is a product`);
     assert.notEqual(u.id, "sovkora");
     for (const l of ["en", "fr"]) assert.ok(messages[l].site.products.engine.uses[u.id], `${l}: uses.${u.id}`);
   }
@@ -78,7 +79,7 @@ test("the products stand in one row, the engine first — no foundation frame, n
   assert.doesNotMatch(css, /\.kz-foundation/, "the engine wears the products' tag, not a foundation plate");
   assert.match(
     read("lib/products.ts"),
-    /id: "sovkora",\s+name: displayName\("sovkora"\),\s+status: statusOf\(org\.products, "sovkora"\)/,
+    /status: statusOf\(org\.products, id\)/,
     "Sovkora is in development too: its tag stamps it so, like the others",
   );
   assert.match(home, /<Stamp tone=\{STAMP\[p\.status\]\} size="sm">/);
