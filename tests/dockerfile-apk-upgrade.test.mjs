@@ -16,5 +16,6 @@ test("every stage that upgrades its apk packages does it with `--available`, so 
 test("every stage that upgrades its apk packages declares SECURITY_REFRESH above the upgrade", () => {
   const stages = dockerfile.split(/^(?=FROM )/m).filter((stage) => /^RUN apk upgrade /m.test(stage));
   assert.equal(stages.length, 2, "the base and the runner stages");
-  for (const stage of stages) assert.match(stage.split(/^RUN apk upgrade /m)[0], /^ARG SECURITY_REFRESH=\d{4}-\d{2}-\d{2}$/m);
+  for (const stage of stages)
+    assert.match(stage.split(/^RUN apk upgrade /m)[0], /^ARG SECURITY_REFRESH=\d{4}-\d{2}-\d{2}$/m);
 });
