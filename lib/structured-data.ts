@@ -1,4 +1,4 @@
-import { getDictionary } from "@/lib/i18n";
+import { getDictionary } from "./i18n.ts";
 /* ═══════════════════════════════════════════════════════════════════
    Structured data (schema.org / JSON-LD) builders.
 
@@ -9,9 +9,9 @@ import { getDictionary } from "@/lib/i18n";
    application (krizaka.com carries no product page, so no application node).
    ═══════════════════════════════════════════════════════════════════ */
 
-import { displayName, org } from "@krizaka/org";
-import { SITE_URL, GITHUB_ORG_URL, NPM_ORG_URL } from "@/lib/site";
-import { siteUrlOf } from "@/lib/product-hosts";
+import { org } from "@krizaka/org";
+import { familyMembers, familyNode } from "./family-nodes.ts";
+import { SITE_URL, GITHUB_ORG_URL, NPM_ORG_URL } from "./site.ts";
 
 export type Locale = "fr" | "en";
 
@@ -20,103 +20,14 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 const HREFLANG: Record<Locale, string> = { fr: "fr-CA", en: "en" };
 const hreflangOf = (locale: Locale) => HREFLANG[locale];
 
-/** What the family owns, as schema.org nodes: the products (each on its own site) and the open-source projects.
-    Words are messages (`site.structuredData.family.<id>`); here only structure — ids, urls, categories. */
-const FAMILY = [
-  {
-    id: "sovkora",
-    name: displayName("sovkora"),
-    url: siteUrlOf("sovkora"),
-    repo: "sovkora",
-    category: "BusinessApplication",
-    app: true,
-  },
-  {
-    id: "verikora",
-    name: displayName("verikora"),
-    url: siteUrlOf("verikora"),
-    repo: "verikora",
-    category: "BusinessApplication",
-    app: true,
-  },
-  {
-    id: "folioviv",
-    name: displayName("folioviv"),
-    url: siteUrlOf("folioviv"),
-    repo: "folioviv",
-    category: "BusinessApplication",
-    app: true,
-  },
-  {
-    id: "kridoc",
-    name: displayName("kridoc"),
-    url: siteUrlOf("kridoc"),
-    repo: "kridoc",
-    // Its source is public under the Functional Source License, not Apache: the node names that licence.
-    license: "https://spdx.org/licenses/FSL-1.1-ALv2",
-    category: "BusinessApplication",
-    app: true,
-  },
-  {
-    id: "krizaka-ui",
-    name: "Krizaka UI",
-    url: "https://ui.krizaka.com",
-    repo: "krizaka-ui",
-    language: "TypeScript",
-    app: false,
-  },
-  {
-    id: "krizaka-java",
-    name: "Krizaka Java",
-    url: "https://java.krizaka.com",
-    repo: "krizaka-platform-kit",
-    language: "Java",
-    app: false,
-  },
-] as const;
-
-type FamilyEntry = (typeof FAMILY)[number];
-type AppEntry = Extract<FamilyEntry, { category: string }>;
-type CodeEntry = Exclude<FamilyEntry, AppEntry>;
-
-const appNode = (f: AppEntry, description: string) => ({
-  "@type": "SoftwareApplication",
-  "@id": `${f.url}/#software`,
-  name: f.name,
-  url: f.url,
-  description,
-  applicationCategory: f.category,
-  operatingSystem: "Web, iOS, Android",
-  isAccessibleForFree: true,
-  ...("repo" in f
-    ? {
-        license: "license" in f ? f.license : "https://www.apache.org/licenses/LICENSE-2.0",
-        codeRepository: `${GITHUB_ORG_URL}/${f.repo}`,
-      }
-    : {}),
-  publisher: { "@id": ORG_ID },
-});
-
-const codeNode = (f: CodeEntry, description: string) => ({
-  "@type": "SoftwareSourceCode",
-  "@id": `${f.url}/#source`,
-  name: f.name,
-  url: f.url,
-  description,
-  programmingLanguage: f.language,
-  license: "https://www.apache.org/licenses/LICENSE-2.0",
-  codeRepository: `${GITHUB_ORG_URL}/${f.repo}`,
-  publisher: { "@id": ORG_ID },
-});
-
-/** An application has a category, a library a language: the shape says which node it is. */
-const familyNode = (f: FamilyEntry, description: string) =>
-  "category" in f ? appNode(f, description) : codeNode(f, description);
+/** What the family owns, as schema.org nodes: the org's public products and open-source members, read from
+    @krizaka/org (lib/family-nodes.ts), never an id typed here. */
+const FAMILY = familyMembers();
 
 /** Sitewide @graph: Organization · WebSite · what the organization owns. */
 export function buildSiteGraph(locale: Locale) {
-  const family = getDictionary(locale).site.structuredData.family;
-  const owned = FAMILY.map((f) => familyNode(f, family[f.id]));
+  const words: Record<string, string> = getDictionary(locale).site.structuredData.family;
+  const owned = FAMILY.map((m) => familyNode(m, words[m.id] ?? ""));
   return {
     "@context": "https://schema.org",
     "@graph": [

@@ -5,7 +5,6 @@
    Kridoc, the business documents and files storage, joined on 2026-11-14. The products paused on 2026-10-25 left the org (krizaka/.github#413): they are not presented here. */
 
 import { displayName, org, type ProductStatus } from "@krizaka/org";
-import { FOLIOVIV_REPO_URL, KRIDOC_REPO_URL, VERIKORA_REPO_URL } from "./site.ts";
 import { siteUrlOf, type ProductId } from "./product-hosts.ts";
 import { statusOf } from "./product-status.ts";
 
@@ -28,33 +27,15 @@ export interface Product {
   repoUrl?: string;
 }
 
-export const PRODUCTS: Product[] = [
-  {
-    id: "sovkora",
-    name: displayName("sovkora"),
-    status: statusOf(org.products, "sovkora"),
-    siteUrl: siteUrlOf("sovkora"),
-    repoUrl: "https://github.com/krizaka/sovkora",
-  },
-  {
-    id: "verikora",
-    name: displayName("verikora"),
-    status: statusOf(org.products, "verikora"),
-    siteUrl: siteUrlOf("verikora"),
-    repoUrl: VERIKORA_REPO_URL,
-  },
-  {
-    id: "folioviv",
-    name: displayName("folioviv"),
-    status: statusOf(org.products, "folioviv"),
-    siteUrl: siteUrlOf("folioviv"),
-    repoUrl: FOLIOVIV_REPO_URL,
-  },
-  {
-    id: "kridoc",
-    name: displayName("kridoc"),
-    status: statusOf(org.products, "kridoc"),
-    siteUrl: siteUrlOf("kridoc"),
-    repoUrl: KRIDOC_REPO_URL,
-  },
-];
+export const PRODUCTS: Product[] = org.members
+  .filter((m) => m.group === "products" && m.visibility === "public")
+  .map((m) => {
+    const id = m.id as ProductId;
+    return {
+      id,
+      name: displayName(id),
+      status: statusOf(org.products, id),
+      siteUrl: siteUrlOf(id),
+      repoUrl: m.urls.repo ?? undefined,
+    };
+  });
