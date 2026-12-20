@@ -473,16 +473,16 @@ test("Krizaka Agents is the last row of the products: no price, no buy wording, 
   );
   const exact = {
     en: {
-      status: "In-house tool · proprietary",
+      status: "Our own technology · in development",
       works: "Works with Claude Code",
-      writeToUs: "Write to us",
-      line: "How we build our products: AI agents write the changes, automatic checks verify them, a person accepts or refuses them.",
+      writeToUs: "Contact us",
+      line: "The factory that ships our products: AI agents write the changes, checks can refuse them, another agent reviews them, and a person keeps every decision that cannot be undone.",
     },
     fr: {
-      status: "Outil interne · propriétaire",
+      status: "Notre technologie · en développement",
       works: "Fonctionne avec Claude Code",
-      writeToUs: "Nous écrire",
-      line: "La façon dont nous construisons nos produits : des agents IA écrivent les changements, des contrôles les vérifient, une personne les accepte ou les refuse.",
+      writeToUs: "Nous contacter",
+      line: "L'usine qui livre nos produits : des agents IA écrivent les changements, des contrôles peuvent les refuser, un autre agent les relit, et une personne garde chaque décision qui ne peut pas se défaire.",
     },
   };
   for (const lang of ["en", "fr"]) {
