@@ -148,7 +148,7 @@ test("guard: a status literal typed in the site fails (the old lib/products.ts s
       [],
       `lib/${f} types a product status: read it from @krizaka/org`,
     );
-  assert.match(read("lib/products.ts"), /statusOf\(org\.products, "folioviv"\)/);
+  assert.match(read("lib/products.ts"), /statusOf\(org\.products, id\)/);
 });
 
 test("no « paused » product on the site: Folioviv is in development, as the org data says", () => {
