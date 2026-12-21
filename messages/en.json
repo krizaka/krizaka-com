@@ -278,14 +278,14 @@
           "folioviv": "You'll love your GST and QST return, prepared from your invoices."
         },
         "howWeBuild": {
-          "line": "How we build our products: AI agents write the changes, automatic checks verify them, a person accepts or refuses them.",
-          "status": "In-house tool · proprietary",
+          "line": "The factory that ships our products: AI agents write the changes, checks can refuse them, another agent reviews them, and a person keeps every decision that cannot be undone.",
+          "status": "Our own technology · in development",
           "works": "Works with Claude Code",
           "chaptersLabel": "The story, in the blog",
-          "visitSite": "See the site",
-          "siteAria": "Krizaka Agents: see the site (new tab)",
-          "writeToUs": "Write to us",
-          "writeToUsAria": "Krizaka Agents: write to us",
+          "visitSite": "See how it works",
+          "siteAria": "Krizaka Agents: see how it works (new tab)",
+          "writeToUs": "Contact us",
+          "writeToUsAria": "Krizaka Agents: contact us",
           "chapters": {
             "building": "Building almost alone, with agents",
             "coordinator": "Agents under a coordinator, with the measures",
