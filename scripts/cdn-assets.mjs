@@ -3,7 +3,7 @@
 //
 //   node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> [--env-file <path>] [--dry-run]
 //   node scripts/cdn-assets.mjs check [--env-file <path>]
-//   node scripts/cdn-assets.mjs prune [--env-file <path>] [--yes]
+//   node scripts/cdn-assets.mjs prune [--env-file <path>] [--consumers <manifest>,<manifest>] [--yes]
 //   node scripts/cdn-assets.mjs tree [--env-file <path>]
 //   node scripts/cdn-assets.mjs readme [--env-file <path>]
 //   node scripts/cdn-assets.mjs cors [--check] [--env-file <path>]
@@ -267,6 +267,21 @@ function logRecent({ all, unnamed, named, extraKeep, holders, minAgeMs, now, log
   }
 }
 
+/** The object paths named by consumers' manifests (`{ root, files }`); a name may carry several hashes (a list), each is kept. */
+export function consumerPaths(consumers) {
+  const out = new Set();
+  const entries = consumers.flatMap((m) =>
+    Object.entries(m.files ?? {}).flatMap(([logical, hashes]) =>
+      [hashes].flat().map((hash) => ({ root: m.root ?? ROOT, logical, hash })),
+    ),
+  );
+  for (const { root, logical, hash } of entries) {
+    out.add(objectPath(root, logical, hash));
+    out.add(objectPath(LEGACY_ROOT, logical, hash));
+  }
+  return out;
+}
+
 export async function prune({
   cfg,
   manifest,
@@ -274,6 +289,7 @@ export async function prune({
   retired = false,
   extraKeep = new Set(),
   holders = new Map(),
+  consumers = [],
   minAgeMs = PRUNE_MIN_AGE_MS,
   now = Date.now(),
   fetchImpl = globalThis.fetch,
@@ -283,7 +299,13 @@ export async function prune({
   const named = entries.map(([l, h]) => objectPath(manifest.root, l, h));
   // Until the release that reads layout v2 is live (krizaka-com#450), the legacy copy of every current entry serves too.
   const legacyNamed = entries.map(([l, h]) => objectPath(LEGACY_ROOT, l, h));
-  const keep = new Set([...named, ...legacyNamed, ...extraKeep]);
+  // Every consumer's manifest (krizaka-blog media.json, the products' sites) names its hashes, even when they differ from ours
+  // for the same name: each hash it references stays (krizaka-internal#2652).
+  const consumed = consumerPaths(consumers);
+  for (const p of consumed) {
+    holders.set(p, [...(holders.get(p) ?? []), "a consumer manifest"]);
+  }
+  const keep = new Set([...named, ...legacyNamed, ...extraKeep, ...consumed]);
   for (const t of [...keep].map(targetOf)) {
     if (t) keep.add(t);
   }
@@ -302,7 +324,7 @@ export async function prune({
   const foreign = (p) => [...FOREIGN_WRITERS, ...FOREIGN_WRITERS_V2].some((prefix) => p.startsWith(prefix));
   // --retired: only the folders of a renamed product (RETIRED), named by no manifest of main — work on old branches that predates the rename does not keep them.
   const unnamed = retired
-    ? all.filter((o) => RETIRED.some((re) => re.test(o.path)) && !legacyNamed.includes(o.path))
+    ? all.filter((o) => RETIRED.some((re) => re.test(o.path)) && !legacyNamed.includes(o.path) && !consumed.has(o.path))
     : all.filter((o) => !keep.has(o.path) && !foreign(o.path));
   const stale = unnamed.filter((o) => !o.changed || now - o.changed >= minAgeMs).map((o) => o.path);
   logRecent({ all, unnamed, named: new Set([...named, ...legacyNamed]), extraKeep, holders, minAgeMs, now, log });
@@ -639,7 +661,7 @@ export async function purgeUnhashed({ cfg, paths, accountKey, fetchImpl = global
 const USAGE = `usage:
   node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> [--env-file <path>] [--dry-run]
   node scripts/cdn-assets.mjs check [--env-file <path>]
-  node scripts/cdn-assets.mjs prune [--env-file <path>] [--min-age <hours, default 168>] [--retired] [--yes]
+  node scripts/cdn-assets.mjs prune [--env-file <path>] [--min-age <hours, default 168>] [--retired] [--consumers <manifest>,<manifest>] [--yes]
   node scripts/cdn-assets.mjs library [--env-file <path>] [--dry-run]   RETIRED (ADR-014): the human-name mirror is no longer written
   node scripts/cdn-assets.mjs tree [--env-file <path>] [--strict]   count/size per folder; fails on a misplaced object (and on a legacy one with --strict)
   node scripts/cdn-assets.mjs migrate [--only <prefix>] [--env-file <path>] [--yes]   copy the legacy objects to their target (ADR-014), old paths kept
@@ -756,7 +778,17 @@ async function runCheck({ merged, manifest, fetchImpl, log }) {
 
 /** `prune`: the command's run; returns the exit code. */
 async function runPrune({ args, argv, merged, manifest, manifestFile, yes, fetchImpl, log }) {
+  const consumers = String(args.consumers ?? "")
+    .split(",")
+    .filter(Boolean)
+    .map((f) => readManifest(resolve(f)));
+  if (yes && !consumers.length) {
+    throw new Error(
+      "prune --yes refuses to delete without the manifests of the other consumers (krizaka-blog media.json, the products' sites): pass --consumers <file>,<file> (krizaka-internal#2652)",
+    );
+  }
   await prune({
+    consumers,
     cfg: loadConfig(merged),
     manifest,
     yes,
