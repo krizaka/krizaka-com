@@ -5,7 +5,9 @@ import { summary } from "./npm-catalogue";
 import { isOperatedPackage } from "./package-catalogue";
 import { PRODUCT_IDS } from "./product-hosts";
 import { getDictionary } from "./i18n";
-import { productLines, stackLines, type LlmsAbout } from "./llms-sections";
+import { renderLlmsText, type LlmsAbout, type LlmsFile } from "./llms-sections";
+import { family } from "@krizaka/org";
+import { AGENTS_ID, howWeBuild } from "./how-we-build";
 import { PRODUCTS } from "./products";
 import { SITE_URL } from "./site";
 import { STACK } from "./stack";
@@ -28,22 +30,25 @@ function npmPackages(): string {
   return lines.length ? lines.join("\n") : `- ${SITE_URL}/en/docs`;
 }
 
-/** The products and the stack as the site presents them (lib/llms-sections.ts), in English: llms.txt is read by machines. */
-async function dataSections(): Promise<{ products: string; stack: string }> {
+/** One file, built from the home's own lists (lib/llms-sections.ts), in English: llms.txt is read by machines. */
+export async function renderLlms(file: LlmsFile): Promise<string> {
   const about = JSON.parse(await readFile(path.join(process.cwd(), "content", "llms-about.json"), "utf8")) as LlmsAbout;
   const status = getDictionary("en").site.nav.status;
-  return { products: productLines(PRODUCTS, about, (s) => status[s].label), stack: stackLines(STACK, about) };
-}
-
-/** content/<file> with the placeholders of this deployment filled: the site, the products, the stack, the packages. */
-export async function renderLlms(file: "llms.txt" | "llms-full.txt"): Promise<string> {
-  const text = await readFile(path.join(process.cwd(), "content", file), "utf8");
-  const { products, stack } = await dataSections();
-  return text
-    .replaceAll("{{SITE_URL}}", SITE_URL)
-    .replace("{{PRODUCTS}}", () => products)
-    .replace("{{STACK}}", () => stack)
-    .replace("{{NPM_PACKAGES}}", () => npmPackages());
+  const rust = family.find((m) => m.id === "rust");
+  if (!rust?.urls.site) {
+    throw new Error("llms: @krizaka/org carries no public site for Krizaka Rust");
+  }
+  const { name, siteUrl } = howWeBuild();
+  return renderLlmsText(file, {
+    siteUrl: SITE_URL,
+    products: PRODUCTS,
+    stack: STACK,
+    agents: { id: AGENTS_ID, name, url: siteUrl },
+    rust: { id: rust.id, name: rust.name, url: rust.urls.site },
+    about,
+    statusWord: (s) => status[s].label,
+    packages: npmPackages(),
+  });
 }
 
 export const LLMS_HEADERS = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" };

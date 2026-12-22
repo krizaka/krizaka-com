@@ -62,23 +62,20 @@ test("a product card: the name is plain text, one link per destination, each acc
   for (const lang of ["fr", "en"]) {
     const m = JSON.parse(read(`messages/${lang}.json`)).site.products;
     const labels = PRODUCTS.flatMap((p) =>
-      ["visitSiteAria", "sourceAria", "releaseNotesAria"].map((k) => m[k].replace("{name}", p.name)),
+      ["visitSiteAria", "visitWaitingAria", "sourceAria", "releaseNotesAria"].map((k) =>
+        m[k].replace("{name}", p.name),
+      ),
     );
     assert.equal(new Set(labels).size, labels.length, `${lang}: unique accessible names`);
-    assert.match(m.visitSiteAria, lang === "fr" ? /nouvel onglet/ : /new tab/);
+    for (const k of ["visitSiteAria", "visitWaitingAria"])
+      assert.match(m[k], lang === "fr" ? /nouvel onglet/ : /new tab/);
   }
   assert.equal(JSON.parse(read("messages/fr.json")).site.products.releaseNotes, "Journal des versions");
   assert.equal(JSON.parse(read("messages/en.json")).site.products.releaseNotes, "Release notes");
 });
 
 test("no page, message or llms file links a development host (dev.<name>.com) or a retired code-name host of a product", () => {
-  const files = [
-    "messages/en.json",
-    "messages/fr.json",
-    "content/llms.txt",
-    "content/llms-full.txt",
-    "lib/products.ts",
-  ];
+  const files = ["messages/en.json", "messages/fr.json", "lib/llms-sections.ts", "lib/products.ts"];
   for (const f of files) {
     assert.doesNotMatch(read(f), /dev\.(?:sovkora|verikora|folioviv)\.com/, f);
     assert.deepEqual(findCodeNames(read(f)), [], f);

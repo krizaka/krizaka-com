@@ -64,7 +64,7 @@ test("every link to the products leads to the home's section, never to /products
   const sitemap = read("app/sitemap.ts");
   assert.doesNotMatch(sitemap, /"\/products"/);
   assert.doesNotMatch(read("lib/page-templates.ts"), /"\/products"/);
-  for (const f of ["content/llms.txt", "content/llms-full.txt"]) assert.doesNotMatch(read(f), /\/en\/products/, f);
+  for (const f of ["lib/llms-sections.ts"]) assert.doesNotMatch(read(f), /\/en\/products/, f);
 });
 
 test("the family: every product on its own site, the stack on its subdomains, and GitHub", () => {

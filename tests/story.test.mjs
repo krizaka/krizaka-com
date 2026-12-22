@@ -634,28 +634,8 @@ test("the work chapter says how we work from the facts: lanes, the board, the tr
   assert.ok(hasCode("lib/story.ts", 'WORK_STEPS = ["board", "lane", "pr", "train", "matrix"] as const'));
   assert.match(page, /<ol className="st-work-steps">/, "the path is an ordered list: its own text version");
   const words = {
-    fr: [
-      /une voie par produit/i,
-      /tableau/,
-      /train/,
-      /matrice/i,
-      /déterministe/,
-      /crack/,
-      /pompier/,
-      /vitesse/,
-      /8 novembre 2026/,
-    ],
-    en: [
-      /one lane per product/i,
-      /board/,
-      /train/,
-      /matrix/i,
-      /deterministic/,
-      /crack/,
-      /firefighter/,
-      /speed/,
-      /November 8, 2026/,
-    ],
+    fr: [/une voie par produit/i, /tableau/, /train/, /matrice/i, /déterministe/, /crack/, /pompier/, /vitesse/],
+    en: [/one lane per product/i, /board/, /train/, /matrix/i, /deterministic/, /crack/, /firefighter/, /speed/],
   };
   for (const l of ["en", "fr"]) {
     const w = messages(l).story.work;

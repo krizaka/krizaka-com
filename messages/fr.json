@@ -128,8 +128,6 @@
       "title": "Un moteur, les produits qu'il propulse",
       "pageTitle": "Un moteur, et les produits qu'il propulse",
       "lead": "Sovkora est le moteur sur lequel tourne l'IA de chaque produit Krizaka : c'est notre savoir-faire central. Chaque produit le prouve dans son domaine, sur son propre site, avec son code source sur GitHub.",
-      "visit": "Voir la page (bientôt ouverte)",
-      "visitAria": "{name} : voir la page d'attente",
       "source": "Code source",
       "sourceAria": "{name} — code source sur GitHub",
       "releaseNotes": "Journal des versions",
@@ -180,8 +178,10 @@
           "analytics": "analyses d'usage"
         }
       },
-      "visitSite": "Voir la page (bientôt ouverte)",
-      "visitSiteAria": "{name} : voir la page d'attente (nouvel onglet)"
+      "visitSite": "Voir le site",
+      "visitSiteAria": "{name} : voir le site (nouvel onglet)",
+      "visitWaiting": "Voir la page (bientôt ouverte)",
+      "visitWaitingAria": "{name} : voir la page d'attente (nouvel onglet)"
     },
     "home": {
       "hero": {
@@ -853,7 +853,7 @@
         "depth": [
           "Quand un dépôt se bloque sur un changement au rouge, le crack est appelé. Il part du but : chaque changement ouvert a-t-il encore du sens ? Il ferme, regroupe ou met de côté, et seulement ensuite il répare. Il a remplacé le pompier, qui réparait d'abord.",
           "Nous mesurons notre vitesse. Début novembre, elle a baissé : les portes ajoutées une à une s'empilaient. Nous avons gardé ce qui protège, comme la sécurité, les secrets, l'accessibilité et l'honnêteté des pages, et assoupli ou retiré ce qui ralentissait sans protéger.",
-          "Chaque règle dit maintenant ce qu'elle doit améliorer, et elle compte ce qu'elle refuse. La première mesure de cette nouvelle façon de travailler est prévue le 8 novembre 2026."
+          "Chaque règle dit maintenant ce qu'elle doit améliorer, et elle compte ce qu'elle refuse."
         ]
       },
       "engine": {
@@ -1702,7 +1702,7 @@
             "Il vous faut SAML, du SSO d'entreprise ou l'authentification multifacteur : rien de cela n'est fourni.",
             "Il vous faut une révocation effective avant l'expiration du jeton."
           ],
-          "status": "0.1.0 sur Maven Central (api, client, core). La 0.2.0 — schémas d'événements vérifiés contre leurs producteurs — est fusionnée et sort en novembre.",
+          "status": "0.1.0 sur Maven Central (api, client, core). La 0.2.0 — schémas d'événements vérifiés contre leurs producteurs — est fusionnée.",
           "next": {
             "release": "Le BOM 0.2.0 gère cette brique en 0.2.0, non publiée : déclarez 0.1.0 explicitement jusqu'au BOM 0.3.0.",
             "keys": "Des jetons de session signés par ce service seul, vérifiés par les autres via son JWKS — plus de secret partagé."
@@ -1750,7 +1750,7 @@
             "Votre application n'a pas de broker de messages et n'en veut pas.",
             "Il vous faut des notifications push mobiles : pas encore un canal."
           ],
-          "status": "0.1.0 sur Maven Central (le contrat `-api`). Le service se construit depuis les sources ou en image ; la 0.2.0 sort en novembre.",
+          "status": "0.1.0 sur Maven Central (le contrat `-api`). Le service se construit depuis les sources ou en image.",
           "next": {
             "release": "Le BOM 0.2.0 gère cette brique en 0.2.0, non publiée : déclarez 0.1.0 explicitement jusqu'au BOM 0.3.0."
           },
@@ -1802,7 +1802,7 @@
             "Il vous faut des factures, des taxes ou des paiements par carte : billing compte des crédits ; encaisser reste à vous (une recharge crédite un portefeuille).",
             "Vos capacités ne sont pas du travail d'IA — aujourd'hui. Le contrat nomme encore celles de Sovkora (CHAT, IMAGE, AUDIO, VIDEO, AGENT) et ses mesures (jetons, secondes GPU…) ; voir plus bas."
           ],
-          "status": "0.1.0 sur Maven Central (api, client). La 0.2.0 — l'outbox implémente `OutboxStore.append`, chaque événement a son JSON Schema — est fusionnée et sort en novembre.",
+          "status": "0.1.0 sur Maven Central (api, client). La 0.2.0 — l'outbox implémente `OutboxStore.append`, chaque événement a son JSON Schema — est fusionnée.",
           "next": {
             "vocabulary": "Décidé : capacités et unités deviennent des clés déclarées dans la grille tarifaire, les mesures une table de quantités ; Sovkora garde ses enums chez Sovkora. Une brique de facturation réutilisable ne peut pas parler le vocabulaire d'un seul produit.",
             "release": "Le BOM 0.2.0 gère cette brique en 0.2.0, non publiée : déclarez 0.1.0 explicitement jusqu'au BOM 0.3.0."

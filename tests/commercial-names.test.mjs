@@ -29,7 +29,7 @@ test("the public addresses are the commercial www domains (founder, 2026-11-04):
 });
 
 test("no code name in a message or in the llms files", () => {
-  const files = ["messages/en.json", "messages/fr.json", "content/llms.txt", "content/llms-full.txt"];
+  const files = ["messages/en.json", "messages/fr.json", "lib/llms-sections.ts"];
   for (const f of files) {
     const pieces = f.endsWith(".json") ? catalogueValues(JSON.parse(read(f))) : [["", read(f)]];
     for (const [key, text] of pieces) assert.deepEqual(findCodeNames(text), [], `${f} ${key}`);

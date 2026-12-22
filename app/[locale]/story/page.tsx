@@ -14,6 +14,7 @@ import { watchPath } from "@/lib/watch-films";
 import { asLocale, format, getDictionary, type TranslationDictionary } from "@/lib/i18n";
 import { publicRepositoryCount } from "@/lib/org-stats";
 import { PRODUCTS, type Product, type ProductStatus as Status } from "@/lib/products";
+import { siteState } from "@/lib/product-hosts";
 import { publishedCount } from "@/lib/registry-versions";
 import {
   COMPANY_CHAPTERS,
@@ -205,7 +206,7 @@ export default async function StoryPage({ params }: Readonly<Props>) {
         actions={
           <>
             <ButtonLink href={p.siteUrl} variant="primary">
-              {h.visit} <ForwardIcon size={14} />
+              {siteState(p.status) === "live" ? h.visitSite : h.visitWaiting} <ForwardIcon size={14} />
             </ButtonLink>
             {p.repoUrl && (
               <ButtonLink href={p.repoUrl} variant="ghost" ariaLabel={format(h.sourceAria, { name: p.name })}>
@@ -395,7 +396,7 @@ export default async function StoryPage({ params }: Readonly<Props>) {
             }}
             actions={
               <ButtonLink href={engine.siteUrl} variant="primary">
-                {h.visit} <ForwardIcon size={14} />
+                {siteState(engine.status) === "live" ? h.visitSite : h.visitWaiting} <ForwardIcon size={14} />
               </ButtonLink>
             }
           />

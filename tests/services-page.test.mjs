@@ -67,7 +67,7 @@ test("the page is registered, in the bar, the footer, the sitemap and llms.txt, 
   assert.match(read("lib/nav.ts"), /\{ href: "\/services", icon: "services" \}/);
   assert.match(read("lib/footer.ts"), /href: "\/services"/);
   assert.match(read("app/sitemap.ts"), /"\/services"/);
-  assert.match(read("content/llms.txt"), /\{\{SITE_URL\}\}\/en\/services/);
+  assert.match(read("lib/llms-sections.ts"), /\{\{SITE_URL\}\}\/en\/services/);
   const ld = read("lib/structured-data.ts");
   assert.match(ld, /"@type": "Service"/);
   assert.match(ld, /provider: \{ "@id": ORG_ID \}/);
@@ -105,7 +105,7 @@ test("/services shows no price of any kind, no « sur devis » and no « on quot
     PRICE_WORDS,
     "metadata",
   );
-  const llms = read("content/llms.txt")
+  const llms = read("lib/llms-sections.ts")
     .split("\n")
     .filter((x) => x.includes("/services"));
   assert.ok(llms.length > 0);

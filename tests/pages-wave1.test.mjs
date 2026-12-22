@@ -48,9 +48,8 @@ test("the card's link says it opens a waiting page, and no card shows a « lates
   for (const l of ["fr", "en"]) {
     const p = m[l].site.products;
     const fr = l === "fr";
-    assert.equal(p.visitSite, fr ? "Voir la page (bientôt ouverte)" : "See the page (opening soon)");
-    assert.equal(p.visit, p.visitSite);
-    assert.match(p.visitSiteAria, fr ? /page d'attente/ : /waiting page/);
+    assert.equal(p.visitWaiting, fr ? "Voir la page (bientôt ouverte)" : "See the page (opening soon)");
+    assert.match(p.visitWaitingAria, fr ? /page d'attente/ : /waiting page/);
     assert.equal(m[l].site.home.products.fields.latest, undefined);
     assert.equal(m[l].site.home.products.latestValue, undefined);
   }
