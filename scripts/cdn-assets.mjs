@@ -270,13 +270,14 @@ function logRecent({ all, unnamed, named, extraKeep, holders, minAgeMs, now, log
 /** The object paths named by consumers' manifests (`{ root, files }`); a name may carry several hashes (a list), each is kept. */
 export function consumerPaths(consumers) {
   const out = new Set();
-  for (const m of consumers) {
-    for (const [logical, hashes] of Object.entries(m.files ?? {})) {
-      for (const hash of [hashes].flat()) {
-        out.add(objectPath(m.root ?? ROOT, logical, hash));
-        out.add(objectPath(LEGACY_ROOT, logical, hash));
-      }
-    }
+  const entries = consumers.flatMap((m) =>
+    Object.entries(m.files ?? {}).flatMap(([logical, hashes]) =>
+      [hashes].flat().map((hash) => ({ root: m.root ?? ROOT, logical, hash })),
+    ),
+  );
+  for (const { root, logical, hash } of entries) {
+    out.add(objectPath(root, logical, hash));
+    out.add(objectPath(LEGACY_ROOT, logical, hash));
   }
   return out;
 }
@@ -301,7 +302,9 @@ export async function prune({
   // Every consumer's manifest (krizaka-blog media.json, the products' sites) names its hashes, even when they differ from ours
   // for the same name: each hash it references stays (krizaka-internal#2652).
   const consumed = consumerPaths(consumers);
-  for (const p of consumed) holders.set(p, [...(holders.get(p) ?? []), "a consumer manifest"]);
+  for (const p of consumed) {
+    holders.set(p, [...(holders.get(p) ?? []), "a consumer manifest"]);
+  }
   const keep = new Set([...named, ...legacyNamed, ...extraKeep, ...consumed]);
   for (const t of [...keep].map(targetOf)) {
     if (t) keep.add(t);
