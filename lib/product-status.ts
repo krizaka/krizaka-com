@@ -14,6 +14,8 @@ export function statusOf(products: readonly { id: string; status: ProductStatus 
  *  types it. A product the org does not carry is an error, never a default. */
 export function siteLiveOf(members: readonly { id: string; urls: { siteLive: boolean } }[], id: string): boolean {
   const found = members.find((m) => m.id === id);
-  if (!found) throw new Error(`@krizaka/org carries no product "${id}": its site state cannot be read`);
+  if (!found) {
+    throw new Error(`@krizaka/org carries no product "${id}": its site state cannot be read`);
+  }
   return found.urls.siteLive;
 }
