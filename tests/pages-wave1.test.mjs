@@ -76,7 +76,7 @@ test("the engine's entry on the home says Sovkora's canonical line too", () => {
   for (const l of ["fr", "en"]) assert.equal(m[l].site.home.engine.line, LINES[l].sovkora, l);
 });
 
-test("the site state of a product is the registry's `urls.siteLive`, and the three views draw its label", async () => {
+test("the site state of a product is the registry (urls.siteLive), and the three views draw its label", async () => {
   const { siteLiveOf } = await import("../lib/product-status.ts");
   const members = [
     { id: "a", urls: { site: "https://www.a.com", siteLive: true } },
