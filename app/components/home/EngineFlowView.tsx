@@ -34,7 +34,7 @@ export default function EngineFlowView({ t }: Readonly<{ t: TranslationDictionar
       description: format(u.planned ? f.usesPlanned : f.uses, { use: e.uses[u.id as keyof typeof e.uses] }),
       href: p.siteUrl,
       external: true,
-      linkLabel: format(f.visit, { host: hostOf(p.siteUrl) }),
+      linkLabel: format(p.siteLive ? f.visit : f.visitWaiting, { host: hostOf(p.siteUrl) }),
     };
   });
   // The engine also serves the applications of a company that adopts it (Krizaka Entreprise): the radial reads as « one

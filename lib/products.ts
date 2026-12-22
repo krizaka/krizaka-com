@@ -6,7 +6,7 @@
 
 import { displayName, org, type ProductStatus } from "@krizaka/org";
 import { siteUrlOf, type ProductId } from "./product-hosts.ts";
-import { statusOf } from "./product-status.ts";
+import { siteLiveOf, statusOf } from "./product-status.ts";
 
 export type { ProductId } from "./product-hosts.ts";
 
@@ -20,6 +20,8 @@ export interface Product {
   id: ProductId;
   name: string;
   status: ProductStatus;
+  /** Whether its public site is open (`urls.siteLive` of the org registry): « See the site » when open, « opening soon » otherwise. */
+  siteLive: boolean;
   /** The product's public address, its commercial www domain (www.verikora.com…, @krizaka/org): what every public link,
    *  sitemap and declaration to a provider uses (lib/product-hosts.ts). Never a code-name host. */
   siteUrl: string;
@@ -35,6 +37,7 @@ export const PRODUCTS: Product[] = org.members
       id,
       name: displayName(id),
       status: statusOf(org.products, id),
+      siteLive: siteLiveOf(org.members, id),
       siteUrl: siteUrlOf(id),
       repoUrl: m.urls.repo ?? undefined,
     };

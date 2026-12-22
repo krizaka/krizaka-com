@@ -75,3 +75,38 @@ test("no page claims « Loi 25, par construction » until the EFVP is published"
 test("the engine's entry on the home says Sovkora's canonical line too", () => {
   for (const l of ["fr", "en"]) assert.equal(m[l].site.home.engine.line, LINES[l].sovkora, l);
 });
+
+test("the site state of a product is the registry (urls.siteLive), and the three views draw its label", async () => {
+  const { siteLiveOf } = await import("../lib/product-status.ts");
+  const members = [
+    { id: "a", urls: { site: "https://www.a.com", siteLive: true } },
+    { id: "b", urls: { site: "https://www.b.com", siteLive: false } },
+  ];
+  assert.equal(siteLiveOf(members, "a"), true);
+  assert.equal(siteLiveOf(members, "b"), false);
+  assert.throws(() => siteLiveOf(members, "c"), /carries no product/);
+  for (const p of PRODUCTS) assert.equal(typeof p.siteLive, "boolean", `${p.id}: read from the registry`);
+  const labels = {
+    en: { live: "See the site", waiting: "See the page (opening soon)" },
+    fr: { live: "Voir le site", waiting: "Voir la page (bientôt ouverte)" },
+  };
+  for (const l of ["fr", "en"]) {
+    const p = m[l].site.products;
+    assert.equal(p.visitSite, labels[l].live, `${l}: open`);
+    assert.equal(p.visitWaiting, labels[l].waiting, `${l}: soon`);
+    assert.match(p.visitWaitingAria, l === "fr" ? /page d'attente/ : /waiting page/);
+    assert.doesNotMatch(p.visitSiteAria, l === "fr" ? /page d'attente/ : /waiting page/);
+    assert.ok(m[l].site.home.products.flow.visitWaiting, `${l}: the engine flow has a soon label`);
+  }
+  for (const f of [
+    "app/components/home/ProductShowcase.tsx",
+    "app/components/home/EngineFlowView.tsx",
+    "app/[locale]/story/page.tsx",
+  ]) {
+    const src = read(f);
+    assert.match(src, /\.siteLive/, `${f}: draws the label of the state`);
+    assert.doesNotMatch(src, /siteState|status === "devPreview"/, `${f}: no state derived from the status here`);
+  }
+  assert.doesNotMatch(read("lib/product-hosts.ts"), /siteState/, "one source: the registry, not a status guess");
+  assert.match(read("lib/products.ts"), /siteLiveOf\(org\.members, id\)/);
+});
