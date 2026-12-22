@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.47.2](https://github.com/krizaka/krizaka-com/compare/v0.47.1...v0.47.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **build:** a cached image layer never keeps an old security upgrade ([#855](https://github.com/krizaka/krizaka-com/issues/855)) ([07b7719](https://github.com/krizaka/krizaka-com/commit/07b7719eebca997d3fc039a2106f0f9c19d3fe40))
+* **home:** the Krizaka Agents row says what it does today and invites the visitor ([#860](https://github.com/krizaka/krizaka-com/issues/860)) ([b3745a5](https://github.com/krizaka/krizaka-com/commit/b3745a5bbcd38d655198787c4dc356374c2dfe0f))
+* **seo:** the JSON-LD family and the coming-soon products are read from @krizaka/org ([#856](https://github.com/krizaka/krizaka-com/issues/856)) ([3c2ae31](https://github.com/krizaka/krizaka-com/commit/3c2ae31e349f6095d652b0687de57846860c85bd))
+
 ## [0.47.1](https://github.com/krizaka/krizaka-com/compare/v0.47.0...v0.47.1) (2026-12-11)
 
 
