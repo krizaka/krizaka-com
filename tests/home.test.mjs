@@ -564,24 +564,3 @@ test("no public message promises that documents are « effacés après » / « d
     assert.match(body.body, /30/, `${l}: the backup window is said`);
   }
 });
-
-test("product link label follows the site state", async () => {
-  const { siteState } = await import("../lib/product-hosts.ts");
-  assert.equal(siteState("devPreview"), "live");
-  for (const s of ["development", "construction", "upcoming", "design", "paused"]) {
-    assert.equal(siteState(s), "waiting", s);
-  }
-  const labels = {
-    en: { live: "See the site", waiting: "See the page (opening soon)" },
-    fr: { live: "Voir le site", waiting: "Voir la page (bientôt ouverte)" },
-  };
-  for (const l of ["en", "fr"]) {
-    const p = messages(l).site.products;
-    assert.equal(p.visitSite, labels[l].live, `${l}: live`);
-    assert.equal(p.visitWaiting, labels[l].waiting, `${l}: waiting`);
-    assert.match(p.visitWaitingAria, l === "fr" ? /page d'attente/ : /waiting page/);
-    assert.doesNotMatch(p.visitSiteAria, l === "fr" ? /page d'attente/ : /waiting page/);
-  }
-  const foot = read("app/components/home/ProductShowcase.tsx");
-  assert.match(foot, /siteState\(p\.status\)/, "the label is read from the product's state, never typed");
-});

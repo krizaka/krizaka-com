@@ -242,6 +242,7 @@
           "uses": "fait tourner {use} sur Sovkora.",
           "usesPlanned": "fera tourner {use} sur Sovkora.",
           "visit": "Visiter {host}",
+          "visitWaiting": "Voir la page de {host} (bientôt ouverte)",
           "yours": "Vos applications",
           "yoursUse": "Vos applications appellent le même moteur, chez vous ou au Canada : Krizaka Entreprise.",
           "yoursLink": "Voir Krizaka Entreprise"

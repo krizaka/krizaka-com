@@ -242,6 +242,7 @@
           "uses": "runs {use} on Sovkora.",
           "usesPlanned": "will run {use} on Sovkora.",
           "visit": "Visit {host}",
+          "visitWaiting": "See the page of {host} (opening soon)",
           "yours": "Your applications",
           "yoursUse": "Your applications call the same engine, on your servers or in Canada: Krizaka Entreprise.",
           "yoursLink": "See Krizaka Entreprise"
