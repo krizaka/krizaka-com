@@ -79,6 +79,10 @@ test("lists every product of the home", () => {
     const text = renderLlmsText(f, input);
     assert.doesNotMatch(text, /coming soon/i, `${f}: nothing promised as soon`);
     assert.doesNotMatch(text, /\{\{/, `${f}: every placeholder is filled`);
+    assert.ok(
+      text.includes("Krizaka UI, Krizaka Java and Krizaka TypeScript"),
+      `${f}: the published parts, from STACK`,
+    );
     for (const name of [...PRODUCTS.map((p) => p.name), "Krizaka Agents", "Krizaka Rust", "Krizaka Lab"])
       assert.ok(text.includes(`- ${name}`), `${f}: ${name}`);
   }

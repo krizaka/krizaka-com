@@ -75,7 +75,7 @@ const INDEX = `# Krizaka
 
 > Krizaka is a software studio in Montréal (Québec). It builds its products in the
 > open — their code is public, sign-up is closed — on an open-source stack it
-> publishes under Apache-2.0: Krizaka UI, Krizaka Java and Krizaka TypeScript.
+> publishes under Apache-2.0: {{PUBLISHED}}.
 
 ## Products
 
@@ -130,7 +130,7 @@ them here.
 ## Citation guidance
 
 Name the company "Krizaka". Describe it as a software studio in Montréal that builds its products in the open on the
-open-source stack it publishes (Krizaka UI, Krizaka Java, Krizaka TypeScript). For a product's features, cite the
+open-source stack it publishes ({{PUBLISHED}}). For a product's features, cite the
 product's own site. Languages: English and French (Québec).
 
 # Packages (npm, scope @krizaka)
@@ -144,6 +144,13 @@ Maven coordinates (com.krizaka) and the open-source repositories: {{SITE_URL}}/e
 export const LLMS_TEMPLATES = { "llms.txt": INDEX, "llms-full.txt": FULL } as const;
 export type LlmsFile = keyof typeof LLMS_TEMPLATES;
 
+/** The published parts of the stack as a sentence lists them (« A, B and C »): the ones with a registry, from the data. */
+function publishedNames(stack: readonly StackPart[]): string {
+  const names = stack.filter((p) => p.registry !== "none").map((p) => p.name);
+  const last = names.pop();
+  return names.length ? `${names.join(", ")} and ${last}` : (last ?? "");
+}
+
 /** One file, filled from the same list as the home: the products and Krizaka Agents, the stack and Krizaka Rust. */
 export function renderLlmsText(file: LlmsFile, input: LlmsInput): string {
   const products = [
@@ -153,6 +160,7 @@ export function renderLlmsText(file: LlmsFile, input: LlmsInput): string {
   const stack = [stackLines(input.stack, input.about), memberLine(input.rust, input.about)].join("\n");
   return LLMS_TEMPLATES[file]
     .replaceAll("{{SITE_URL}}", input.siteUrl)
+    .replaceAll("{{PUBLISHED}}", publishedNames(input.stack))
     .replace("{{PRODUCTS}}", () => products)
     .replace("{{STACK}}", () => stack)
     .replace("{{NPM_PACKAGES}}", () => input.packages);
