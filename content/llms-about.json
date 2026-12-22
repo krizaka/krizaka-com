@@ -10,5 +10,9 @@
     "motion": "the motion lab: experimental visuals played on its own site, not a package",
     "java": "the Spring Boot building blocks (BOM, parent, starters, messaging, users, notifications, billing), published on Maven Central under com.krizaka",
     "ts": "the TypeScript building blocks of the products' back ends, on npm, one page per package"
+  },
+  "others": {
+    "agents": "the factory that ships our products: AI agents write the changes, checks can refuse them, another agent reviews them, a person keeps every decision that cannot be undone",
+    "rust": "the Rust building blocks of the Krizaka desktop apps: pure rule crates and Tauri plugins"
   }
 }

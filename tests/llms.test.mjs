@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { productLines, stackLines } from "../lib/llms-sections.ts";
+import { LLMS_TEMPLATES, productLines, renderLlmsText, stackLines } from "../lib/llms-sections.ts";
 import { PRODUCTS } from "../lib/products.ts";
 import { STACK } from "../lib/stack.ts";
 
@@ -11,7 +11,8 @@ const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const about = JSON.parse(read("content/llms-about.json"));
 const en = JSON.parse(read("messages/en.json"));
 const word = (s) => en.site.nav.status[s].label;
-const FILES = ["content/llms.txt", "content/llms-full.txt"];
+const FILES = Object.keys(LLMS_TEMPLATES);
+const template = (f) => LLMS_TEMPLATES[f];
 
 test("every product and every stack part has its line, and no line is left for what the site does not present", () => {
   assert.deepEqual(Object.keys(about.products).sort(), PRODUCTS.map((p) => p.id).sort());
@@ -46,7 +47,7 @@ test("a product or a stack part without its line fails the build, it is never le
 
 test("both files take their products and stack from the data, and type no product line of their own", () => {
   for (const f of FILES) {
-    const text = read(f);
+    const text = template(f);
     assert.match(text, /\{\{PRODUCTS\}\}/, `${f}: the products are data`);
     assert.match(text, /\{\{STACK\}\}/, `${f}: the stack is data`);
     for (const p of PRODUCTS)
@@ -58,7 +59,31 @@ test("every krizaka.com address in the files is a page the sitemap lists, never 
   const sitemap = read("app/sitemap.ts");
   const paths = [...sitemap.matchAll(/^\s+"(\/[a-z-]*)",$/gm)].map((m) => m[1]);
   for (const f of FILES)
-    for (const [, path] of read(f).matchAll(/\{\{SITE_URL\}\}\/en(\/[a-z-]+)?/g)) {
+    for (const [, path] of template(f).matchAll(/\{\{SITE_URL\}\}\/en(\/[a-z-]+)?/g)) {
       if (path) assert.ok(paths.includes(path), `${f}: /en${path} is not a page of the sitemap`);
     }
+});
+
+test("lists every product of the home", () => {
+  const input = {
+    siteUrl: "https://www.krizaka.com",
+    products: PRODUCTS,
+    stack: STACK,
+    agents: { id: "agents", name: "Krizaka Agents", url: "https://agents.krizaka.com" },
+    rust: { id: "rust", name: "Krizaka Rust", url: "https://rust.krizaka.com" },
+    about,
+    statusWord: word,
+    packages: "- @krizaka/ui@1.0.0",
+  };
+  for (const f of FILES) {
+    const text = renderLlmsText(f, input);
+    assert.doesNotMatch(text, /coming soon/i, `${f}: nothing promised as soon`);
+    assert.doesNotMatch(text, /\{\{/, `${f}: every placeholder is filled`);
+    assert.ok(
+      text.includes("Krizaka UI, Krizaka Java and Krizaka TypeScript"),
+      `${f}: the published parts, from STACK`,
+    );
+    for (const name of [...PRODUCTS.map((p) => p.name), "Krizaka Agents", "Krizaka Rust", "Krizaka Lab"])
+      assert.ok(text.includes(`- ${name}`), `${f}: ${name}`);
+  }
 });

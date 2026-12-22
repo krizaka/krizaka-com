@@ -20,7 +20,7 @@ import { ENGINE_USES } from "@/lib/engine-uses";
 import { contactHref } from "@/lib/contact";
 import { format, getDictionary, type TranslationDictionary } from "@/lib/i18n";
 import { productOrder } from "@/lib/home-sections";
-import { RELEASE_PRODUCT_IDS } from "@/lib/product-hosts";
+import { RELEASE_PRODUCT_IDS, siteState } from "@/lib/product-hosts";
 import { AGENT_CHAPTERS, AGENTS_ID, chapterUrl, howWeBuild } from "@/lib/how-we-build";
 import { PRODUCTS, type Product, type ProductStatus } from "@/lib/products";
 import { ENGINE } from "@/lib/story";
@@ -46,6 +46,7 @@ const fnRef = (p: Product) => <FootnoteRef n={nOf(p)} prefix="kz-note" />;
  *  release notes (the changelog filtered on the product). One link per destination; each accessible name names the product. */
 function Foot({ p, t, locale }: Readonly<{ p: Product; t: TranslationDictionary; locale: string }>) {
   const h = t.site.products;
+  const live = siteState(p.status) === "live";
   return (
     <>
       <ButtonLink
@@ -53,9 +54,9 @@ function Foot({ p, t, locale }: Readonly<{ p: Product; t: TranslationDictionary;
         variant="secondary"
         size="sm"
         rel="noopener"
-        ariaLabel={format(h.visitSiteAria, { name: p.name })}
+        ariaLabel={format(live ? h.visitSiteAria : h.visitWaitingAria, { name: p.name })}
       >
-        {h.visitSite} <ForwardIcon size={13} aria-hidden />
+        {live ? h.visitSite : h.visitWaiting} <ForwardIcon size={13} aria-hidden />
       </ButtonLink>
       {p.repoUrl && (
         <a href={p.repoUrl} aria-label={format(h.sourceAria, { name: p.name })}>

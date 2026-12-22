@@ -128,8 +128,6 @@
       "title": "One engine, the products it powers",
       "pageTitle": "One engine, and the products it powers",
       "lead": "Sovkora is the engine every Krizaka product's AI runs on: that is our core know-how. Each product proves it in its own field, on its own site, with its source on GitHub.",
-      "visit": "See the page (opening soon)",
-      "visitAria": "{name}: see the waiting page",
       "source": "Source",
       "sourceAria": "{name} — source on GitHub",
       "releaseNotes": "Release notes",
@@ -180,8 +178,10 @@
           "analytics": "usage analytics"
         }
       },
-      "visitSite": "See the page (opening soon)",
-      "visitSiteAria": "{name}: see the waiting page (new tab)"
+      "visitSite": "See the site",
+      "visitSiteAria": "{name}: see the site (new tab)",
+      "visitWaiting": "See the page (opening soon)",
+      "visitWaitingAria": "{name}: see the waiting page (new tab)"
     },
     "home": {
       "hero": {
@@ -853,7 +853,7 @@
         "depth": [
           "When a repository gets stuck on a red change, the crack is called. It starts from the goal: does each open change still make sense? It closes, folds or parks, and only then does it fix. It replaced the firefighter, who fixed first.",
           "We measure our speed. In early November it dropped: gates added one by one were piling up. We kept what protects, such as security, secrets, accessibility and honest pages, and relaxed or removed what slowed us without protecting.",
-          "Every rule now says what it must improve, and it counts what it refuses. The first measure of this new way of working is set for November 8, 2026."
+          "Every rule now says what it must improve, and it counts what it refuses."
         ]
       },
       "engine": {
@@ -1702,7 +1702,7 @@
             "You need SAML, enterprise SSO or multi-factor authentication: none of them is provided.",
             "You need a revocation that takes effect before the token expires."
           ],
-          "status": "0.1.0 on Maven Central (api, client, core). 0.2.0 — event schemas checked against their producers — is merged and ships in November.",
+          "status": "0.1.0 on Maven Central (api, client, core). 0.2.0 — event schemas checked against their producers — is merged.",
           "next": {
             "release": "BOM 0.2.0 manages this block at an unpublished 0.2.0: declare 0.1.0 explicitly until BOM 0.3.0.",
             "keys": "Session tokens signed by this service only, verified with its JWKS by the others — no shared secret."
@@ -1750,7 +1750,7 @@
             "Your application has no message broker and won't run one.",
             "You need mobile push: not a channel yet."
           ],
-          "status": "0.1.0 on Maven Central (the `-api` contract). The service is built from source or as an image; 0.2.0 ships in November.",
+          "status": "0.1.0 on Maven Central (the `-api` contract). The service is built from source or as an image.",
           "next": {
             "release": "BOM 0.2.0 manages this block at an unpublished 0.2.0: declare 0.1.0 explicitly until BOM 0.3.0."
           },
@@ -1802,7 +1802,7 @@
             "You need invoices, taxes or card payments: billing counts credits; collecting money is yours (a top-up credits a wallet).",
             "Your capabilities are not AI work — today. The contract still names Sovkora's (CHAT, IMAGE, AUDIO, VIDEO, AGENT) and its measurements (tokens, GPU seconds…); see below."
           ],
-          "status": "0.1.0 on Maven Central (api, client). 0.2.0 — the outbox implements `OutboxStore.append`, every event has its JSON Schema — is merged and ships in November.",
+          "status": "0.1.0 on Maven Central (api, client). 0.2.0 — the outbox implements `OutboxStore.append`, every event has its JSON Schema — is merged.",
           "next": {
             "vocabulary": "Decided: capabilities and units become keys declared in the price book, measurements a map of quantities; Sovkora keeps its enums in Sovkora. A reusable billing block cannot speak one product's vocabulary.",
             "release": "BOM 0.2.0 manages this block at an unpublished 0.2.0: declare 0.1.0 explicitly until BOM 0.3.0."

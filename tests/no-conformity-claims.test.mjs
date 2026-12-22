@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("llms-full.txt does not claim Law 25, GDPR or PIPEDA conformity", () => {
-  const text = read("content/llms-full.txt");
+  const text = read("lib/llms-sections.ts");
   assert.doesNotMatch(text, /\((Law 25|GDPR|PIPEDA)[^)]*by architecture\)/);
   assert.doesNotMatch(text, /\b(GDPR|Law 25)[- ]compli/i);
 });

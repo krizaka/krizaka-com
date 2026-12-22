@@ -16,7 +16,7 @@ test("the messages show no address", () => {
 });
 
 test("the machine-read surfaces show no address: llms files, JSON-LD", () => {
-  for (const f of ["content/llms.txt", "content/llms-full.txt"]) assert.deepEqual(read(f).match(ADDRESS) ?? [], [], f);
+  for (const f of ["lib/llms-sections.ts"]) assert.deepEqual(read(f).match(ADDRESS) ?? [], [], f);
   const ld = read("lib/structured-data.ts");
   assert.doesNotMatch(ld, /\bemail:/, "the Organization node carries no e-mail");
   assert.deepEqual(ld.match(ADDRESS) ?? [], []);
