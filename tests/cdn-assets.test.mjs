@@ -402,6 +402,45 @@ test("prune keeps an object uploaded in the last 7 days that no merged manifest 
   assert.match(logs2.join("\n"), /kept 1 unnamed object\(s\) uploaded in the last 168 h/);
 });
 
+test("prune keeps both hashes of one name when a consumer's manifest still references the other (krizaka-internal#2652)", async () => {
+  const manifest = { root: "sites", files: { "home/x.webp": "aaaaaaaaaa" } };
+  const consumer = { root: "sites", files: { "home/x.webp": "bbbbbbbbbb" } };
+  const listing = {
+    "/site/": [],
+    "/sites/": [{ ObjectName: "www", IsDirectory: true }],
+    "/sites/www/": [{ ObjectName: "home", IsDirectory: true }],
+    "/sites/www/home/": [
+      { ObjectName: "x.aaaaaaaaaa.webp", IsDirectory: false, LastChanged: "2020-01-01T00:00:00" },
+      { ObjectName: "x.bbbbbbbbbb.webp", IsDirectory: false, LastChanged: "2020-01-01T00:00:00" },
+      { ObjectName: "x.cccccccccc.webp", IsDirectory: false, LastChanged: "2020-01-01T00:00:00" },
+    ],
+  };
+  const fetchImpl = async (url) => {
+    const key = Object.keys(listing).find((k) => url.endsWith(k));
+    return { ok: true, status: 200, json: async () => (key ? listing[key] : []) };
+  };
+  const now = Date.parse("2026-12-01T00:00:00Z");
+  const withConsumer = await prune({ cfg, manifest, consumers: [consumer], now, fetchImpl, log: () => {} });
+  assert.deepEqual(withConsumer, ["sites/www/home/x.cccccccccc.webp"]);
+  // The failure planted: without the consumer's manifest the same object would be listed.
+  const without = await prune({ cfg, manifest, now, fetchImpl, log: () => {} });
+  assert.ok(without.includes("sites/www/home/x.bbbbbbbbbb.webp"));
+});
+
+test("prune --yes refuses to run without the consumers' manifests", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "cdn-assets-"));
+  const calls = [];
+  const fetchImpl = async (url, init = {}) => {
+    calls.push(init.method ?? "GET");
+    return { ok: true, status: 200, json: async () => [] };
+  };
+  await assert.rejects(
+    main(["prune", "--yes"], { env, fetchImpl, log: () => {}, manifestFile: join(dir, "m.json") }),
+    /refuses to delete without the manifests of the other consumers/,
+  );
+  assert.deepEqual(calls, []);
+});
+
 test("two files of the same name in different folders keep two entries", async () => {
   const dir = mkdtempSync(join(tmpdir(), "cdn-assets-"));
   mkdirSync(join(dir, "web"));
