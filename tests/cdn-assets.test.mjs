@@ -15,6 +15,7 @@ import {
   purgeUnhashed,
   readManifest,
   versioned,
+  writeSiteRegistry,
 } from "../scripts/cdn-assets.mjs";
 
 const cfg = { apiKey: "secret-key", zone: "kz-zone", endpoint: "storage.bunnycdn.com", pullZone: "cdn.example.net" };
@@ -156,10 +157,10 @@ test("the committed manifest names every media the site draws", () => {
     ...["mp4", "jpg"].map((e) => `home/kit/challenge-v.${e}`),
   ];
   for (const path of need) assert.match(files[path] ?? "", /^[0-9a-f]{10}$/, path);
-  // The products carry their own media on their own sites: no product page recording, gallery or doc screenshot is left —
+  // The products carry their own media on their own sites, except the areas www.sovkora.com reads from this manifest under sites/sovkora/ (home, web steps, mobile, films, video, gallery, gallery-video, compare, cinema, showcase; krizaka-internal#7455, #7687): no product page recording, gallery or doc screenshot is left —
   // but the recordings www.sovkora.com plays (its home take and web steps: sovkora-web-client reads this manifest) and the real takes /story plays in its lightbox (lib/story-takes.ts: the engine's Old Port render) the film and clips www.sovkora.com plays (products/sovkora/films/) and the phone clips of Orazaka's mobile app as the demo persona (products/sovkora/mobile/, sovkora-web-client#245).
   const gone = Object.keys(files).filter((path) =>
-    /^(docs\/sovkora\/|home\/backdrop\/|home\/kit-native\/|home\/kit\/(frames|reel)|products\/sovkora\/(?!home\/take-|web\/step-|mobile\/|films\/|video\/old-port))/.test(
+    /^(docs\/sovkora\/|home\/backdrop\/|home\/kit-native\/|home\/kit\/(frames|reel)|products\/sovkora\/(?!home\/|web\/step-|mobile\/|films\/|video\/|gallery\/|gallery-video\/|compare\/|cinema\/|showcase\/))/.test(
       path,
     ),
   );
@@ -481,4 +482,13 @@ test("the manifest PR commits the asset registry with the manifest (krizaka-inte
     calls.find((c) => c[0] === "git" && c[1] === "add"),
     ["git", "add", "--", "/repo/lib/cdn-manifest.json", "/repo/lib/assets.json"],
   );
+});
+
+test("the registry is rebuilt in its own process, never imported while the upload's top-level await is pending", () => {
+  const calls = [];
+  const file = writeSiteRegistry((cmd, args) => calls.push([cmd, args]));
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], process.execPath);
+  assert.match(calls[0][1].at(-1), /scripts[\\/]assets-registry\.mjs$/);
+  assert.match(file, /lib[\\/]assets\.json$/);
 });
