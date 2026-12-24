@@ -878,10 +878,12 @@ const COMMANDS = {
   readme: runReadme,
 };
 
-/** The site's registry (scripts/assets-registry.mjs), rebuilt from the manifest just written; loaded on use (it reads this module). */
-async function writeSiteRegistry() {
-  const { writeRegistry } = await import("./assets-registry.mjs");
-  return writeRegistry();
+/** The site's registry (scripts/assets-registry.mjs), rebuilt from the manifest just written. It runs in its own process:
+    the registry library imports this module, and importing it from here while this file's top-level await is pending never settles. */
+export function writeSiteRegistry(run = execFileSync) {
+  const script = resolve(dirname(fileURLToPath(import.meta.url)), "assets-registry.mjs");
+  run(process.execPath, ["--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", script], { stdio: "ignore" });
+  return resolve(dirname(MANIFEST), "assets.json");
 }
 
 export async function main(
