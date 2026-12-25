@@ -388,8 +388,8 @@
 
   ```
   org/v<n>/                 Krizaka's own data, the defaults of the family: org.json + apps/<app>.json (@krizaka/org),
-                            defaults/<kind>/ + defaults/tones/<brand>/, brand/<brand>/, maps/{tiles,fonts}/, films/<series>/, discovery/
-  sites/<site>/<kind>/…     what one public site shows (www, blog, ui, java, each dev site), hashed: home, tour, gallery, docs, personas…
+                            defaults/<kind>/ + defaults/tones/<brand>/, brand/<brand>/ (the products, Kridoc, Krizaka Agents), maps/{tiles,fonts}/, films/<series>/, discovery/
+  sites/<site>/<kind>/…     what one public site shows (www, blog, ui, java, each product's site, Kridoc's included; no app folder for Kridoc), hashed: home, tour, gallery, docs, personas…
   apps/<app>/<kind>/…       runtime data of one app only (defaults, uploads, generated) — e.g. apps/folioviv/defaults/
   pr-assets/<repo>/<topic>/ PR evidence (§5.1)
   ```

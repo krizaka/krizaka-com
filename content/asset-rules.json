@@ -122,6 +122,12 @@
       "pages": ["TO VALIDATE: no source of krizaka.com names it"]
     },
     {
+      "match": "products/kridoc/",
+      "owner": "kridoc",
+      "origin": "test",
+      "pages": ["https://www.kridoc.com/"]
+    },
+    {
       "match": "people/ui/",
       "owner": "krizaka-ui",
       "origin": "design",

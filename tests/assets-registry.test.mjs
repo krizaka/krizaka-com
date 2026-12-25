@@ -80,6 +80,21 @@ test("a file that no rule names is refused: its owner and origin are decided, ne
   );
 });
 
+test("Kridoc's recordings have an owner in the asset rules", () => {
+  const logical = "products/kridoc/home/add-en.mp4";
+  const manifest = fixture({ [logical]: "0000000009" });
+  const { assets } = buildRegistry({ manifest, local: [], rules: readSources(ROOT).rules });
+  assert.deepEqual(assets, [
+    {
+      location: cdnUrlOf(manifest, logical),
+      kind: "video",
+      owner: "kridoc",
+      origin: "test",
+      pages: ["https://www.kridoc.com/"],
+    },
+  ]);
+});
+
 test("every entry has an owner, an origin of the closed set and at least one page", () => {
   for (const a of registry.assets) {
     assert.ok(a.owner, `${a.location}: no owner`);
