@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { linksOf, renderAt, setRouteLocale } from "./helpers/render.mjs";
+import { linksOf, renderAt, setRouteLocale, textOf } from "./helpers/render.mjs";
 
 const WORDS = {
   fr: {
@@ -17,7 +17,7 @@ test("a lost visitor gets the ways back and no bird", async () => {
     const html = await renderAt("app/[locale]/not-found.tsx", `/${locale}/nowhere`);
     const [, h1] = /<h1[^>]*>(.*?)<\/h1>/s.exec(html);
     assert.match(h1, /<span aria-hidden="true"[^>]*>404<\/span>/, "the code is drawn, never read aloud");
-    assert.equal(h1.replace(/<span.*?<\/span>/s, "").replaceAll(/<[^>]+>/g, ""), words.title);
+    assert.equal(textOf(h1), `404${words.title}`);
     assert.ok(html.includes(words.text), words.text);
     assert.deepEqual(
       linksOf(html).map(({ href, text }) => [href, text]),

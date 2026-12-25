@@ -71,12 +71,19 @@ export async function renderAt(file, path, props = {}) {
   );
 }
 
+/** What follows `end` in a piece of HTML; the whole piece without it. */
+const after = (piece, end) => (piece.includes(end) ? piece.slice(piece.indexOf(end) + end.length) : piece);
+
 /** The words of an HTML fragment, without its drawings. */
-export const textOf = (html) =>
-  html
-    .replaceAll(/<svg.*?<\/svg>/gs, "")
-    .replaceAll(/<[^<>]+>/g, "")
+export const textOf = (html) => {
+  const words = html.split("<svg").map((piece) => after(piece, "</svg>"));
+  return words
+    .join("")
+    .split("<")
+    .map((piece) => after(piece, ">"))
+    .join("")
     .trim();
+};
 
 /** The links of an HTML fragment, in order: address, visible text, `aria-current`. */
 export const linksOf = (html) =>
