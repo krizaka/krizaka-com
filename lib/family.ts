@@ -10,6 +10,9 @@ import { typo } from "./typography.ts";
 
 export type Member = (typeof family)[number];
 
+/** The kinds this site picks out, of the org's closed set. */
+const Kind = { Blog: "blog", Library: "library" } as const satisfies Record<string, Member["kind"]>;
+
 /** The members that have a mark of their own. */
 const MARKS: readonly MarkId[] = ["krizaka", "sovkora", "verikora", "folioviv", "kridoc", "agents"];
 const hasMark = (member: Member): member is Member & { id: MarkId } => (MARKS as readonly string[]).includes(member.id);
@@ -18,13 +21,13 @@ const hasMark = (member: Member): member is Member & { id: MarkId } => (MARKS as
 export const MARKED = family.filter(hasMark);
 export const PRODUCTS = MARKED.filter((member) => member.group === "products");
 /** The four public libraries. Krizaka Lab is open source too, but it holds experiments, not a library: it is not listed. */
-export const LIBRARIES = family.filter((member) => member.kind === "library");
+export const LIBRARIES = family.filter((member) => member.kind === Kind.Library);
 /** The sites that wear the Krizaka mark: the blog, then the libraries. */
-export const UNDER_THE_KRIZAKA_MARK = [...family.filter((member) => member.kind === "blog"), ...LIBRARIES];
+export const UNDER_THE_KRIZAKA_MARK = [...family.filter((member) => member.kind === Kind.Blog), ...LIBRARIES];
 
 /** A member's name; the blog's is a common noun, « Blogue » in French: the library's label, the org does not translate it yet. */
 export const nameOf = (member: Member, locale: Locale): string =>
-  (member.kind === "blog" && familyLabels[locale].company?.blog) || member.name;
+  (member.kind === Kind.Blog && familyLabels[locale].company?.blog) || member.name;
 
 /** The org's one line of a member, to read beside its name: the org starts some with « Sovkora : », already said by the name. */
 export function sentenceOf(member: Member, locale: Locale): string {

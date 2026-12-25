@@ -34,18 +34,15 @@ export function Sentences({
   label,
   ordered = false,
 }: Readonly<{ rows: readonly string[]; label: string; ordered?: boolean }>) {
-  const List = ordered ? "ol" : "ul";
+  const Tag = ordered ? "ol" : "ul";
   return (
-    <List
-      aria-label={label}
-      className="m-0 list-none divide-y divide-border-default border-y border-border-default p-0"
-    >
+    <Tag aria-label={label} className="m-0 list-none divide-y divide-border-default border-y border-border-default p-0">
       {rows.map((row) => (
         <li key={row} className="py-5 text-body-lg text-fg">
           <span className="block max-w-[58ch]">{row}</span>
         </li>
       ))}
-    </List>
+    </Tag>
   );
 }
 
