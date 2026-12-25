@@ -5,6 +5,7 @@ import { family, org } from "@krizaka/org";
 
 import { importsOf, read } from "./helpers/source.mjs";
 import { linksOf, renderAt, textOf } from "./helpers/render.mjs";
+import { createFetcher } from "../scripts/registry-fetch-lib.mjs";
 
 const { HOME_SECTIONS } = await import("@/lib/home");
 const { LIBRARIES, PRODUCTS, sentenceOf } = await import("@/lib/family");
@@ -186,9 +187,8 @@ test("the servers are in Canada, as the deployment files say", async () => {
   const region = (yaml) => yaml.match(/^region:\s*(\S+)/m)?.[1];
   assert.equal(region(read("deploy/digitalocean/app.yaml")), "tor", "krizaka-com leaves Canada");
   const url = "https://raw.githubusercontent.com/krizaka/verikora/main/deploy/digitalocean/dev.app.yaml";
-  const res = await fetch(url);
-  assert.ok(res.ok, `${url}: ${res.status}`);
-  assert.equal(region(await res.text()), "tor", "verikora leaves Canada");
+  // GitHub answers 503 now and then: the site's own reader asks again, and throws when the file is really gone.
+  assert.equal(region(await createFetcher({ baseDelayMs: 500 })(url, "text")), "tor", "verikora leaves Canada");
 });
 
 test("the old products address lands on the products section", async () => {
