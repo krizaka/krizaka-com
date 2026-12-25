@@ -11,7 +11,7 @@ import {
   showcaseSlides,
   slideSeconds,
 } from "../lib/home-showcase.ts";
-import { barHref } from "../lib/bar-href.ts";
+import { localized, NAV_BAR_LINKS } from "../lib/nav.ts";
 import { boardProblems, clipsOf, maxCredits, shotsOf, tallFilter } from "../scripts/home-showcase.mjs";
 
 // The home's carousels (founder, 2026-11-05, krizaka-internal#2450): the hero's and one per product, Sovkora in the centre;
@@ -271,14 +271,10 @@ test("every Runway run is logged with its model and credits, and the issue stays
   }
 });
 
-test("the bar's « Products » scrolls on the home and leads to the home's section from elsewhere", () => {
-  const products = { href: "/#products" };
-  assert.equal(barHref(products, "fr", "/fr"), "#products");
-  assert.equal(barHref(products, "en", "/en/"), "#products");
-  assert.equal(barHref(products, "fr", "/fr/services"), "/fr#products");
-  assert.equal(barHref({ href: "/services" }, "fr", "/fr"), "/services");
-  for (const f of ["app/components/SiteBar.tsx", "app/components/MobilePanel.tsx"])
-    assert.match(read(f), /<Link href=\{barHref\(l, locale, path\)\}>/, f);
+test("the bar's « Products » leads to the home's section, in the page's language", () => {
+  const products = NAV_BAR_LINKS.find((l) => l.id === "products");
+  assert.equal(localized(products.href, "fr"), "/fr#products");
+  assert.equal(localized(products.href, "en"), "/en#products");
 });
 
 test("AGENTS.md says the new rules: the home's order (§ 2) and that no block of the home moves (§ 4)", () => {

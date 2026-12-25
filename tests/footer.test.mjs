@@ -1,51 +1,30 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { linksOf, renderAt } from "./helpers/render.mjs";
 
-// The story lives in the footer's « Krizaka » column — the family's (@krizaka/ui 3.39, krizaka-ui#438, one calm band):
-// our story, the blog and contact, in the reader's language. www no longer repeats them in a column of its own.
+// The footer (krizaka-internal#8101): the family's strip, this site's own pages in the reader's language, then one line with the
+// company's legal identity, its legal pages and its accounts, read from @krizaka/org.
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const messages = (lang) => JSON.parse(read(`messages/${lang}.json`));
 const footer = read("app/components/SiteFooter.tsx");
 
-// The footer as the admin configures it (founder, 2026-11-01): lib/footer.ts in the settings shape of the apps
-// (@krizaka/ui FooterSettings), valid by the same rules the admin form applies; three columns, the company named once.
-test("the footer's settings pass the admin's validation: products, open source, Krizaka, then the legal line", async () => {
-  const { footerSettingsProblems } = await import("@krizaka/ui/site-footer");
-  const { footerSettings } = await import("../lib/footer.ts");
-  assert.deepEqual(footerSettingsProblems(footerSettings), []);
-  assert.deepEqual(
-    footerSettings.columns.map((c) => c.id),
-    ["products", "open-source", "company"],
-  );
-  // The legal identity, once: the registered name and the NEQ, as the law asks (lib/site.ts COMPANY), never an address.
-  assert.equal(footerSettings.legal.legalName, "Technologies Krizaka Inc.");
-  assert.match(footerSettings.legal.neq, /^\d{10}$/);
-  // Products by their commercial name (@krizaka/org displayName), on their www address, never a dev host.
-  const products = footerSettings.columns[0];
-  assert.equal(
-    products.status,
-    "development",
-    "every product is in development (the org data): one status on the heading",
-  );
-  // Krizaka Agents (krizaka-internal#4183) is the one link on its own site (the default Pages address, then agents.krizaka.com).
-  for (const l of products.links.filter((x) => x.label !== "Krizaka Agents")) assert.match(l.href, /^https:\/\/www\./);
-  const { family } = await import("@krizaka/org");
-  assert.equal(products.links.at(-1).href, family.find((m) => m.id === "agents").urls.site);
-  assert.equal(products.links.at(-1).label, "Krizaka Agents", "Krizaka Agents is the last link of the Products column");
-});
-
-test("every message key of the footer's settings exists in both languages, the company is named once", () => {
-  const keys = [...read("lib/footer.ts").matchAll(/(?:labelKey|titleKey): "([\w.]+)"/g)].map((m) => m[1]);
-  assert.ok(keys.length >= 8);
-  for (const l of ["en", "fr"]) {
-    const m = messages(l);
-    for (const key of keys) assert.equal(typeof key.split(".").reduce((n, p) => n?.[p], m), "string", `${l}: ${key}`);
-    // No « A Technologies Krizaka company » line beside the legal identity: the company is named once.
-    assert.equal(m.site.footer.signature, undefined, `${l}: site.footer.signature`);
-    assert.equal(m.site.footer.company, undefined, `${l}: site.footer.company`);
+test("the footer's own row is this site's pages, named in both languages; no column, no version, no repository", async () => {
+  const words = {
+    fr: ["Nos services", "Notre histoire", "Journal des changements", "Contact"],
+    en: ["Our services", "Our story", "Changelog", "Contact"],
+  };
+  for (const locale of ["fr", "en"]) {
+    const html = await renderAt("app/components/SiteFooter.tsx", `/${locale}`);
+    const [, row] = /<nav[^>]*data-own-links[^>]*>(.*?)<\/nav>/s.exec(html);
+    assert.deepEqual(
+      linksOf(row).map((l) => l.text),
+      words[locale],
+    );
+    assert.doesNotMatch(html, /github\.com|>v\d+\.\d+/, "no repository, no version");
   }
-  assert.doesNotMatch(footer, /signature|org\.footer\.line|COMPANY/);
+  // No « A Technologies Krizaka company » line beside the legal identity: the company is named once.
+  for (const l of ["en", "fr"]) assert.equal(messages(l).site.footer.signature, undefined, l);
 });
 
 test("the footer's story label exists in both languages", () => {
@@ -79,74 +58,43 @@ test("no page renders a footer of its own", () => {
   assert.deepEqual(offenders, []);
 });
 
-// One SiteFooter, the « site » variant, drawn from the settings (never columns typed in the component).
-test("the footer is @krizaka/ui's one SiteFooter, the site variant, drawn from lib/footer.ts", () => {
-  assert.match(footer, /variant="site"/);
-  assert.equal(footer.match(/<FamilyFooter(?=[\s>])/g)?.length, 1);
-  assert.match(footer, /config=\{config\}/);
-  assert.doesNotMatch(footer, /<FamilyFooter\.Column/);
+test("the footer is @krizaka/ui's one SiteFooter, never columns typed in the component", () => {
+  assert.equal(footer.match(/<LibraryFooter(?=[\s>])/g)?.length, 1);
+  assert.match(footer, /columns: \[\]/);
+  assert.doesNotMatch(footer, /<LibraryFooter\.Column/);
 });
 
 // check-arrival.mjs clicks every internal footer link and waits for its path: a link whose address answers 308 never
 // arrives (com#561: « All of open source » pointed at /open-source, which goes to /docs).
 test("no internal footer link is the source of a redirect", async () => {
-  const { footerSettings } = await import("../lib/footer.ts");
+  const { FOOTER_LINKS } = await import("../lib/footer.ts");
+  const { PAGE_TEMPLATES } = await import("../lib/page-templates.ts");
   const { uiRedirects } = await import("../lib/ui-redirects.ts");
+  const { org } = await import("@krizaka/org");
   const sources = new Set(uiRedirects().map((r) => r.source.replace(":locale(en)?", "en")));
-  const internal = footerSettings.columns
-    .flatMap((c) => c.links)
-    .filter((l) => !l.external)
-    .map((l) => l.href);
-  internal.push(
-    ...[footerSettings.legal.links ?? []]
-      .flat()
-      .map((l) => l.href)
-      .filter((h) => h?.startsWith("/")),
-  );
-  // The column holds at most six links (FOOTER_LIMITS): « All of open source » gave way to Krizaka Rust; the bar keeps Docs.
-  for (const href of internal) assert.ok(!sources.has(`/en${href}`) && !sources.has(`/fr${href}`), `${href} redirects`);
-});
-
-// Krizaka's Instagram (founder, 2026-11-06, krizaka-internal#365) and LinkedIn (krizaka-internal#3141): the footer's last line
-// shows the accounts the settings choose by id; the address is @krizaka/org's (`org.links.social`), never typed in this site.
-test("the footer shows Instagram and LinkedIn on its last line, the addresses read from @krizaka/org", async () => {
-  const { resolveFooterSettings } = await import("@krizaka/ui/site-footer");
-  const { org } = await import("@krizaka/org");
-  const { footerSettings } = await import("../lib/footer.ts");
-  assert.deepEqual(
-    footerSettings.social,
-    org.links.social.map((s) => s.id),
-  );
-  assert.deepEqual(footerSettings.social, ["instagram", "facebook", "youtube", "linkedin"]);
-  const config = resolveFooterSettings(footerSettings, (key) => key, org.links.social);
-  assert.deepEqual(
-    config.social,
-    org.links.social.map((s) => ({ id: s.id, label: s.label, href: s.url })),
-  );
-  assert.equal(config.social.length, 4);
-  assert.match(footer, /org\.links\.social/);
-  assert.doesNotMatch(read("lib/footer.ts"), /instagram\.com|linkedin\.com|No social link yet/);
-});
-
-// The glyph of each account is its own (krizaka-ui#1065): rendered, the four links carry four distinct drawings.
-test("the footer draws every org social account with its own glyph", async () => {
-  const { createElement } = await import("react");
-  const { renderToStaticMarkup } = await import("react-dom/server");
-  const { resolveFooterSettings, SiteFooter } = await import("@krizaka/ui/site-footer");
-  const { org } = await import("@krizaka/org");
-  const { footerSettings } = await import("../lib/footer.ts");
-  const config = resolveFooterSettings(footerSettings, (key) => key, org.links.social);
-  const html = renderToStaticMarkup(createElement(SiteFooter, { current: "krizaka", variant: "site", config }));
-  const drawings = new Set();
-  for (const s of org.links.social) {
-    const link = html.match(
-      new RegExp(`<a[^>]*href="${s.url.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}"[^>]*>.*?</a>`),
-    );
-    assert.ok(link, `${s.id} is linked to the org's address`);
-    const icon = link[0].match(/data-kz-icon="(\w+)"/);
-    assert.ok(icon, `${s.id} has a glyph`);
-    assert.match(icon[1].toLowerCase(), new RegExp(s.id), `${s.id} draws its own glyph`);
-    drawings.add(icon[1]);
+  for (const href of [...FOOTER_LINKS.map((l) => l.href), ...org.footer.legal.map((l) => `/${l.id}`)]) {
+    assert.ok(href in PAGE_TEMPLATES, `${href} is a page of this site`);
+    assert.notEqual(PAGE_TEMPLATES[href], "redirect", href);
+    assert.ok(!sources.has(`/en${href}`) && !sources.has(`/fr${href}`), `${href} redirects`);
   }
-  assert.equal(drawings.size, org.links.social.length, "one distinct glyph per account");
+});
+
+// Krizaka's accounts (krizaka-internal#365, #3141) and their glyphs, one each (krizaka-ui#1065): the address is @krizaka/org's
+// (`org.links.social`), never typed in this site.
+test("the footer draws the org's four accounts, each with its own glyph", async () => {
+  const { org } = await import("@krizaka/org");
+  const html = await renderAt("app/components/SiteFooter.tsx", "/fr");
+  assert.deepEqual(
+    org.links.social.map((s) => s.id),
+    ["instagram", "facebook", "youtube", "linkedin"],
+  );
+  const drawings = org.links.social.map((s) => {
+    const link = [...html.matchAll(/<a\b.*?<\/a>/gs)].find(([a]) => a.includes(`href="${s.url}"`));
+    assert.ok(link, `${s.id} is linked to the org's address`);
+    const icon = /data-kz-icon="(\w+)"/.exec(link[0]);
+    assert.match(icon?.[1].toLowerCase() ?? "", new RegExp(s.id), `${s.id} draws its own glyph`);
+    return icon[1];
+  });
+  assert.equal(new Set(drawings).size, org.links.social.length, "one distinct glyph per account");
+  assert.doesNotMatch(footer + read("lib/footer.ts"), /instagram\.com|linkedin\.com/);
 });

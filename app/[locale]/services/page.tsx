@@ -13,7 +13,6 @@ import { floorFigure } from "@/lib/figure-floor";
 import { npmPackages, npmWeeklyDownloads } from "@/lib/registry-versions";
 import { SERVICES_PAGE_ORDER, SERVICES_PROOF, type ServicesProofId } from "@/lib/services-page";
 import { buildServiceJsonLd, type Locale } from "@/lib/structured-data";
-import SiteBar from "@/app/components/SiteBar";
 import ButtonLink from "@/app/components/ButtonLink";
 import { JsonLd } from "@/app/components/JsonLd";
 import { OfferList } from "@/app/components/lists/OfferList";
@@ -90,7 +89,6 @@ export default async function ServicesPage({ params }: Readonly<Props>) {
           covers: SERVICES_PAGE_ORDER.offers.map((id) => s.offers[id].name),
         })}
       />
-      <SiteBar />
 
       <PageHero eyebrow={s.eyebrow} title={s.title} lead={s.lead} align="center" className="svc-page">
         <div className="svc-hero-extra">

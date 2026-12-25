@@ -6,21 +6,16 @@ import { misplaced, SITE_AREA_NAMES } from "../scripts/bunny-layout.mjs";
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const messages = (l) => JSON.parse(read(`messages/${l}.json`));
 
-test("only the footer links to the blog (founder, 2026-11-01): not the bar, not the mobile panel", () => {
+test("only the footer's family strip links to the blog (founder, 2026-11-01): not the bar", () => {
   assert.match(read("lib/site.ts"), /BLOG_URL = "https:\/\/blog\.krizaka\.com"/);
-  for (const f of ["app/components/SiteBar.tsx", "app/components/MobilePanel.tsx", "lib/nav.ts"])
-    assert.doesNotMatch(read(f).replace(/\/\*[\s\S]*?\*\//g, ""), /BLOG_URL|m\.blog|menu\.blog/, f);
-  // The footer's blog link is its « Krizaka » column, in the footer's settings (lib/footer.ts), never in the component.
-  assert.doesNotMatch(read("app/components/SiteFooter.tsx"), /BLOG_URL|f\.story|f\.contact/);
-  assert.match(read("lib/footer.ts"), /href: BLOG_URL/);
-  for (const l of ["en", "fr"]) {
-    const m = messages(l).site;
-    assert.equal(m.menu.blog, undefined, `${l}: menu.blog`);
-    assert.ok(m.footer.blog, l);
-  }
+  for (const f of ["app/components/SiteBar.tsx", "lib/nav.ts", "lib/footer.ts"])
+    assert.doesNotMatch(read(f), /BLOG_URL|blog/i, f);
+  // The strip's blog is the org's (lib/family.ts, tests/family.test.mjs).
+  assert.match(read("lib/family.ts"), /member\.kind === "blog"/);
+  for (const l of ["en", "fr"]) assert.equal(messages(l).site.menu.blog, undefined, `${l}: menu.blog`);
 });
 
-test("the home has no blog section any more (two views, 2026-10-17): the blog is reached from the bar, the panel and the footer", () => {
+test("the home has no blog section any more (two views, 2026-10-17): the blog is reached from the footer", () => {
   assert.doesNotMatch(read("app/[locale]/page.tsx"), /LatestPosts/);
   for (const f of ["app/components/home/LatestPosts.tsx", "lib/blog-posts.ts", "lib/blog-feed.ts"])
     assert.ok(!existsSync(new URL(`../${f}`, import.meta.url)), `${f} came back`);

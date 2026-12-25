@@ -32,43 +32,20 @@
 :root {
   --kz-page-max: 72rem; /* the content of a page (1152 px) */
   --kz-page-max-docs: 88rem; /* the documentation: sidebar · page · table of contents */
-  --kz-hero-top: clamp(112px, 14vw, 156px); /* a hero clears the floating bar */
-  --kz-anchor-offset: 96px; /* an anchor lands under the bar */
+  --kz-hero-top: clamp(2.5rem, 7vw, 5rem); /* from the bar, which is in the flow, to a page's title */
+  --kz-anchor-offset: 96px; /* an anchor lands under the sticky bar */
 }
-/* The bar is as wide as the page under it (the frame of the docs on /docs): its edges are the content's edges. Not
-   in a layer, so it wins over NavBar's own max-width utilities; it keeps that width when it tightens on scroll. */
-.kz-site-bar-wrap {
-  padding-inline: var(--kz-page-gutter, clamp(16px, 3.2vw, 32px));
-}
-/* The bar floats 0.75rem under the top edge (SiteBar: top-3). Under that gap the page scrolls: this strip paints the
-   page's surface over it, so no line of text shows above the bar (tests/site-bar-flush.test.mjs). */
-.kz-site-bar-wrap::before {
-  content: "";
-  position: absolute;
-  inset: -0.75rem 0 auto 0; /* from the viewport top down to the bar */
-  height: 0.75rem;
-  background: var(--kz-surface-0);
-}
-.kz-site-bar,
-.kz-site-bar[data-compact] {
-  max-width: var(--kz-page-max);
-}
-.kz-site-bar[data-frame="docs"] {
-  max-width: var(--kz-page-max-docs);
-}
-/* The brand of the bar: the mark and the word, one link home (the products are presented there). */
-.kz-site-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  text-decoration: none;
-}
-.kz-site-brand-word {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--kz-text-primary);
+/* Stand-in (krizaka-internal#8090): PageHero puts its `aside` above the title under 720 px (it was made for a picture) and
+   keeps two columns down to 721 px. In a `.site-hero` the aside is the lead, the state and the action: it stays after the
+   title, and the two columns start where each sentence of the title holds on one line beside it. */
+@media (max-width: 74.999rem) {
+  .site-hero > .kz-frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-hero .kz-hero-aside {
+    order: 0;
+    justify-content: flex-start;
+  }
 }
 /* A subject's hue (a building block…): its rail, icon tile, bird, light and numbers — the --kz-hue contract of the
    blocks. Krizaka palette only (blues and ink, never a product colour); --kz-hue is decorative (≥ 3:1 on the surfaces),
@@ -141,13 +118,13 @@ html.light [data-hue="ink"] {
 }
 
 :root {
-  /* The Krizaka typography: the files of @krizaka/fonts, loaded and preloaded by next/font/local in the locale layout
-     (--font-kz-*: hashed families with their own adjusted fallback), in the token roles. The site's older styles read
-     --font-display / --font-mono: they follow the tokens. */
+  /* The two faces of the register: the files of @krizaka/fonts, loaded and preloaded by next/font/local in the locale layout
+     (--font-kz-*: hashed families with their own adjusted fallback). The product register gives the title face to
+     --kz-font-display and the system's monospace to --kz-font-mono (@krizaka/ui/blocks.css, on <html>): neither is set here.
+     The styles of the pages not redrawn yet read --font-display / --font-mono: they follow the tokens. */
   --kz-font-sans:
     var(--font-kz-text), "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --kz-font-display: var(--font-kz-display), "Young Serif", Georgia, serif;
-  --kz-font-mono: var(--font-kz-mono), "Courier Prime", "Courier New", ui-monospace, Menlo, monospace;
+  --kz-font-product-display: var(--font-kz-display), "Plus Jakarta Sans", system-ui, sans-serif;
   --font-display: var(--kz-font-display);
   --font-mono: var(--kz-font-mono);
 
@@ -201,8 +178,6 @@ html.light ::selection {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
@@ -210,7 +185,7 @@ body {
   color: var(--kz-text-primary);
   font-family: var(--kz-font-text);
   font-feature-settings: "cv02", "cv03", "cv04";
-  letter-spacing: 0; /* Atkinson Hyperlegible Next is drawn open: no tightening (Cahier) */
+  letter-spacing: 0; /* Atkinson Hyperlegible Next is drawn open: no tightening */
   min-height: 100dvh;
   overflow-x: hidden;
   transition:
@@ -279,11 +254,6 @@ body {
   ) {
   outline: none;
   box-shadow: none;
-}
-
-/* The search field of the command palette (@krizaka/ui/command) is its whole bar: the palette marks it, not a ring. */
-[cmdk-input]:focus-visible {
-  outline: none;
 }
 
 ::selection {

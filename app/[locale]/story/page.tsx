@@ -28,7 +28,6 @@ import {
 } from "@/lib/story";
 import { clipOf } from "@/lib/story-clips";
 import { uiFacts } from "@/lib/ui-facts";
-import SiteBar from "@/app/components/SiteBar";
 import ButtonLink from "@/app/components/ButtonLink";
 import FigureTiles from "@/app/components/FigureTiles";
 import Rich from "@/app/components/Rich";
@@ -249,7 +248,6 @@ export default async function StoryPage({ params }: Readonly<Props>) {
 
   return (
     <main className="st" style={{ background: "var(--kz-surface-0)", minHeight: "100vh" }}>
-      <SiteBar />
       <ReadingProgress />
       <PageHero
         eyebrow={st.intro.eyebrow}

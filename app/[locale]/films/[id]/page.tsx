@@ -8,7 +8,6 @@ import { SITE_URL } from "@/lib/site";
 import { buildBreadcrumbJsonLd, buildVideoJsonLd } from "@/lib/structured-data";
 import { isoDuration, watchFilm, watchPath, WATCH_FILMS, WatchKind, type WatchFilm } from "@/lib/watch-films";
 import { watchMedia } from "@/lib/watch-media";
-import SiteBar from "@/app/components/SiteBar";
 import ButtonLink from "@/app/components/ButtonLink";
 import { JsonLd } from "@/app/components/JsonLd";
 import WatchPlayer from "@/app/components/WatchPlayer";
@@ -119,7 +118,6 @@ export default async function FilmPage({ params }: Readonly<Props>) {
           { name: words.title, url },
         ])}
       />
-      <SiteBar />
       <PageHero eyebrow={watch.eyebrow} title={words.title} lead={words.description}>
         <ButtonLink href={f.kind === WatchKind.Brand ? `/${locale}/story` : `/${locale}`} variant="secondary" size="md">
           {f.kind === WatchKind.Brand ? watch.back : watch.backHome}

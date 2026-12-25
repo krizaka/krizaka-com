@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { renderAt } from "./helpers/render.mjs";
 import {
   cases,
   edgeCulprits,
@@ -48,6 +49,15 @@ test("a framed box that leaves the bar's edges is a failure; rounding and boxes 
     frameProblem(c, frame, [{ name: "li.card", left: 900, right: 1500 }]),
     /1 box\(es\) outside the frame 144-1296/,
   );
+});
+
+// The check measures the frame against the bar: with no bar found it would measure nothing and pass.
+test("the check finds the bar the site draws", async () => {
+  const [, selector] = /querySelector\("\.([\w-]+)"\)\?\.getBoundingClientRect\(\)/.exec(
+    readFileSync(new URL("../scripts/check-overflow.mjs", import.meta.url), "utf8"),
+  );
+  const html = await renderAt("app/components/SiteBar.tsx", "/fr");
+  assert.match(html, new RegExp(`<header[^>]*class="[^"]*\\b${selector}\\b`));
 });
 
 test("the pages of the report (docs, services) are in the measured set", () => {

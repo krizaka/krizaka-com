@@ -20,7 +20,6 @@ import { PUBLIC_CHANNELS } from "@/lib/public-channels";
 import { publicChannels } from "@/lib/github-channels";
 import { format, getDictionary } from "@/lib/i18n";
 import { STACK } from "@/lib/stack";
-import SiteBar from "@/app/components/SiteBar";
 import ButtonLink from "@/app/components/ButtonLink";
 import { ContentsIndex } from "@/app/components/lists/ContentsIndex";
 import { InstallTabs } from "./StackGlance";
@@ -90,8 +89,6 @@ export default async function DocsPage({ params }: Readonly<Props>) {
 
   return (
     <main className="os-page">
-      <SiteBar />
-
       <PageHero eyebrow={h.eyebrow} title={h.title} lead={h.lead} />
 
       <Section id="start" title={h.startLabel} headingSize="sm" spacing="sm">

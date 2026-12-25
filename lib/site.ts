@@ -31,9 +31,6 @@ export const GITHUB_GOOD_FIRST_ISSUES_URL = `${GITHUB_REPO_URL}/issues?q=is%3Ais
 /** The company blog (its own site: krizaka/krizaka-blog). */
 export const BLOG_URL = "https://blog.krizaka.com";
 
-/** The site's own repository. */
-export const SITE_REPO_URL = `${GITHUB_ORG_URL}/krizaka-com`;
-
 /** Verikora, documents read and checked by Sovkora (coming soon): its repository. */
 export const VERIKORA_REPO_URL = `${GITHUB_ORG_URL}/verikora`;
 export const FOLIOVIV_REPO_URL = `${GITHUB_ORG_URL}/folioviv`;

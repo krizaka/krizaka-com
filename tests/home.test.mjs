@@ -508,13 +508,9 @@ test("the Krizaka Agents site is the org's address, never one typed here", async
   );
 });
 
-test("Krizaka Agents is in the footer's Products column and in the contact form's products", async () => {
-  const { footerSettings } = await import("../lib/footer.ts");
+test("Krizaka Agents is in the contact form's products", async () => {
   const { productOf, CONTACT_PRODUCTS } = await import("../lib/contact-kinds.ts");
   const { contactHref } = await import("../lib/contact.ts");
-  const col = footerSettings.columns.find((c) => c.id === "products");
-  assert.equal(col.links.filter((l) => l.label === "Krizaka Agents").length, 1);
-  assert.ok(col.links.length <= 6);
   assert.equal(productOf("agents"), "agents");
   assert.ok(CONTACT_PRODUCTS.includes("agents"));
   assert.equal(contactHref("agents", "other", "agents"), "/contact?topic=other&product=agents&source=agents");

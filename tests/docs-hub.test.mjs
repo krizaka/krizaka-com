@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { START_PATHS, CONTRIBUTING_URL, hrefIn } from "../lib/docs-start.ts";
 import { PRODUCTS } from "../lib/products.ts";
+import { NAV_BAR_LINKS } from "../lib/nav.ts";
 import { uiRedirects } from "../lib/ui-redirects.ts";
 
 // 2026-10-30 (founder): « Services first, then Docs » — the old /open-source page was a page of stats; /docs answers
@@ -10,12 +11,9 @@ import { uiRedirects } from "../lib/ui-redirects.ts";
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const messages = (l) => JSON.parse(read(`messages/${l}.json`));
 
-test("the bar ends on Docs (served at /docs), after Products, Enterprise and Films; Open source is no entry any more", () => {
-  const nav = read("lib/nav.ts");
-  assert.match(nav, /NAV_BAR_LINKS[^=]*= \(\["products", "services", "films", "repos"\] as const\)/);
-  assert.match(nav, /\{ href: "\/docs", icon: "repos", match: \["\/open-source\/"\] \}/);
-  assert.equal(messages("en").site.nav.company.repos.label, "Docs");
-  assert.equal(messages("fr").site.nav.company.repos.label, "Documentation");
+test("the docs hub is served at /docs and is in the bar no more", () => {
+  assert.ok(!NAV_BAR_LINKS.some((l) => l.href.startsWith("/docs")));
+  assert.match(read("app/sitemap.ts"), /"\/docs"/);
 });
 
 test("/open-source and /<locale>/open-source answer 308 to /docs in the reader's language", () => {

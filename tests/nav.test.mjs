@@ -5,62 +5,49 @@ import { siteById } from "@krizaka/ui/sites";
 import { existsSync, readFileSync } from "node:fs";
 import { PRODUCT_RECORDS, constString, records } from "./helpers/source.mjs";
 import { PRODUCTS } from "../lib/products.ts";
+import { linksOf, renderAt } from "./helpers/render.mjs";
 
-// The bar of every Krizaka site (NAV-SYS, 2026-10-14): on www, the centre holds this site's sections only, and every
-// other Krizaka site is reached from the family switcher.
+// The bar holds this site's own pages only; every other Krizaka site is in the footer's family strip (krizaka-internal#8101).
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const messages = (lang) => JSON.parse(read(`messages/${lang}.json`));
-const nav = read("lib/nav.ts");
+const squashed = (file) => read(file).replaceAll(/\s+/g, " ");
 const products = PRODUCT_RECORDS();
 const motionSite = constString("lib/stack.ts", "LAB_SITE");
 const stack = records("lib/stack.ts", "STACK")
   .filter((p) => p.url)
   .map(({ id, name, url }) => ({ id, name, url: url === "LAB_SITE" ? motionSite : url }));
 
-test("the mark and the word Krizaka lead home, the centre of the bar is Products · Enterprise · Films · Docs (krizaka-internal#2445, #3909); Our story is not in the bar", () => {
-  assert.match(nav, /NAV_BAR_LINKS[^=]*= \(\["products", "services", "films", "repos"\] as const\)/);
-  assert.doesNotMatch(nav, /href: "\/products"/, "no /products page: the products are a section of the home");
-  assert.match(nav, /PRODUCTS_ANCHOR = "\/#products"/);
-  assert.match(nav, /\{ href: PRODUCTS_ANCHOR, icon: "products" \}/, "Products is the home's section, no page");
-  assert.deepEqual(
-    ["fr", "en"].map((l) => ["products", "services", "repos"].map((k) => messages(l).site.nav.company[k].label)),
-    [
-      ["Produits", "Entreprise", "Documentation"],
-      ["Products", "Enterprise", "Docs"],
-    ],
-  );
-  assert.match(
-    nav,
-    /\{ href: "\/docs", icon: "repos", match: \["\/open-source\/"\] \}/,
-    "a building block lights Docs",
-  );
-  const bar = read("app/components/SiteBar.tsx");
-  assert.match(
-    bar,
-    /<Link href="\/" aria-label=\{m\.homeAria\}[^>]*>\s*<KrizakaLogo size=\{26\} \/>\s*<span className="kz-site-brand-word">Krizaka<\/span>/,
-  );
-  for (const l of ["en", "fr"])
-    assert.match(messages(l).site.menu.homeAria, /^Krizaka/, `${l}: the accessible name starts with the visible word`);
-  // the bar and the mobile panel both read NAV_BAR_LINKS: neither names the story directly
-  for (const file of ["app/components/SiteBar.tsx", "app/components/MobilePanel.tsx"]) {
-    assert.doesNotMatch(read(file), /"story"|\/story/, `${file}: no story link`);
+test("the bar has the site's own pages, no film, no documentation, no repository", async () => {
+  const words = { fr: ["Produits", "Services", "Contact"], en: ["Products", "Services", "Contact"] };
+  for (const locale of ["fr", "en"]) {
+    const html = await renderAt("app/components/SiteBar.tsx", `/${locale}/services`);
+    const [skip, brand, ...rest] = linksOf(html);
+    assert.equal(skip.href, "#contenu");
+    assert.deepEqual([brand.href, brand.text], [`/${locale}`, "Krizaka"], "the mark and the word lead home");
+    const pages = rest.filter((l) => !["FR", "EN", "Français", "English"].includes(l.text));
+    assert.deepEqual(
+      pages.map((l) => [l.href, l.text, l.current]),
+      [
+        [`/${locale}#products`, words[locale][0], undefined],
+        [`/${locale}/services`, words[locale][1], "page"],
+        [`/${locale}/contact`, words[locale][2], undefined],
+      ],
+    );
+    assert.doesNotMatch(html, /films|\/docs|github\.com|\/story/, "no film, no documentation, no repository, no story");
+    // The accessible name of the home link starts with the word it shows.
+    assert.match(messages(locale).site.menu.homeAria, /^Krizaka/, locale);
   }
-  // right: GitHub (the blog is in the footer only, 2026-11-01) · · theme · language · Contact us, the one primary action
-  assert.doesNotMatch(bar, /BLOG_URL/);
-  assert.equal(bar.match(/variant="primary"/g)?.length, 1);
-  assert.match(bar, /variant="primary"[^>]*>\s*<Link href=\{contactHref\}>/);
+});
+
+test("the phone's panel has the links and the preferences of the bar", () => {
+  const code = squashed("app/components/SiteBar.tsx");
+  assert.equal(code.match(/\{links\.map\(/g)?.length, 2, "one list of links, drawn in the bar and in the panel");
+  assert.match(code, /<NavBar\.MobilePreferences label=\{m\.preferences\}> \{theme\} \{language\} </);
 });
 
 test("every link to the products leads to the home's section, never to /products", () => {
-  for (const file of [
-    "app/components/SiteFooter.tsx",
-    "app/components/SearchCommand.tsx",
-    "app/[locale]/story/page.tsx",
-  ]) {
+  for (const file of ["lib/nav.ts", "lib/footer.ts", "app/[locale]/story/page.tsx"])
     assert.doesNotMatch(read(file), /["']\/products["']/, file);
-  }
-  // The footer's Products column is the family's (lib/family-footer.ts, @krizaka/org): each product's own www address, never /products.
-  assert.match(read("lib/footer.ts"), /footerLinks\("products"\)/);
   const sitemap = read("app/sitemap.ts");
   assert.doesNotMatch(sitemap, /"\/products"/);
   assert.doesNotMatch(read("lib/page-templates.ts"), /"\/products"/);
@@ -98,19 +85,8 @@ test("the products' statuses: all four in development (Sovkora left Dev preview 
   });
 });
 
-test("the bar has no Docs entry and no search outside /docs; the footer has no Docs column", () => {
-  const bar = read("app/components/SiteBar.tsx");
-  assert.doesNotMatch(bar, /NAV_DOCS_HUB/, "no Docs link in the bar");
-  assert.match(bar, /\{docs && \(\s*<Button/, "the search button only under /docs");
-  assert.doesNotMatch(read("app/components/SiteFooter.tsx"), /NAV_DOCS|f\.docs/);
-  assert.doesNotMatch(read("app/components/MobilePanel.tsx"), /NAV_DOCS/);
-});
-
-test("no family switcher on www.krizaka.com (it duplicated Products); the footer is @krizaka/ui's SiteFooter, no copy here", () => {
-  const bar = read("app/components/SiteBar.tsx");
-  assert.doesNotMatch(bar, /NavBar\.Family/);
-  assert.match(bar, /<NavBar\.Repo /);
-  assert.doesNotMatch(read("app/components/MobilePanel.tsx"), /NavBar\.Family/);
+test("no family switcher on www.krizaka.com: the family is in the footer, @krizaka/ui's SiteFooter, no copy here", () => {
+  assert.doesNotMatch(read("app/components/SiteBar.tsx"), /NavBar\.(Family|Repo)/);
   assert.match(read("app/components/SiteFooter.tsx"), /@krizaka\/ui\/site-footer/);
   assert.ok(!existsSync(new URL("../app/components/FamilySwitcher.tsx", import.meta.url)), "FamilySwitcher came back");
   for (const lang of ["en", "fr"]) assert.equal(messages(lang).site.nav.family, undefined, `${lang}: site.nav.family`);

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { localizedMetadata } from "@/lib/seo";
 import { publicRepositoryCount } from "@/lib/org-stats";
 import { npmPackages, npmWeeklyDownloads } from "@/lib/registry-versions";
-import SiteBar from "../components/SiteBar";
 import HomeHero from "../components/home/HomeHero";
 import ProductShowcase from "../components/home/ProductShowcase";
 import ServicesLine from "../components/home/ServicesLine";
@@ -44,7 +43,6 @@ export default async function Home({ params }: Readonly<Props>) {
   };
   return (
     <main className="kz-site-main">
-      <SiteBar />
       <HomeHero locale={locale} figures={figures} />
       <ProductShowcase locale={locale} />
       <ServicesLine locale={locale} />
