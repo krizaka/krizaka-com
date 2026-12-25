@@ -343,8 +343,11 @@ test("the upload names the ticket and the body of its PR, and neither when the b
     await cdnUpload({ ...upload, pr: { closes: "8142", bodyFile: "/repo/pr.md" } });
     await cdnUpload({ ...upload, pr: {} });
   } finally {
-    if (env === undefined) delete process.env.MEDIA_STORAGE_API_KEY;
-    else process.env.MEDIA_STORAGE_API_KEY = env;
+    if (env === undefined) {
+      delete process.env.MEDIA_STORAGE_API_KEY;
+    } else {
+      process.env.MEDIA_STORAGE_API_KEY = env;
+    }
   }
   const command = ["upload", "/cuts", "--to", "products/sovkora/films"];
   assert.deepEqual(asked, [[...command, "--closes", "8142", "--body-file", "/repo/pr.md"], command]);

@@ -282,6 +282,12 @@ function entryOf({ files, info, teaser, keepAudio, idea, id, today }) {
   return entry;
 }
 
+/** What the upload's pull request needs, checked before the render; an injected upload opens none, so it checks only with `checkPr`. */
+function manifestPrOf({ upload, checkPr, closes, bodyFile }, root) {
+  const check = checkPr ?? (upload ? undefined : checkManifestPrWithTools);
+  return check?.({ closes, bodyFile, manifestFile: join(root, "lib/cdn-manifest.json") });
+}
+
 /**
  * Adds a film to a carousel. `root` holds content/, messages/ and lib/cdn-manifest.json (the repository by default).
  * `upload` and `today` are injectable for the tests. Returns what was (or, with dryRun, would be) done.
@@ -293,7 +299,6 @@ export async function addFilm(opts) {
     root = REPO,
     secrets = "@dev",
     upload = cdnUpload,
-    checkPr = opts.upload ? undefined : checkManifestPrWithTools,
     today = new Date().toISOString().slice(0, 10),
   } = opts;
   const storyboard = join(root, "content/films/home-showcase.json");
@@ -336,11 +341,7 @@ export async function addFilm(opts) {
   if (dryRun) {
     return result;
   }
-  const pr = checkPr?.({
-    closes: opts.closes,
-    bodyFile: opts.bodyFile,
-    manifestFile: join(root, "lib/cdn-manifest.json"),
-  });
+  const pr = manifestPrOf(opts, root);
   const dir = mkdtempSync(join(tmpdir(), `showcase-add-${id}-`));
   try {
     result.sizes = render({ source, poster, dir, files, info, teaser, keepAudio });

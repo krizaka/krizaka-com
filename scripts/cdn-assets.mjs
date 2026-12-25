@@ -753,7 +753,9 @@ const BODY_DEPTH = 3;
 
 /** Whether `kg pr open` would find `file` under `folder`. */
 function holdsBody(folder, file) {
-  if (!existsSync(folder)) return false;
+  if (!existsSync(folder)) {
+    return false;
+  }
   const parts = relative(realpathSync(folder), realpathSync(file)).split(sep);
   return parts[0] !== ".." && parts.length <= BODY_DEPTH + 1;
 }
@@ -764,7 +766,9 @@ function holdsBody(folder, file) {
  */
 export function checkManifestPrWithTools({ closes, bodyFile, manifestFile, run = execFileSync }) {
   const { root, openPr } = manifestBranch(manifestFile, run);
-  if (openPr) return {};
+  if (openPr) {
+    return {};
+  }
   if (!/^[1-9]\d*$/.test(String(closes ?? ""))) {
     throw new Error("upload needs --closes <issue>: the ticket its manifest PR closes (nothing was sent)");
   }
