@@ -18,13 +18,14 @@ export const PRODUCTS = ["sovkora", "verikora", "folioviv"];
 export const LEGACY_PRODUCT = Object.freeze({ orazaka: "sovkora", yomizaka: "verikora", akinaza: "folioviv" });
 /** The products with a public site and no application: a site folder, never an app folder (krizaka-internal#8087). */
 export const SITE_ONLY_PRODUCTS = ["kridoc"];
-/** The brand folders of org/v1/brand/ (krizaka-ui's export-brand): the company, the products and Kridoc (marks and a site, no
-    app), by commercial name; the code-name folders stay valid until krizaka-ui's commercial-id major re-exports them and
-    nothing names the old ones (krizaka-internal#2659). */
+/** The brand folders of org/v1/brand/ (krizaka-ui's export-brand): the company, the products, Kridoc (marks and a site, no
+    app) and Krizaka Agents (a mark only, krizaka-internal#7459), by commercial name; the code-name folders stay valid until
+    krizaka-ui's commercial-id major re-exports them and nothing names the old ones (krizaka-internal#2659). */
 export const BRAND_FOLDERS = [
   "krizaka",
   ...PRODUCTS,
   ...SITE_ONLY_PRODUCTS,
+  "agents",
   ...Object.keys(LEGACY_PRODUCT),
   "kachizaka",
 ];

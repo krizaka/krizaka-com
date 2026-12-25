@@ -131,6 +131,14 @@ test("Kridoc has no application folder", () => {
   assert.match(misplaced("apps/kridoc/uploads/a.0123456789.png"), /^not apps\//);
 });
 
+test("the Krizaka Agents mark has its brand folder (krizaka-internal#7459)", () => {
+  for (const path of ["brand/agents/favicon.svg", "org/v1/brand/agents/logo-dark-64.png"]) {
+    assert.equal(misplaced(path), null, path);
+  }
+  assert.equal(targetOf("brand/agents/favicon.svg"), "org/v1/brand/agents/favicon.svg");
+  assert.notEqual(misplaced("sites/agents/home/a.0123456789.png"), null, "a brand folder only, no site");
+});
+
 test("the marks keep their code-name folders until krizaka-ui re-exports them under the commercial names (krizaka-internal#2659)", () => {
   for (const brand of ["sovkora", "verikora", "folioviv", "orazaka", "yomizaka", "akinaza", "kachizaka"]) {
     assert.equal(misplaced(`org/v1/brand/${brand}/mark-dark.svg`), null, brand);

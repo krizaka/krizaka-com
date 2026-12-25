@@ -140,7 +140,7 @@
     "path": "brand/",
     "placement": {
       "state": "misplaced",
-      "why": "not brand/<krizaka|sovkora|verikora|folioviv|kridoc|orazaka|yomizaka|akinaza|kachizaka>/<file> or brand/{manifest,index}.json"
+      "why": "not brand/<krizaka|sovkora|verikora|folioviv|kridoc|agents|orazaka|yomizaka|akinaza|kachizaka>/<file> or brand/{manifest,index}.json"
     },
     "targetOf": null,
     "libraryPath": null,
@@ -151,7 +151,7 @@
     "path": "brand/../site/a.0123456789.png",
     "placement": {
       "state": "misplaced",
-      "why": "not brand/<krizaka|sovkora|verikora|folioviv|kridoc|orazaka|yomizaka|akinaza|kachizaka>/<file> or brand/{manifest,index}.json"
+      "why": "not brand/<krizaka|sovkora|verikora|folioviv|kridoc|agents|orazaka|yomizaka|akinaza|kachizaka>/<file> or brand/{manifest,index}.json"
     },
     "targetOf": "org/v1/brand/../site/a.0123456789.png",
     "libraryPath": null,
@@ -162,7 +162,7 @@
     "path": "brand/../x",
     "placement": {
       "state": "misplaced",
-      "why": "not brand/<krizaka|sovkora|verikora|folioviv|kridoc|orazaka|yomizaka|akinaza|kachizaka>/<file> or brand/{manifest,index}.json"
+      "why": "not brand/<krizaka|sovkora|verikora|folioviv|kridoc|agents|orazaka|yomizaka|akinaza|kachizaka>/<file> or brand/{manifest,index}.json"
     },
     "targetOf": "org/v1/brand/../x",
     "libraryPath": null,
@@ -173,7 +173,7 @@
     "path": "brand/.github/workflows/bunny-retention.yml",
     "placement": {
       "state": "misplaced",
-      "why": "not brand/<krizaka|sovkora|verikora|folioviv|kridoc|orazaka|yomizaka|akinaza|kachizaka>/<file> or brand/{manifest,index}.json"
+      "why": "not brand/<krizaka|sovkora|verikora|folioviv|kridoc|agents|orazaka|yomizaka|akinaza|kachizaka>/<file> or brand/{manifest,index}.json"
     },
     "targetOf": "org/v1/brand/.github/workflows/bunny-retention.yml",
     "libraryPath": null,
@@ -604,7 +604,7 @@
     "path": "products/akinaza/misc/a.png",
     "placement": {
       "state": "misplaced",
-      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
+      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|agents|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
     },
     "targetOf": null,
     "libraryPath": null,
@@ -615,7 +615,7 @@
     "path": "products/kridoc/a b",
     "placement": {
       "state": "misplaced",
-      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
+      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|agents|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
     },
     "targetOf": null,
     "libraryPath": null,
@@ -626,7 +626,7 @@
     "path": "products/kridoc/docs/",
     "placement": {
       "state": "misplaced",
-      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
+      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|agents|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
     },
     "targetOf": null,
     "libraryPath": "products/kridoc/docs/",
@@ -637,7 +637,7 @@
     "path": "products/kridoc/docs/a b",
     "placement": {
       "state": "misplaced",
-      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
+      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|agents|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
     },
     "targetOf": null,
     "libraryPath": "products/kridoc/docs/a b",
@@ -687,7 +687,7 @@
     "path": "products/nope/home/a.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
+      "why": "not products/<krizaka|sovkora|verikora|folioviv|kridoc|agents|orazaka|yomizaka|akinaza|kachizaka>/<home|tour|mobile|gallery|studios|docs>/<file>"
     },
     "targetOf": null,
     "libraryPath": "products/nope/home/a.mp4",
