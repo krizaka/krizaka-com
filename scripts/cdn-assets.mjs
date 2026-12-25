@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The site's media (product tours, the gallery, the home backdrop) live on Bunny Storage, never in the repository.
 //
-//   node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --closes <issue> [--env-file <path>] [--dry-run]
+//   node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --closes <issue> --body-file <file> [--env-file <path>] [--dry-run]
 //   node scripts/cdn-assets.mjs check [--env-file <path>]
 //   node scripts/cdn-assets.mjs prune [--env-file <path>] [--consumers <manifest>,<manifest>] [--yes]
 //   node scripts/cdn-assets.mjs tree [--env-file <path>]
@@ -31,7 +31,7 @@
 // which defaults to the one the site reads (lib/cdn.ts). No dependency: Node ≥ 20.
 
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -659,7 +659,7 @@ export async function purgeUnhashed({ cfg, paths, accountKey, fetchImpl = global
 }
 
 const USAGE = `usage:
-  node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --closes <issue> [--env-file <path>] [--dry-run]
+  node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --closes <issue> --body-file <file> [--env-file <path>] [--dry-run]
   node scripts/cdn-assets.mjs check [--env-file <path>]
   node scripts/cdn-assets.mjs prune [--env-file <path>] [--min-age <hours, default 168>] [--retired] [--consumers <manifest>,<manifest>] [--yes]
   node scripts/cdn-assets.mjs library [--env-file <path>] [--dry-run]   RETIRED (ADR-014): the human-name mirror is no longer written
@@ -671,13 +671,13 @@ const USAGE = `usage:
 ${layoutHelp()}`;
 
 /** krizaka-internal#4473: the manifest lines must reach a PR in the same command, or prune would delete live files. */
-async function ensureManifestPr({ entries, manifestFile, registryFile, closes, log, open }) {
+async function ensureManifestPr({ entries, manifestFile, registryFile, pr, log, open }) {
   if (!entries.some((e) => e.changed)) {
     return;
   }
-  let pr;
+  let url;
   try {
-    pr = await open({ manifestFile, registryFile, files: entries.map((e) => e.logical), closes, log });
+    url = await open({ manifestFile, registryFile, files: entries.map((e) => e.logical), ...pr, log });
   } catch (err) {
     throw new Error(
       `uploaded, but no manifest PR could be opened (${err.message}): commit and push ${manifestFile} now`,
@@ -686,10 +686,10 @@ async function ensureManifestPr({ entries, manifestFile, registryFile, closes, l
       },
     );
   }
-  if (!pr) {
+  if (!url) {
     throw new Error(`uploaded, but no manifest PR was opened: commit and push ${manifestFile} now`);
   }
-  log(`manifest PR: ${pr}`);
+  log(`manifest PR: ${url}`);
 }
 
 /** `upload`: the command's run; returns the exit code. */
@@ -705,7 +705,7 @@ async function runUpload({
   refreshRegistry,
 }) {
   if (!target) throw new Error("upload needs a file or a directory");
-  const closes = args.dryRun ? undefined : issueNumber(args.closes);
+  const pr = args.dryRun ? undefined : manifestPrOf(args);
   const cfg = loadConfig(merged, { requireKey: !args.dryRun });
   const entries = await upload({ src: target, to: args.to, cfg, manifest, dryRun: args.dryRun, fetchImpl, log });
   if (!args.dryRun) {
@@ -722,7 +722,7 @@ async function runUpload({
       manifestFile,
       registryFile,
       log,
-      closes,
+      pr,
       open: openManifestPr ?? openManifestPrWithTools,
     });
   }
@@ -732,16 +732,30 @@ async function runUpload({
   return 0;
 }
 
-/** The ticket the manifest PR closes: asked before the first file is sent, because no PR opens without one (krizaka-internal#8142). */
-function issueNumber(value) {
-  if (!/^[1-9]\d*$/.test(String(value ?? ""))) {
+/**
+ * The ticket the manifest PR closes and the file of its body, asked before the first file is sent: `kg pr open` opens
+ * nothing without them (krizaka-internal#8142).
+ */
+function manifestPrOf({ closes, bodyFile }) {
+  if (!/^[1-9]\d*$/.test(String(closes ?? ""))) {
     throw new Error("upload needs --closes <issue>: the ticket its manifest PR closes (nothing was sent)");
   }
-  return String(value);
+  if (!bodyFile || !existsSync(bodyFile)) {
+    throw new Error("upload needs --body-file <file>: the body of its manifest PR (nothing was sent)");
+  }
+  return { closes: String(closes), bodyFile: resolve(bodyFile) };
 }
 
 /** The default opener: commit the manifest on the current branch, then `kg pr open` (or `kg pr push` when a PR is already open). */
-export async function openManifestPrWithTools({ manifestFile, registryFile, files, closes, log, run = execFileSync }) {
+export async function openManifestPrWithTools({
+  manifestFile,
+  registryFile,
+  files,
+  closes,
+  bodyFile,
+  log,
+  run = execFileSync,
+}) {
   const tools = run("kz-config", ["tools"], { encoding: "utf8" }).trim();
   const cwd = dirname(manifestFile);
   const git = (...a) => run("git", a, { cwd, encoding: "utf8" }).trim();
@@ -750,7 +764,11 @@ export async function openManifestPrWithTools({ manifestFile, registryFile, file
     throw new Error(`on ${branch}: work in a worktree branch`);
   }
   git("add", "--", manifestFile, ...(registryFile ? [registryFile] : []));
-  git("commit", "-m", `chore(cdn): record ${files.length} uploaded file(s) in the manifest (krizaka-internal#4473)`);
+  git(
+    "commit",
+    "-m",
+    `chore(cdn): record ${files.length} uploaded file(s) in the manifest (krizaka-internal#${closes})`,
+  );
   const open = JSON.parse(
     run("gh", ["pr", "list", "--repo", "krizaka/krizaka-com", "--head", branch, "--state", "open", "--json", "url"], {
       encoding: "utf8",
@@ -779,6 +797,8 @@ export async function openManifestPrWithTools({ manifestFile, registryFile, file
       "platform",
       "--closes",
       closes,
+      "--body-file",
+      bodyFile,
     ],
     { cwd, encoding: "utf8" },
   );

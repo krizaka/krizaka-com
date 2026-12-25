@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { FOREIGN_WRITERS } from "../scripts/bunny-layout.mjs";
 import {
   check,
@@ -44,6 +45,9 @@ function recorder(status = 200) {
   return { calls, fetchImpl };
 }
 
+/** Any file that exists: the opener is a fake here, so the body is never read. */
+const BODY = fileURLToPath(import.meta.url);
+
 test("versioned names and logical paths", () => {
   assert.equal(versioned("products/yomizaka/tour/alex-bid.mp4", "abc"), "products/yomizaka/tour/alex-bid.abc.mp4");
   assert.throws(() => versioned("products/x/noext", "abc"));
@@ -70,7 +74,7 @@ test("upload sends versioned files, records them, and skips what is already ther
   const manifestFile = join(dir, "cdn-manifest.json");
   const logs = [];
   const { calls, fetchImpl } = recorder();
-  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142", "--body-file", BODY], {
     env,
     fetchImpl,
     log: (l) => logs.push(l),
@@ -96,7 +100,7 @@ test("upload sends versioned files, records them, and skips what is already ther
   assert.ok(!logs.join("\n").includes("secret-key"), "the key is never printed");
 
   const again = recorder();
-  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142", "--body-file", BODY], {
     env,
     fetchImpl: again.fetchImpl,
     log: () => {},
@@ -112,7 +116,7 @@ test("an upload for Kridoc's home lands under its site", async () => {
   const dir = fixture();
   const manifestFile = join(dir, "cdn-manifest.json");
   const { calls, fetchImpl } = recorder();
-  await main(["upload", join(dir, "tour"), "--to", "products/kridoc/home", "--closes", "8142"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/kridoc/home", "--closes", "8142", "--body-file", BODY], {
     env,
     fetchImpl,
     log: () => {},
@@ -333,7 +337,7 @@ test("an upload rebuilds the asset registry and commits it with the manifest (kr
   const registryFile = join(dir, "assets.json");
   const opened = [];
   const rebuilt = [];
-  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142", "--body-file", BODY], {
     env,
     fetchImpl: recorder().fetchImpl,
     log: () => {},
@@ -357,7 +361,7 @@ test("an upload opens (or extends) its manifest PR in the same command, and fail
   const manifestFile = join(dir, "cdn-manifest.json");
   const opened = [];
   const logs = [];
-  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142", "--body-file", BODY], {
     env,
     fetchImpl: recorder().fetchImpl,
     log: (l) => logs.push(l),
@@ -382,7 +386,7 @@ test("an upload opens (or extends) its manifest PR in the same command, and fail
   ]) {
     const other = join(mkdtempSync(join(tmpdir(), "cdn-assets-")), "cdn-manifest.json");
     await assert.rejects(
-      main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
+      main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142", "--body-file", BODY], {
         env,
         fetchImpl: recorder().fetchImpl,
         log: () => {},
@@ -478,8 +482,11 @@ test("two files of the same name in different folders keep two entries", async (
   writeFileSync(join(dir, "web480", "cover.webp"), "small");
   const manifestFile = join(dir, "cdn-manifest.json");
   const opts = { env, fetchImpl: recorder().fetchImpl, log: () => {}, manifestFile, openManifestPr: async () => "pr" };
-  await main(["upload", join(dir, "web"), "--to", "home/blog/cover", "--closes", "8142"], opts);
-  await main(["upload", join(dir, "web480"), "--to", "home/blog/cover-480", "--closes", "8142"], opts);
+  await main(["upload", join(dir, "web"), "--to", "home/blog/cover", "--closes", "8142", "--body-file", BODY], opts);
+  await main(
+    ["upload", join(dir, "web480"), "--to", "home/blog/cover-480", "--closes", "8142", "--body-file", BODY],
+    opts,
+  );
   const { files } = readManifest(manifestFile);
   assert.deepEqual(files, {
     "home/blog/cover-480/cover.webp": hashOf("small"),
@@ -506,6 +513,7 @@ const openerArgs = {
   registryFile: "/repo/lib/assets.json",
   files: ["a.mp4"],
   closes: "8142",
+  bodyFile: "/bodies/pr.md",
   log: () => {},
 };
 
@@ -536,6 +544,8 @@ test("the manifest PR is opened through kg and closes the upload's ticket", asyn
     "platform",
     "--closes",
     "8142",
+    "--body-file",
+    "/bodies/pr.md",
   ]);
 });
 
@@ -556,19 +566,24 @@ test("the manifest commit joins the branch's open PR through kg", async () => {
   ]);
 });
 
-test("an upload without the ticket its PR closes is refused before anything is sent", async () => {
+test("an upload without the ticket and the body of its PR is refused before anything is sent", async () => {
   const dir = fixture();
-  for (const closes of [[], ["--closes", "soon"]]) {
+  for (const [flags, refusal] of [
+    [["--body-file", BODY], /upload needs --closes <issue>/],
+    [["--closes", "soon", "--body-file", BODY], /upload needs --closes <issue>/],
+    [["--closes", "8142"], /upload needs --body-file <file>/],
+    [["--closes", "8142", "--body-file", join(dir, "absent.md")], /upload needs --body-file <file>/],
+  ]) {
     const { calls, fetchImpl } = recorder();
     await assert.rejects(
-      main(["upload", join(dir, "tour"), "--to", "products/kridoc/home", ...closes], {
+      main(["upload", join(dir, "tour"), "--to", "products/kridoc/home", ...flags], {
         env,
         fetchImpl,
         log: () => {},
         manifestFile: join(dir, "cdn-manifest.json"),
         openManifestPr: async () => "pr",
       }),
-      /upload needs --closes <issue>/,
+      refusal,
     );
     assert.equal(calls.length, 0, "no request left");
   }

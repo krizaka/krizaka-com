@@ -424,10 +424,10 @@
   brand-films/<series>/<name>.mp4      → org/v1/films/<series>/<name>.<hash>.mp4
   ```
 
-  `node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --closes <issue> --env-file <path/to/.env>`
+  `node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --closes <issue> --body-file <file> --env-file <path/to/.env>`
   (`--dry-run` to preview), run in a worktree branch, sends each file as `<name>.<hash>.<ext>` (first 10 hex of its
   SHA-256 — a URL never changes content, so it is cached for good), records its hash in `lib/cdn-manifest.json`, commits
-  that file and opens its pull request, which closes the ticket of `--closes` (without it, nothing is sent). The media
+  that file and opens its pull request, which closes the ticket of `--closes` with the body of `--body-file` (without both, nothing is sent). The media
   are never committed. A file already recorded with the same hash is skipped. `check` asks the pull zone for every recorded file; `prune` previews (and
   with `--yes` deletes) the old versions the manifest no longer names, never under another writer's prefixes (`FOREIGN_WRITERS` / `FOREIGN_WRITERS_V2` in `bunny-layout.mjs`: the product sites, the blog), and keeps the legacy `site/` copy of every current entry until the v2 release is live. Same credentials as §5.1, never printed.
 
