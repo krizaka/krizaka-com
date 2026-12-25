@@ -53,9 +53,7 @@ test("Kridoc's one line says business documents and files storage and Law 25, ne
   }
 });
 
-test("every surface PRODUCTS feeds carries Kridoc: nav, llms.txt, JSON-LD", () => {
-  // The nav reads PRODUCTS whole (no list typed): Kridoc is in it with its public address.
-  assert.match(read("lib/nav.ts"), /NAV_PRODUCTS: NavProduct\[\] = PRODUCTS\.map\(/);
+test("every surface PRODUCTS feeds carries Kridoc: llms.txt, JSON-LD", () => {
   const line = productLines(PRODUCTS, about, (s) => s)
     .split("\n")
     .find((l) => l.startsWith("- Kridoc ("));

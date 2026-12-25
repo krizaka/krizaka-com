@@ -1,22 +1,4 @@
 {
-  "nav": {
-    "products": "Products",
-    "solutions": "Solutions",
-    "docs": "Docs",
-    "menu": "Menu",
-    "close": "Close",
-    "darkMode": "Dark mode",
-    "lightMode": "Light mode",
-    "language": "Language",
-    "architecture": "How it works",
-    "editions": "Editions",
-    "recommended": "Recommended",
-    "demos": "Demos",
-    "community": "Community",
-    "packages": "Packages",
-    "start": "Get started",
-    "githubAria": "View the repository on GitHub"
-  },
   "contact": {
     "pageTitle": "Contact & partnerships",
     "heading": "Contact & partnerships",
@@ -54,19 +36,18 @@
     "tagline": "The sovereign AI orchestration engine, open source. Built in Québec."
   },
   "site": {
+    "manifest": {
+      "description": "For property managers and small businesses."
+    },
     "menu": {
-      "products": "Products",
-      "docs": "Docs",
-      "openSource": "Open source",
+      "skip": "Skip to content",
+      "theme": "Change theme",
+      "open": "Open the menu",
+      "close": "Close the menu",
       "contactCta": "Contact us",
-      "search": "Search...",
-      "footerAria": "Footer",
-      "breadcrumb": "Breadcrumb",
-      "searchAria": "Search the site",
-      "githubAria": "Krizaka on GitHub",
       "preferences": "Preferences",
       "mainAria": "Main navigation",
-      "homeAria": "Krizaka — home",
+      "homeAria": "Krizaka, home",
       "language": "Language"
     },
     "nav": {
@@ -98,28 +79,13 @@
       },
       "company": {
         "products": {
-          "label": "Products",
-          "desc": "Verikora, Folioviv and what comes next"
-        },
-        "story": {
-          "label": "Our story",
-          "desc": "Where our names come from"
-        },
-        "repos": {
-          "label": "Docs",
-          "desc": "Start here: every guide"
+          "label": "Products"
         },
         "contact": {
-          "label": "Contact",
-          "desc": "Write to the team"
+          "label": "Contact"
         },
         "services": {
-          "label": "Enterprise",
-          "desc": "Krizaka Entreprise"
-        },
-        "films": {
-          "label": "Films",
-          "desc": "The founder's films, in order"
+          "label": "Services"
         }
       }
     },
@@ -656,21 +622,17 @@
     },
     "footer": {
       "tagline": "A software studio in Montréal, building open-source products and the stack under them.",
-      "products": "Products",
       "story": "Our story",
       "contact": "Contact",
       "privacy": "Privacy",
       "terms": "Terms",
       "madeIn": "Made in Montréal · Apache-2.0",
       "repositories": "Every repository",
-      "blog": "Blog",
       "changelog": "Changelog",
-      "version": "v{version}",
       "services": "Our services",
       "label": "Footer",
       "openSourceColumn": "Open source",
-      "companyColumn": "Krizaka",
-      "film": "Watch the film"
+      "companyColumn": "Krizaka"
     },
     "contactForm": {
       "captchaLabel": "Human check",
@@ -1227,11 +1189,12 @@
       }
     },
     "notFound": {
-      "title": "This page took another road",
-      "text": "The address may have changed, or the page moved into the documentation. Start again from one of these.",
+      "metaTitle": "Page not found",
+      "code": "404",
+      "title": "This page took another road.",
+      "text": "The address may have changed.",
       "label": "Ways back",
       "home": "Home",
-      "docs": "Documentation",
       "contact": "Contact"
     },
     "legal": {
@@ -1495,43 +1458,6 @@
         "title": "Contact: questions, bugs and business requests | Krizaka Montréal",
         "description": "Ask a product question or report a bug on GitHub, or write to the Krizaka team in Montréal for integrations, sovereign-AI audits and partnerships."
       }
-    },
-    "search": {
-      "placeholder": "Search pages and documentation...",
-      "empty": "No results found for your search.",
-      "select": "Enter to select",
-      "navigate": "Navigate",
-      "close": "Close",
-      "items": {
-        "story": {
-          "title": "Our story",
-          "category": "Krizaka",
-          "desc": "Where the names come from."
-        },
-        "openSource": {
-          "title": "Docs",
-          "category": "Krizaka",
-          "desc": "Where to start: Krizaka UI, Krizaka Java, our products, contributing."
-        },
-        "contact": {
-          "title": "Contact",
-          "category": "Krizaka",
-          "desc": "Write to the team."
-        },
-        "docs": {
-          "title": "All documentation",
-          "category": "Documentation",
-          "desc": "Every documentation, products and platform."
-        },
-        "products": {
-          "title": "Products",
-          "category": "Krizaka",
-          "desc": "Sovkora, Verikora and Folioviv — each on its own site."
-        }
-      },
-      "label": "Search the site",
-      "results": "Results",
-      "docsCategory": "Documentation"
     },
     "structuredData": {
       "organization": "Krizaka (Technologies Krizaka Inc.) is a Montréal software studio that builds open-source products — Sovkora, Verikora and Folioviv, each on its own site — and the stack under them: Krizaka UI (ui.krizaka.com) and Krizaka Java (java.krizaka.com).",
@@ -2088,14 +2014,6 @@
       "contactTitle": "Tell us what you want to build or adopt.",
       "contactBody": "One message is enough to start. We answer within two business days.",
       "coverLabel": "What it covers"
-    }
-  },
-  "docs": {
-    "sections": {
-      "ui": {
-        "title": "Krizaka UI",
-        "description": "Tokens, Tailwind preset and React primitives — live previews, copyable code, props."
-      }
     }
   }
 }

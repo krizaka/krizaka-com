@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { org } from "@krizaka/org";
+import { renderAt, textOf } from "./helpers/render.mjs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const site = read("lib/site.ts");
@@ -10,11 +12,13 @@ test("the company is data: its legal name and its NEQ, as the REQ publishes them
   assert.match(site, /neq: "1182652231"/);
 });
 
-test("the footer and both legal pages name the company with its NEQ, in both languages", () => {
-  // The footer's legal line is the settings' legal identity (lib/footer.ts): `legalName · NEQ … · Montréal (Québec)`.
-  assert.match(read("lib/footer.ts"), /legalName: COMPANY\.legalName,\s+neq: COMPANY\.neq,/);
+test("the footer and both legal pages name the company with its NEQ, in both languages", async () => {
+  const { legalName, neq, city } = org.company;
   assert.match(read("app/components/LegalPage.tsx"), /format\(p, COMPANY\)/);
   for (const l of ["en", "fr"]) {
+    const words = textOf(await renderAt("app/components/SiteFooter.tsx", `/${l}`));
+    assert.match(words, new RegExp(`${legalName}.*NEQ.*${neq}.*${city}`, "s"), `${l}: the legal line`);
+    assert.equal(words.split(legalName).length, 2, `${l}: the company is named once`);
     const s = JSON.parse(read(`messages/${l}.json`)).site;
     for (const page of ["privacy", "terms"])
       assert.match(s.legal[page].sections[0].paragraphs[0], /\{legalName\}.*\{neq\}/, `${l}: ${page}`);

@@ -197,18 +197,14 @@ test("the changelog route, its feed and its template exist; the page is in the s
   assert.match(read("app/[locale]/changelog/page.tsx"), /RELEASES\.map/, "the entries come from the release data");
 });
 
-test("the footer shows krizaka.com's own version only, on its GitHub release; no package version on the page", () => {
-  const footer = read("app/components/SiteFooter.tsx");
-  // The configured footer (lib/footer.ts, showVersion) draws vX.Y.Z, linked to its release by versionHref.
-  assert.match(footer, /version=\{PLATFORM\.site \|\| undefined\}/);
-  assert.match(footer, /versionHref: PLATFORM\.release/);
-  assert.match(read("lib/footer.ts"), /showVersion: true/);
-  assert.doesNotMatch(footer, /PLATFORM\.(ui|tokens)|Krizaka UI|@krizaka\/ui \$/);
-  for (const lang of ["en", "fr"]) {
-    const m = messages(lang).site;
-    assert.equal(m.footer.version, "v{version}", `${lang}: the footer says vX.Y.Z and nothing else`);
-    assert.doesNotMatch(m.changelog.runs, /\{ui\}|Krizaka UI/, `${lang}: /changelog names no package version`);
-  }
+test("/changelog says krizaka.com's own version only; the footer says none", () => {
+  assert.match(read("app/components/SiteFooter.tsx"), /showVersion: false/);
+  for (const lang of ["en", "fr"])
+    assert.doesNotMatch(
+      messages(lang).site.changelog.runs,
+      /\{ui\}|Krizaka UI/,
+      `${lang}: /changelog names no package version`,
+    );
   assert.doesNotMatch(read("lib/changelog-data.ts"), /\bui:|tokens:/, "PLATFORM carries the site's version only");
   assert.doesNotMatch(
     read("scripts/gen-changelog.mjs"),
@@ -249,7 +245,6 @@ test("every changelog word exists in English and French", () => {
     for (const k of ["metaTitle", "title", "lead", "runs", "feed", "empty"]) assert.ok(c[k], `${lang}: ${k}`);
     for (const k of ["added", "changed", "fixed", "removed"]) assert.ok(c.kinds[k], `${lang}: kinds.${k}`);
     for (const k of ["feature", "fix", "security", "breaking", "change"]) assert.ok(c.tags[k], `${lang}: tags.${k}`);
-    assert.ok(messages(lang).site.footer.version.includes("{version}"));
   }
 });
 

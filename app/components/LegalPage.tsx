@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage as LegalTemplate } from "@krizaka/ui/legal-page";
 import PrivacyOfficer from "./PrivacyOfficer";
-import SiteBar from "./SiteBar";
 import { format, getDictionary } from "@/lib/i18n";
 import { buildAlternates, shareMetadata } from "@/lib/seo";
 import { COMPANY } from "@/lib/site";
@@ -34,7 +33,6 @@ export default function LegalPage({ locale, page }: Readonly<{ locale: string; p
   const doc = legal[page];
   return (
     <main style={{ background: "var(--kz-surface-0)", minHeight: "100dvh", color: "var(--kz-text-primary)" }}>
-      <SiteBar />
       <LegalTemplate
         back={{ href: "/", label: legal.back }}
         linkAs={Link}

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { ThemeProvider, ThemeScript } from "@krizaka/ui/theme";
 import { ThemeSync } from "../components/SiteTheme";
 import { I18nProvider } from "../components/I18nProvider";
+import SiteBar from "../components/SiteBar";
 import SiteFooter from "../components/SiteFooter";
 import RouteArrival from "../components/RouteArrival";
 import { JsonLd } from "../components/JsonLd";
@@ -19,14 +20,14 @@ import "@krizaka/ui/story.css";
 import { MotionObserver } from "@krizaka/ui/motion";
 import { cn } from "@krizaka/ui/cn";
 
-/* The Krizaka typefaces (Cahier, krizaka-ui ADR-004: Young Serif, Atkinson Hyperlegible Next, Courier Prime) — the files of @krizaka/fonts (SIL OFL 1.1), loaded by next/font/local so the two faces of the
-   first screen are preloaded and fingerprinted, with next/font's metric-adjusted fallback (CLS 0). The latin file of
-   each family covers English and French; globals.css puts them in the token roles (--kz-font-*). The arguments must be
-   literals, relative to this file.
-   LCP: the first screen is text (a hero's h1 and lead), so the two preloaded faces use `display: "optional"` — the text
-   is painted once, in the brand face when it arrives within the block period (the usual case: preloaded, 25–50 kB),
-   else in the metric-adjusted fallback for this visit only (cached for the next). With `swap`, a late face repainted
-   the hero and moved the LCP by seconds on a slow phone. */
+/* The two faces of the product register (@krizaka/ui): Plus Jakarta Sans for the titles, Atkinson Hyperlegible Next for the
+   text — the files of @krizaka/fonts (SIL OFL 1.1), loaded by next/font/local so they are preloaded and fingerprinted, with
+   next/font's metric-adjusted fallback (CLS 0). The latin file of each family covers English and French; globals.css gives
+   them to the token roles (--kz-font-*); the monospace is the system's. The arguments must be literals, relative to this file.
+   LCP: the first screen is text (a hero's h1 and lead), so both faces use `display: "optional"` — the text is painted once,
+   in the brand face when it arrives within the block period (the usual case: preloaded, 25–50 kB), else in the
+   metric-adjusted fallback for this visit only (cached for the next). With `swap`, a late face repainted the hero and moved
+   the LCP by seconds on a slow phone. */
 const textFace = localFont({
   src: "../../node_modules/@krizaka/fonts/files/web/atkinson-hyperlegible-next-latin-wght.woff2",
   weight: "400 700",
@@ -34,22 +35,10 @@ const textFace = localFont({
   display: "optional",
 });
 const displayFace = localFont({
-  src: "../../node_modules/@krizaka/fonts/files/web/young-serif-latin-400.woff2",
-  weight: "400",
-  adjustFontFallback: "Times New Roman", // a serif face: its fallback is a serif (Cahier, krizaka-ui ADR-004)
+  src: "../../node_modules/@krizaka/fonts/files/web/plus-jakarta-sans-latin-wght.woff2",
+  weight: "500 800",
   variable: "--font-kz-display",
   display: "optional",
-});
-const monoFace = localFont({
-  src: [
-    { path: "../../node_modules/@krizaka/fonts/files/web/courier-prime-latin-400.woff2", weight: "400" },
-    { path: "../../node_modules/@krizaka/fonts/files/web/courier-prime-latin-700.woff2", weight: "700" },
-  ],
-  variable: "--font-kz-mono",
-  display: "swap",
-  preload: false, // labels and code, never the first paint
-  adjustFontFallback: false,
-  fallback: ["Courier New", "ui-monospace", "Menlo", "monospace"],
 });
 
 /* ─── SEO METADATA ─── */
@@ -132,7 +121,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0d0d0f",
+  // The paper of the product register (`--kz-surface-0` of @krizaka/ui), one per theme of the system; ThemeSync follows the button.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#111318" },
+  ],
 };
 
 /* ─── ROOT LAYOUT ─── */
@@ -150,14 +143,15 @@ export default async function RootLayout({
   return (
     <html
       lang={validatedLocale}
-      className={cn(textFace.variable, displayFace.variable, monoFace.variable, "h-full dark")}
+      data-surface="product"
+      className={cn(textFace.variable, displayFace.variable, "h-full")}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
-        {/* Applies the persisted theme (`kz-theme`), else the site's default — dark — before the first paint: no flash.
-            The same defaultMode as the provider below. */}
-        <ThemeScript defaultMode="dark" />
+        {/* Applies the persisted theme (`kz-theme`), else the system's, before the first paint: no flash. The same defaultMode
+            as the provider below. */}
+        <ThemeScript defaultMode="system" />
         {/* The recordings, posters and gallery come from Bunny (lib/cdn.ts): open the connection early. */}
         <link rel="preconnect" href={CDN_URL} />
         {/* Sitewide linked @graph: Organization · WebSite · SoftwareApplication.
@@ -170,12 +164,16 @@ export default async function RootLayout({
           </style>
         </noscript>
       </head>
-      <body className="min-h-dvh flex flex-col antialiased">
-        <ThemeProvider defaultMode="dark">
+      <body className="flex min-h-dvh flex-col">
+        <ThemeProvider defaultMode="system">
           <ThemeSync />
           <I18nProvider locale={validatedLocale} messages={getDictionary(validatedLocale)}>
             <RouteArrival />
-            {children}
+            {/* The one bar of the site, sticky over every page; its skip link leads to the wrapper of the page. */}
+            <SiteBar />
+            <div id="contenu" tabIndex={-1}>
+              {children}
+            </div>
             {/* The one footer of the site: here, outside every page's main element, so it is the page's single contentinfo landmark. */}
             <SiteFooter />
           </I18nProvider>

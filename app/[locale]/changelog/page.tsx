@@ -7,7 +7,6 @@ import { anchorOf, changesFor, chipLabel, type ChangeTag } from "@/lib/changelog
 import { FILTER_IDS } from "@/lib/changelog-filter";
 import { PLATFORM, RELEASES } from "@/lib/changelog-data";
 import { GITHUB_ORG_URL } from "@/lib/site";
-import SiteBar from "@/app/components/SiteBar";
 import ChangelogView from "@/app/components/ChangelogView";
 import "./changelog.css";
 
@@ -74,7 +73,6 @@ export default async function ChangelogRoute({ params }: Readonly<Props>) {
 
   return (
     <main style={{ background: "var(--kz-surface-0)", minHeight: "100dvh" }}>
-      <SiteBar />
       <ChangelogView
         back={{ href: "/", label: c.back }}
         eyebrow={c.eyebrow}

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { PAGES, VIEWPORTS, arrivalProblems, footerProblems } from "../scripts/arrival-lib.mjs";
+import { linksOf, renderAt } from "./helpers/render.mjs";
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 
@@ -57,15 +58,23 @@ test("one footer landmark per page; two or none fail", () => {
   assert.ok(PAGES.includes("/en/story") && PAGES.includes("/fr/story") && VIEWPORTS.length === 2);
 });
 
-test("the footer's internal links carry the locale, and its own page is aria-current", () => {
-  const footer = read("app/components/SiteFooter.tsx");
-  // The settings keep unprefixed paths (as an app's admin stores them); the component prefixes every one of them, columns
-  // and legal links, before SiteFooter draws them — an unprefixed link would go through proxy.ts's 307.
-  assert.equal(footer.match(/href: localized\(l\.href, locale\)/g)?.length, 2);
-  for (const href of ["/services", "/story", "/changelog", "/contact", "/privacy", "/terms"])
-    assert.ok(read("lib/footer.ts").includes(`href: "${href}"`), href);
-  // SiteFooter marks the link to the page being read (aria-current="page") from the path.
-  assert.match(footer, /path=\{pathname\}/);
+test("the footer's internal links carry the locale, and its own page is aria-current", async () => {
+  // Rendered: an unprefixed link would go through proxy.ts's 307.
+  for (const locale of ["fr", "en"]) {
+    const internal = linksOf(await renderAt("app/components/SiteFooter.tsx", `/${locale}/story`)).filter((l) =>
+      l.href.startsWith("/"),
+    );
+    assert.deepEqual(
+      internal.map((l) => l.href),
+      ["services", "story", "changelog", "contact", "privacy", "terms"].map((page) => `/${locale}/${page}`),
+    );
+    assert.deepEqual(
+      internal.filter((l) => l.current === "page").map((l) => l.href),
+      [`/${locale}/story`],
+    );
+  }
+  const [privacy] = linksOf(await renderAt("app/components/SiteFooter.tsx", "/fr/privacy")).filter((l) => l.current);
+  assert.equal(privacy.href, "/fr/privacy", "a legal page too");
 });
 
 test("the locale layout mounts RouteArrival: scroll to 0 and focus on the h1, when the page (not the language, not an anchor) changes", () => {

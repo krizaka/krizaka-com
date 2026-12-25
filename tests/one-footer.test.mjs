@@ -24,11 +24,10 @@ test("no other file draws a <footer> or imports the family footer", () => {
   assert.deepEqual(offenders, []);
 });
 
-test("the footer is the family's: no site block, no second strip, the page is told so the current company link says it", () => {
+test("the footer is the family's, told the page so its own link says it", () => {
   const src = read("app/components/SiteFooter.tsx");
   assert.match(src, /@krizaka\/ui\/site-footer/);
-  assert.match(src, /variant="site"/);
-  assert.doesNotMatch(src, /family=\{false\}/);
+  assert.equal(src.match(/<FamilyStrip\b/g)?.length, 1, "one family strip");
   assert.match(src, /path=\{pathname\}/, "« Our story » on /story says so (aria-current) and scrolls to the top");
 });
 

@@ -58,11 +58,8 @@ test("the series has its words in both languages", () => {
   }
 });
 
-test("every watch page is linked from the header or a page body, not only the footer (#3909)", () => {
-  assert.ok(
-    NAV_BAR_LINKS.some((l) => l.href.startsWith("/films/")),
-    "the bar has a Films entry",
-  );
+test("every watch page is linked from a page body (#3909): the bar has no Films entry", () => {
+  assert.ok(!NAV_BAR_LINKS.some((l) => l.href.startsWith("/films/")));
   assert.deepEqual(orphanFilms(), []);
   assert.deepEqual(
     orphanFilms({ withoutNav: true, withoutBody: true }).sort(),

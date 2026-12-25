@@ -12,7 +12,6 @@ import { Mascot } from "@krizaka/ui/mascots";
 import { Facts, Page, Section, Ticks } from "@krizaka/ui/page";
 import { PageHero } from "@krizaka/ui/page-hero";
 import { Toc, TocLayout } from "@krizaka/ui/toc";
-import SiteBar from "@/app/components/SiteBar";
 import BlockIcon from "@/app/components/blocks/BlockIcon";
 import FeedbackLinks from "@/app/components/blocks/FeedbackLinks";
 import { BUILDING_BLOCKS, blockById, blockRepoUrl } from "@/lib/building-blocks";
@@ -44,7 +43,9 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, block: id } = await params;
   const block = blockById(id);
-  if (!block) return {};
+  if (!block) {
+    notFound();
+  }
   const w = getDictionary(locale).site.blocks;
   const item = w.items[block.id];
   const title = format(w.page.metaTitle, { name: item.name });
@@ -84,8 +85,6 @@ export default async function BuildingBlockPage({ params }: Readonly<Props>) {
       data-hue={block.hue}
       style={{ background: "var(--kz-surface-0)", minHeight: "100vh", color: "var(--kz-text-primary)" }}
     >
-      <SiteBar />
-
       <PageHero
         back={{ href: "/open-source#blocks-title", label: p.back }}
         linkAs={Link}

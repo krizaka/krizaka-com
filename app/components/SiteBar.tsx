@@ -1,114 +1,92 @@
 "use client";
 
-/* The site bar (NAV-SYS), built on @krizaka/ui's NavBar (floating, tightening on scroll, one light gliding between the
-   items and resting on the current page) and fed by lib/nav.ts. Three zones:
-   - left, who we are: the Krizaka mark and the word "Krizaka" — the home, where the products are presented (two views
-     only, 2026-10-17); no family switcher on the company's own site (ui.krizaka.com and java.krizaka.com carry it);
-   - centre, this site: Open source (the story is in the footer);
-   - right, tools: Repo · theme · language · Contact us, the one primary action.
-   No search and no "Docs": the documentation lives on ui.krizaka.com and java.krizaka.com.
-   While /docs still renders here, its pages keep their breadcrumb and the search over them (DocsCrumb, SearchCommand).
-   Below md: the mark and the mobile panel's toggle. */
+/* The bar of every page, drawn once by the locale layout: @krizaka/ui's NavBar with this site's own pages (lib/nav.ts), the
+   theme and the language. On a phone the panel holds the same links and the same preferences. The skip link comes first: it is
+   the first Tab stop, to the wrapper of the page (`#contenu`, in the layout). `kz-site-bar` is what scripts/check-overflow.mjs
+   and scripts/check-docs-hub.mjs measure: the edges of the page's frame. */
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { MoonIcon, SearchIcon, SunIcon } from "@krizaka/icons";
+import type { ComponentProps } from "react";
+import { org } from "@krizaka/org";
+import { ProductLogo } from "@krizaka/ui";
+import { languagesFor } from "@krizaka/ui/language-switch";
 import { NavBar } from "@krizaka/ui/nav-bar";
-import { Button } from "@krizaka/ui/button";
-import { Kbd } from "@krizaka/ui/kbd";
-import { KrizakaLogo } from "@krizaka/ui";
+import { Page } from "@krizaka/ui/page";
+import { SkipLink } from "@krizaka/ui/skip-link";
+import { ThemeToggle } from "@krizaka/ui/theme";
+import { LOCALE_COOKIE, LOCALES } from "@/lib/locales";
+import { localized, NAV_BAR_LINKS } from "@/lib/nav";
 import { useI18n } from "./I18nProvider";
-import { useLanguageSwitch } from "./LanguageSwitch";
-import { useSiteTheme } from "./SiteTheme";
-import { SITE_REPO_URL } from "@/lib/site";
-import { NAV_BAR_LINKS, barHref, companyLinkText, isDocsSection, isNavActive, localeless } from "@/lib/nav";
-import { MobilePanel } from "./MobilePanel";
-import { SearchCommand } from "./SearchCommand";
-import { DocsCrumb } from "./DocsCrumb";
-import { useContactHref } from "./useContactHref";
 
 export default function SiteBar() {
   const { t, locale } = useI18n();
-  const language = useLanguageSwitch();
+  const pathname = usePathname() ?? `/${locale}`;
   const m = t.site.menu;
-  const contactHref = useContactHref();
-  const { theme, toggleTheme } = useSiteTheme();
-  const path = localeless(usePathname());
-  const docs = isDocsSection(path);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const links = NAV_BAR_LINKS.map(({ id, href }) => {
+    const address = localized(href, locale);
+    return { id, href: address, label: t.site.nav.company[id].label, active: address === pathname };
+  });
+  const theme = <ThemeToggle variant="ghost" label={m.theme} className="size-11" />;
+  const language = (
+    <NavBar.Language
+      label={m.language}
+      current={locale}
+      languages={languagesFor(pathname, LOCALES)}
+      linkAs={RememberedLink}
+    />
+  );
 
   return (
     <>
-      <div className="kz-site-bar-wrap pointer-events-none fixed inset-x-0 top-3 z-50">
-        <NavBar.Root
-          label={m.mainAria}
-          className="kz-site-bar pointer-events-auto"
-          data-frame={path.startsWith("/docs/") ? "docs" : undefined}
-        >
+      <SkipLink href="#contenu">{m.skip}</SkipLink>
+      <Page className="sticky top-3 z-40 pt-3">
+        <NavBar.Root label={m.mainAria} compactAfter={false} className="kz-site-bar max-w-none">
           <NavBar.Brand asChild>
-            <Link href="/" aria-label={m.homeAria} className="kz-site-brand">
-              <KrizakaLogo size={26} />
-              <span className="kz-site-brand-word">Krizaka</span>
+            <Link href={`/${locale}`} aria-label={m.homeAria}>
+              <ProductLogo id="krizaka" size={24} animated={false} />
+              {org.brand.name}
             </Link>
           </NavBar.Brand>
-
           <NavBar.Items>
-            {!docs &&
-              NAV_BAR_LINKS.map((l) => (
-                <NavBar.Link key={l.href} asChild active={isNavActive(l, path)}>
-                  <Link href={barHref(l, locale, path)}>{companyLinkText(t, l).label}</Link>
-                </NavBar.Link>
-              ))}
+            {links.map((link) => (
+              <NavBar.Link key={link.id} asChild active={link.active} className="h-11 min-w-11 justify-center">
+                <Link href={link.href}>{link.label}</Link>
+              </NavBar.Link>
+            ))}
           </NavBar.Items>
-          {docs && <DocsCrumb pathname={path} />}
-
-          <NavBar.Actions className="gap-1">
-            {docs && (
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                shape="pill"
-                onClick={() => setSearchOpen(true)}
-                aria-label={m.searchAria}
-                aria-keyshortcuts="Meta+K Control+K"
-                className="w-9 px-0 font-normal text-fg-secondary lg:w-auto lg:pl-3 lg:pr-1.5"
-              >
-                <SearchIcon size={14} />
-                <span className="hidden lg:inline">{m.search}</span>
-                <Kbd className="hidden lg:inline-flex">⌘K</Kbd>
-              </Button>
-            )}
-
-            <NavBar.Repo href={SITE_REPO_URL} label={m.githubAria} className="hidden lg:inline-flex" />
-
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              shape="pill"
-              onClick={toggleTheme}
-              aria-label={theme === "dark" ? t.nav.lightMode : t.nav.darkMode}
-              className="hidden h-9 w-9 md:inline-flex"
-            >
-              {theme === "dark" ? <SunIcon size={16} /> : <MoonIcon size={16} />}
-            </Button>
-
-            <span className="hidden md:inline-flex">
-              <NavBar.Language {...language} />
+          <NavBar.Actions>
+            <span className="hidden items-center gap-1 md:inline-flex">
+              {theme}
+              {language}
             </span>
-
-            <Button asChild variant="primary" size="sm" className="ml-1 hidden font-bold md:inline-flex">
-              <Link href={contactHref}>{m.contactCta}</Link>
-            </Button>
-
-            <MobilePanel path={path} />
+            <NavBar.Mobile openLabel={m.open} closeLabel={m.close}>
+              {links.map((link) => (
+                <NavBar.MobileLink key={link.id} asChild active={link.active}>
+                  <Link href={link.href}>{link.label}</Link>
+                </NavBar.MobileLink>
+              ))}
+              <NavBar.MobilePreferences label={m.preferences}>
+                {theme}
+                {language}
+              </NavBar.MobilePreferences>
+            </NavBar.Mobile>
           </NavBar.Actions>
         </NavBar.Root>
-      </div>
-
-      {docs && <SearchCommand open={searchOpen} setOpen={setSearchOpen} />}
+      </Page>
     </>
+  );
+}
+
+/** A language link that first remembers the choice in the family's cookie, so an unprefixed address opens in this language next time. */
+function RememberedLink({ onClick, ...props }: ComponentProps<typeof Link>) {
+  return (
+    <Link
+      {...props}
+      onClick={(e) => {
+        onClick?.(e);
+        document.cookie = `${LOCALE_COOKIE}=${props.hrefLang}; path=/; max-age=31536000; samesite=lax`;
+      }}
+    />
   );
 }

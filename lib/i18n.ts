@@ -19,6 +19,7 @@ import en from "@/messages/en.json";
 import frMessages from "@/messages/fr.json";
 
 import type { Locale } from "./locales";
+import { typeset } from "./typography";
 export type { Locale } from "./locales";
 
 export const DEFAULT_LOCALE: Locale = "en";
@@ -28,7 +29,11 @@ export type TranslationDictionary = typeof en;
 // A key missing from (or added to) fr.json fails type-checking here.
 const fr: TranslationDictionary = frMessages;
 
-export const i18n = createI18n<TranslationDictionary, Locale>({ fr, en }, { defaultLocale: DEFAULT_LOCALE });
+// The visitor reads the typographic characters, the message files keep the plain ones (lib/typography.ts).
+export const i18n = createI18n<TranslationDictionary, Locale>(
+  { fr: typeset(fr, "fr"), en: typeset(en, "en") },
+  { defaultLocale: DEFAULT_LOCALE },
+);
 
 export function getDictionary(locale: string): TranslationDictionary {
   return i18n.getDictionary(locale);

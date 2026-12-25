@@ -40,8 +40,6 @@ test("the site's own styles carry no template tell", () => {
     "app/components/home/home.css",
     "app/[locale]/docs/open-source.css",
     "app/[locale]/contact/ContactClient.tsx",
-    "app/components/SearchCommand.tsx",
-    "app/components/DocsCrumb.tsx",
     "app/components/ProductStatus.tsx",
   ];
   for (const f of files) {
