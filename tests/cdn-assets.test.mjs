@@ -9,6 +9,7 @@ import {
   hashOf,
   logicalPath,
   main,
+  openManifestPrWithTools,
   plan,
   prune,
   publishReadme,
@@ -69,7 +70,7 @@ test("upload sends versioned files, records them, and skips what is already ther
   const manifestFile = join(dir, "cdn-manifest.json");
   const logs = [];
   const { calls, fetchImpl } = recorder();
-  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
     env,
     fetchImpl,
     log: (l) => logs.push(l),
@@ -95,7 +96,7 @@ test("upload sends versioned files, records them, and skips what is already ther
   assert.ok(!logs.join("\n").includes("secret-key"), "the key is never printed");
 
   const again = recorder();
-  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
     env,
     fetchImpl: again.fetchImpl,
     log: () => {},
@@ -111,7 +112,7 @@ test("an upload for Kridoc's home lands under its site", async () => {
   const dir = fixture();
   const manifestFile = join(dir, "cdn-manifest.json");
   const { calls, fetchImpl } = recorder();
-  await main(["upload", join(dir, "tour"), "--to", "products/kridoc/home"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/kridoc/home", "--closes", "8142"], {
     env,
     fetchImpl,
     log: () => {},
@@ -332,7 +333,7 @@ test("an upload rebuilds the asset registry and commits it with the manifest (kr
   const registryFile = join(dir, "assets.json");
   const opened = [];
   const rebuilt = [];
-  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
     env,
     fetchImpl: recorder().fetchImpl,
     log: () => {},
@@ -356,7 +357,7 @@ test("an upload opens (or extends) its manifest PR in the same command, and fail
   const manifestFile = join(dir, "cdn-manifest.json");
   const opened = [];
   const logs = [];
-  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour"], {
+  await main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
     env,
     fetchImpl: recorder().fetchImpl,
     log: (l) => logs.push(l),
@@ -381,7 +382,7 @@ test("an upload opens (or extends) its manifest PR in the same command, and fail
   ]) {
     const other = join(mkdtempSync(join(tmpdir(), "cdn-assets-")), "cdn-manifest.json");
     await assert.rejects(
-      main(["upload", join(dir, "tour"), "--to", "products/verikora/tour"], {
+      main(["upload", join(dir, "tour"), "--to", "products/verikora/tour", "--closes", "8142"], {
         env,
         fetchImpl: recorder().fetchImpl,
         log: () => {},
@@ -477,8 +478,8 @@ test("two files of the same name in different folders keep two entries", async (
   writeFileSync(join(dir, "web480", "cover.webp"), "small");
   const manifestFile = join(dir, "cdn-manifest.json");
   const opts = { env, fetchImpl: recorder().fetchImpl, log: () => {}, manifestFile, openManifestPr: async () => "pr" };
-  await main(["upload", join(dir, "web"), "--to", "home/blog/cover"], opts);
-  await main(["upload", join(dir, "web480"), "--to", "home/blog/cover-480"], opts);
+  await main(["upload", join(dir, "web"), "--to", "home/blog/cover", "--closes", "8142"], opts);
+  await main(["upload", join(dir, "web480"), "--to", "home/blog/cover-480", "--closes", "8142"], opts);
   const { files } = readManifest(manifestFile);
   assert.deepEqual(files, {
     "home/blog/cover-480/cover.webp": hashOf("small"),
@@ -486,29 +487,108 @@ test("two files of the same name in different folders keep two entries", async (
   });
 });
 
-test("the manifest PR commits the asset registry with the manifest (krizaka-internal#4482)", async () => {
-  const { openManifestPrWithTools } = await import("../scripts/cdn-assets.mjs");
+/** A fake `run` for the opener: records every command, on a branch whose open pull requests are `open`. */
+function openerRun(open = []) {
   const calls = [];
+  const answers = { "kz-config": "/tools\n", gh: JSON.stringify(open) };
   const run = (cmd, args) => {
     calls.push([cmd, ...args]);
-    const answers = { "kz-config": "/tools\n", gh: "[]" };
     if (args[0] === "rev-parse") {
       return "wip/x\n";
     }
     return answers[cmd] ?? "https://github.com/krizaka/krizaka-com/pull/9\n";
   };
-  const url = await openManifestPrWithTools({
-    manifestFile: "/repo/lib/cdn-manifest.json",
-    registryFile: "/repo/lib/assets.json",
-    files: ["a.mp4"],
-    log: () => {},
-    run,
-  });
-  assert.equal(url, "https://github.com/krizaka/krizaka-com/pull/9");
+  return { calls, run };
+}
+
+const openerArgs = {
+  manifestFile: "/repo/lib/cdn-manifest.json",
+  registryFile: "/repo/lib/assets.json",
+  files: ["a.mp4"],
+  closes: "8142",
+  log: () => {},
+};
+
+test("the manifest PR commits the asset registry with the manifest (krizaka-internal#4482)", async () => {
+  const { calls, run } = openerRun();
+  await openManifestPrWithTools({ ...openerArgs, run });
   assert.deepEqual(
     calls.find((c) => c[0] === "git" && c[1] === "add"),
     ["git", "add", "--", "/repo/lib/cdn-manifest.json", "/repo/lib/assets.json"],
   );
+});
+
+test("the manifest PR is opened through kg and closes the upload's ticket", async () => {
+  const { calls, run } = openerRun();
+  const url = await openManifestPrWithTools({ ...openerArgs, run });
+  assert.equal(url, "https://github.com/krizaka/krizaka-com/pull/9");
+  assert.deepEqual(calls.at(-1), [
+    "/tools/kg",
+    "pr",
+    "open",
+    "--repo",
+    "krizaka-com",
+    "--head",
+    "wip/x",
+    "--title",
+    "chore(cdn): record uploaded files in the manifest",
+    "--lane",
+    "platform",
+    "--closes",
+    "8142",
+  ]);
+});
+
+test("the manifest commit joins the branch's open PR through kg", async () => {
+  const { calls, run } = openerRun([{ url: "https://github.com/krizaka/krizaka-com/pull/7" }]);
+  const url = await openManifestPrWithTools({ ...openerArgs, run });
+  assert.equal(url, "https://github.com/krizaka/krizaka-com/pull/7");
+  assert.deepEqual(calls.at(-1), [
+    "/tools/kg",
+    "pr",
+    "push",
+    "--repo",
+    "krizaka-com",
+    "--cause",
+    "other",
+    "--detail",
+    "1 uploaded file(s) recorded in the manifest",
+  ]);
+});
+
+test("an upload without the ticket its PR closes is refused before anything is sent", async () => {
+  const dir = fixture();
+  for (const closes of [[], ["--closes", "soon"]]) {
+    const { calls, fetchImpl } = recorder();
+    await assert.rejects(
+      main(["upload", join(dir, "tour"), "--to", "products/kridoc/home", ...closes], {
+        env,
+        fetchImpl,
+        log: () => {},
+        manifestFile: join(dir, "cdn-manifest.json"),
+        openManifestPr: async () => "pr",
+      }),
+      /upload needs --closes <issue>/,
+    );
+    assert.equal(calls.length, 0, "no request left");
+  }
+});
+
+test("the manifest holds the 48 recordings of Kridoc's home", () => {
+  const names = Object.keys(readManifest().files).filter((f) => f.startsWith("products/kridoc/home/"));
+  const expected = ["arrive", "due"].flatMap((clip) =>
+    ["phone", "wide"].flatMap((width) =>
+      ["dark", "light"].flatMap((theme) =>
+        ["en", "fr"].flatMap((locale) =>
+          ["-poster.jpg", ".mp4", ".webm"].map(
+            (end) => `products/kridoc/home/kridoc-web-${clip}-${width}-${theme}-${locale}${end}`,
+          ),
+        ),
+      ),
+    ),
+  );
+  assert.equal(expected.length, 48);
+  assert.deepEqual(names.sort(), expected.sort());
 });
 
 test("the registry is rebuilt in its own process, never imported while the upload's top-level await is pending", () => {

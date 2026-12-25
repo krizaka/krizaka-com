@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The site's media (product tours, the gallery, the home backdrop) live on Bunny Storage, never in the repository.
 //
-//   node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> [--env-file <path>] [--dry-run]
+//   node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --closes <issue> [--env-file <path>] [--dry-run]
 //   node scripts/cdn-assets.mjs check [--env-file <path>]
 //   node scripts/cdn-assets.mjs prune [--env-file <path>] [--consumers <manifest>,<manifest>] [--yes]
 //   node scripts/cdn-assets.mjs tree [--env-file <path>]
@@ -659,7 +659,7 @@ export async function purgeUnhashed({ cfg, paths, accountKey, fetchImpl = global
 }
 
 const USAGE = `usage:
-  node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> [--env-file <path>] [--dry-run]
+  node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --closes <issue> [--env-file <path>] [--dry-run]
   node scripts/cdn-assets.mjs check [--env-file <path>]
   node scripts/cdn-assets.mjs prune [--env-file <path>] [--min-age <hours, default 168>] [--retired] [--consumers <manifest>,<manifest>] [--yes]
   node scripts/cdn-assets.mjs library [--env-file <path>] [--dry-run]   RETIRED (ADR-014): the human-name mirror is no longer written
@@ -671,13 +671,13 @@ const USAGE = `usage:
 ${layoutHelp()}`;
 
 /** krizaka-internal#4473: the manifest lines must reach a PR in the same command, or prune would delete live files. */
-async function ensureManifestPr({ entries, manifestFile, registryFile, log, open }) {
+async function ensureManifestPr({ entries, manifestFile, registryFile, closes, log, open }) {
   if (!entries.some((e) => e.changed)) {
     return;
   }
   let pr;
   try {
-    pr = await open({ manifestFile, registryFile, files: entries.map((e) => e.logical), log });
+    pr = await open({ manifestFile, registryFile, files: entries.map((e) => e.logical), closes, log });
   } catch (err) {
     throw new Error(
       `uploaded, but no manifest PR could be opened (${err.message}): commit and push ${manifestFile} now`,
@@ -705,6 +705,7 @@ async function runUpload({
   refreshRegistry,
 }) {
   if (!target) throw new Error("upload needs a file or a directory");
+  const closes = args.dryRun ? undefined : issueNumber(args.closes);
   const cfg = loadConfig(merged, { requireKey: !args.dryRun });
   const entries = await upload({ src: target, to: args.to, cfg, manifest, dryRun: args.dryRun, fetchImpl, log });
   if (!args.dryRun) {
@@ -721,6 +722,7 @@ async function runUpload({
       manifestFile,
       registryFile,
       log,
+      closes,
       open: openManifestPr ?? openManifestPrWithTools,
     });
   }
@@ -730,8 +732,16 @@ async function runUpload({
   return 0;
 }
 
-/** The default opener: commit the manifest on the current branch, then `pr-open` (or `pr-push` when a PR is already open). */
-export async function openManifestPrWithTools({ manifestFile, registryFile, files, log, run = execFileSync }) {
+/** The ticket the manifest PR closes: asked before the first file is sent, because no PR opens without one (krizaka-internal#8142). */
+function issueNumber(value) {
+  if (!/^[1-9]\d*$/.test(String(value ?? ""))) {
+    throw new Error("upload needs --closes <issue>: the ticket its manifest PR closes (nothing was sent)");
+  }
+  return String(value);
+}
+
+/** The default opener: commit the manifest on the current branch, then `kg pr open` (or `kg pr push` when a PR is already open). */
+export async function openManifestPrWithTools({ manifestFile, registryFile, files, closes, log, run = execFileSync }) {
   const tools = run("kz-config", ["tools"], { encoding: "utf8" }).trim();
   const cwd = dirname(manifestFile);
   const git = (...a) => run("git", a, { cwd, encoding: "utf8" }).trim();
@@ -747,12 +757,18 @@ export async function openManifestPrWithTools({ manifestFile, registryFile, file
     }) || "[]",
   );
   if (open.length) {
-    run(join(tools, "pr-push"), ["--repo", "krizaka-com"], { cwd, stdio: "inherit" });
+    const detail = `${files.length} uploaded file(s) recorded in the manifest`;
+    run(join(tools, "kg"), ["pr", "push", "--repo", "krizaka-com", "--cause", "other", "--detail", detail], {
+      cwd,
+      stdio: "inherit",
+    });
     return open[0].url;
   }
   const out = run(
-    join(tools, "pr-open"),
+    join(tools, "kg"),
     [
+      "pr",
+      "open",
       "--repo",
       "krizaka-com",
       "--head",
@@ -761,8 +777,8 @@ export async function openManifestPrWithTools({ manifestFile, registryFile, file
       "chore(cdn): record uploaded files in the manifest",
       "--lane",
       "platform",
-      "--refs",
-      "krizaka-internal#4473",
+      "--closes",
+      closes,
     ],
     { cwd, encoding: "utf8" },
   );
