@@ -2,16 +2,20 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { misplaced, SITE_AREA_NAMES } from "../scripts/bunny-layout.mjs";
+import { linksOf, renderAt } from "./helpers/render.mjs";
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const messages = (l) => JSON.parse(read(`messages/${l}.json`));
 
-test("only the footer's family strip links to the blog (founder, 2026-11-01): not the bar", () => {
+test("only the footer's family strip links to the blog (founder, 2026-11-01): not the bar", async () => {
   assert.match(read("lib/site.ts"), /BLOG_URL = "https:\/\/blog\.krizaka\.com"/);
   for (const f of ["app/components/SiteBar.tsx", "lib/nav.ts", "lib/footer.ts"])
     assert.doesNotMatch(read(f), /BLOG_URL|blog/i, f);
-  // The strip's blog is the org's (lib/family.ts, tests/family.test.mjs).
-  assert.match(read("lib/family.ts"), /member\.kind === "blog"/);
+  // The strip's blog is the org's (lib/family.ts).
+  for (const l of ["en", "fr"]) {
+    const strip = await renderAt("app/components/FamilyStrip.tsx", `/${l}`, { locale: l, current: "krizaka" });
+    assert.equal(linksOf(strip).filter((link) => link.href === "https://blog.krizaka.com").length, 1, l);
+  }
   for (const l of ["en", "fr"]) assert.equal(messages(l).site.menu.blog, undefined, `${l}: menu.blog`);
 });
 
