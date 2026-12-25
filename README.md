@@ -69,14 +69,15 @@ one schema component for every product (`app/components/diagrams/`, no diagram l
 | Path | Role |
 |---|---|
 | `app/[locale]/` | All routes; `[locale]` is `en` (default) or `fr` (Québec). `layout.tsx` wires fonts, theme, i18n, the sitewide JSON-LD graph and base metadata. |
-| `app/components/` | UI. Big ones: `SiteBar`, `home/ProductCards` (one card per product), `diagrams/` (the module map of Krizaka Java), `docs/`. |
+| `app/components/` | UI. Big ones: `SiteBar`, `PageParts` (the parts the pages share), `home/OpenStack` (the libraries' cards on `/story`), `diagrams/` (the module map of Krizaka Java), `docs/`. |
 | `app/robots.ts` · `app/sitemap.ts` · `app/manifest.ts` | SEO route handlers. |
 | `app/data/architecture.json` | **Generated** module graphs + repository maps (read-only): Krizaka Java's building blocks and the open-source repository lists. |
 | `proxy.ts` | Edge middleware (Next 16 name): no-locale URL → `/en` by default, `/fr` when the `NEXT_LOCALE` cookie says so; a `/fr` or `/en` page sets that cookie. |
 | `next.config.ts` | Security headers, WebP, cache policy, and the 308 redirects of the old product addresses (`lib/product-redirects.ts`). |
 | `lib/seo.ts` | `localizedMetadata()` + `buildAlternates()` — per-page title/description/canonical/hreflang. |
 | `lib/structured-data.ts` | JSON-LD `@graph` builders (Organization · WebSite, Breadcrumb, FAQ, TechArticle). |
-| `lib/products.ts` | The products (name, status, dev site, source) — `/products`, the nav, the footer. |
+| `lib/home.ts` · `lib/family.ts` | The home's sections in order; the family (products, libraries) read from `@krizaka/org`, for the home and the footer. |
+| `lib/products.ts` | The products (name, status, site, source) — `/story`, the docs hub, the changelog, `llms.txt` and the JSON-LD. |
 | `lib/site.ts` | External identity (SITE_URL, GitHub, version) — single source. |
 | `lib/i18n.ts` | Binds [`@krizaka/i18n`](https://www.npmjs.com/package/@krizaka/i18n) to `messages/en.json` + `messages/fr.json` (`getDictionary`, `asLocale`, `format`). |
 
@@ -86,7 +87,7 @@ krizaka.com is the company's showcase. Each product's public address is its comm
 [www.sovkora.com](https://www.sovkora.com), [www.verikora.com](https://www.verikora.com) and
 [www.folioviv.com](https://www.folioviv.com), read from `@krizaka/org` (`lib/product-hosts.ts`); each shows a « coming soon »
 page ([krizaka-coming-soon](https://github.com/krizaka/krizaka-coming-soon)) until its product opens there. The apex answers 308
-with www; the code-name hosts (`www.<code>.com`, `dev.<code>.com`) are the products' development addresses and are linked by no page here. The home presents them, each with its source. The old `/products/<product>/…`
+with www; the code-name hosts (`www.<code>.com`, `dev.<code>.com`) are the products' development addresses and are linked by no page here. The home presents them, each with its site. The old `/products/<product>/…`
 and `/docs/<product>/…` addresses answer **308** with the product's www address (`lib/product-redirects.ts`). The generated `app/data/*.json` are never hand-edited.
 
 ## Conventions
@@ -112,8 +113,7 @@ views (docs) use classes.
 
 ## Contact form
 
-`/contact`, the home page and every product page end with a contact form that posts to
-`app/api/contact`. The form carries a **kind** (support, business, other) and a **product**, named in the e-mail's subject (`[support · Verikora] …`); no Krizaka address is published anywhere. Configure at least one delivery channel through environment variables — `.env.local` in
+`/contact` holds the contact form, which posts to `app/api/contact`; the home and the services page lead there. The form carries a **kind** (support, business, other) and a **product**, named in the e-mail's subject (`[support · Verikora] …`); no Krizaka address is published anywhere. Configure at least one delivery channel through environment variables — `.env.local` in
 development (copy `.env.example`), the hosting environment in production (DigitalOcean App Platform: the app's secrets — `deploy/digitalocean/app.yaml`). Without one the endpoint answers `503` instead of pretending:
 
 Every variable of the site is named by its bounded context (krizaka/.github#46) and declared once in
