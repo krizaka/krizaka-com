@@ -118,7 +118,7 @@ export default async function ServicesPage({ params }: Readonly<Props>) {
       </Section>
 
       <Section id="proof" eyebrow={s.proof.eyebrow} title={s.proof.title} lead={s.proof.lead} divider reveal>
-        {/* The figures as one line of facts: the home's hero already shows them as climbing tiles — a second band of
+        {/* The figures as one line of facts, never a band of climbing tiles: a band of
             counters is the template look the Cahier refuses (krizaka-cahier-design, 2026-10-30). */}
         <div className="svc-proof-figures" aria-label={s.proof.figuresLabel}>
           {figureGroups.map((g) => (

@@ -115,6 +115,11 @@ test("the five products come from the org with their site", async () => {
       assert.ok(said.startsWith(member.name), `${locale}: row ${i + 1} is ${member.name}`);
       assert.ok(said.includes(sentenceOf(member, locale)), `${locale}: ${member.name} says the org's sentence`);
       assert.match(said, locale === "fr" ? /En développement\./ : /In development\./, `${locale}: its state`);
+      assert.match(
+        rows[i],
+        /<div class="[^"]*\btext-body-sm text-fg-secondary\b/,
+        `${locale}: its state is small and quiet`,
+      );
       assert.match(rows[i], /<svg\b/, `${locale}: ${member.name} has its mark`);
       const host = new URL(member.urls.site).host.replace("www.", "");
       assert.deepEqual(linksOf(rows[i]), [{ href: member.urls.site, text: host, current: undefined }]);

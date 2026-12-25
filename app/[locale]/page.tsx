@@ -45,20 +45,29 @@ type Part = Readonly<{ locale: Locale; site: TranslationDictionary["site"] }>;
 const HERO = { "--kz-hero-bottom": "0.5rem" } as CSSProperties;
 /* Stand-in: @krizaka/ui has no list of rows that is not a card. */
 const LEDGER = "m-0 list-none divide-y divide-border-default border-y border-border-default p-0";
+/** The two sizes of a row, as on the board: a product's, and a library's. */
+const ROW = {
+  product: { item: "py-6", links: "gap-x-4" },
+  library: { item: "py-5", links: "gap-x-5" },
+} as const;
 
 /** One member of the family on the page's grid (1 : 1.6): its name on the left, its sentence and its links on the right. */
 function Row({
   name,
   line,
-  className,
+  size,
   children,
-}: Readonly<{ name: ReactNode; line: string; className: string; children: ReactNode }>) {
+}: Readonly<{ name: ReactNode; line: string; size: keyof typeof ROW; children: ReactNode }>) {
+  const { item, links } = ROW[size];
   return (
-    <li className={cn("grid gap-x-16 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]", className)}>
+    <li className={cn("grid gap-x-16 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]", item)}>
       {name}
       <div className="min-w-0">
         <p className="m-0 max-w-[58ch] text-body-lg text-fg">{line}</p>
-        <p className="mt-1 mb-0 flex flex-wrap items-center gap-x-5 text-body-sm text-fg-secondary">{children}</p>
+        {/* The type is on its own element: `cn` reads `text-body-sm` and `text-fg-secondary` as one choice and drops the size. */}
+        <div className="mt-1 text-body-sm text-fg-secondary">
+          <p className={cn("m-0 flex flex-wrap items-center", links)}>{children}</p>
+        </div>
       </div>
     </li>
   );
@@ -108,7 +117,7 @@ function Products({ locale, site }: Part) {
         {PRODUCTS.map((member) => (
           <Row
             key={member.id}
-            className="py-6"
+            size="product"
             line={sentenceOf(member, locale)}
             name={
               <h3 className="m-0 flex items-center gap-3 self-start font-display text-title-lg font-semibold text-fg">
@@ -135,7 +144,7 @@ function Libraries({ locale, site }: Part) {
         {LIBRARIES.map((member) => (
           <Row
             key={member.id}
-            className="py-5"
+            size="library"
             line={sentenceOf(member, locale)}
             name={<h3 className="m-0 self-start font-display text-title-md text-fg">{member.name}</h3>}
           >
