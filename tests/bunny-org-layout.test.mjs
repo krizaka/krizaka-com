@@ -57,7 +57,7 @@ test("the org's CDN holds the org JSON, the apps, the defaults, the marks, the b
 
 test("four roots only: the org, the sites, the apps, the evidence — nothing else at the root", () => {
   assert.deepEqual(Object.keys(TARGET), ["org", "sites", "apps", "pr-assets"]);
-  assert.deepEqual(SITES, ["www", "blog", "ui", "java", "sovkora", "verikora", "folioviv"]);
+  assert.deepEqual(SITES, ["www", "blog", "ui", "java", "sovkora", "verikora", "folioviv", "kridoc"]);
   assert.deepEqual(APPS, ["sovkora", "verikora", "folioviv"]);
   for (const ok of [
     "sites/folioviv/tour/en/hero.3f2a9c1b7e.mp4",

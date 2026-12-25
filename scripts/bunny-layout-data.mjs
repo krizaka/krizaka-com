@@ -16,10 +16,18 @@ export const README_NAME = "README.txt";
 export const PRODUCTS = ["sovkora", "verikora", "folioviv"];
 /** The legacy folders (site/products/<code>/…) and org/v1/brand/ still carry the code name each product was written under. */
 export const LEGACY_PRODUCT = Object.freeze({ orazaka: "sovkora", yomizaka: "verikora", akinaza: "folioviv" });
-/** The brand folders of org/v1/brand/ (krizaka-ui's export-brand): the company, the products and Kridoc (marks, no site, no
+/** The products with a public site and no application: a site folder, never an app folder (krizaka-internal#8087). */
+export const SITE_ONLY_PRODUCTS = ["kridoc"];
+/** The brand folders of org/v1/brand/ (krizaka-ui's export-brand): the company, the products and Kridoc (marks and a site, no
     app), by commercial name; the code-name folders stay valid until krizaka-ui's commercial-id major re-exports them and
     nothing names the old ones (krizaka-internal#2659). */
-export const BRAND_FOLDERS = ["krizaka", ...PRODUCTS, "kridoc", ...Object.keys(LEGACY_PRODUCT), "kachizaka"];
+export const BRAND_FOLDERS = [
+  "krizaka",
+  ...PRODUCTS,
+  ...SITE_ONLY_PRODUCTS,
+  ...Object.keys(LEGACY_PRODUCT),
+  "kachizaka",
+];
 /** The kinds of media under products/<product>/. */
 export const PRODUCT_KINDS = ["home", "tour", "mobile", "gallery", "studios", "docs"];
 
@@ -126,8 +134,8 @@ export const SITE_AREA_NAMES = Object.keys(SITE_AREAS);
 export const ORG_VERSION = "v1";
 /** No object of org/, sites/ or apps/ sits under more than this many folders. */
 export const MAX_FOLDERS = 5;
-/** One folder per public site: krizaka.com, the blog, ui.krizaka.com, java.krizaka.com and each product's dev site. */
-export const SITES = ["www", "blog", "ui", "java", ...PRODUCTS];
+/** One folder per public site: krizaka.com, the blog, ui.krizaka.com, java.krizaka.com and each product's own site. */
+export const SITES = ["www", "blog", "ui", "java", ...PRODUCTS, ...SITE_ONLY_PRODUCTS];
 /** One folder per application that reads or stores media of its own at runtime (uploads, generated, its own defaults). */
 export const APPS = PRODUCTS;
 /** What the org's CDN holds, one generator each. */

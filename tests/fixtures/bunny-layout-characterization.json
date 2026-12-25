@@ -817,7 +817,7 @@
     "path": "site/products/akinaza/org/a.0123456789.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/org/a.0123456789.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/org/a.0123456789.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/org/a.0123456789.mp4",
     "libraryPath": null,
@@ -828,7 +828,7 @@
     "path": "site/products/akinaza/people/phone-akinaza-books-en.8206ffd160.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/people/phone-akinaza-books-en.8206ffd160.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/people/phone-akinaza-books-en.8206ffd160.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/people/phone-akinaza-books-en.8206ffd160.mp4",
     "libraryPath": null,
@@ -839,7 +839,7 @@
     "path": "site/products/akinaza/pr-assets/cleaning/cover/c-1-640.434684215c.avif",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/pr-assets/cleaning/cover/c-1-640.434684215c.avif would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/pr-assets/cleaning/cover/c-1-640.434684215c.avif would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/pr-assets/cleaning/cover/c-1-640.434684215c.avif",
     "libraryPath": null,
@@ -850,7 +850,7 @@
     "path": "site/products/akinaza/sites/a.0123456789.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/sites/a.0123456789.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/sites/a.0123456789.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/sites/a.0123456789.mp4",
     "libraryPath": null,
@@ -861,7 +861,7 @@
     "path": "site/products/akinaza/sites/a.0123456789.png",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/sites/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/sites/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/sites/a.0123456789.png",
     "libraryPath": null,
@@ -872,7 +872,7 @@
     "path": "site/products/akinaza/sovkora/desktop-akinaza-books-fr-captions.f7b918ee3b.vtt",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/sovkora/desktop-akinaza-books-fr-captions.f7b918ee3b.vtt would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/sovkora/desktop-akinaza-books-fr-captions.f7b918ee3b.vtt would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/sovkora/desktop-akinaza-books-fr-captions.f7b918ee3b.vtt",
     "libraryPath": null,
@@ -883,7 +883,7 @@
     "path": "site/products/akinaza/v2/a.0123456789.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/v2/a.0123456789.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/v2/a.0123456789.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/v2/a.0123456789.mp4",
     "libraryPath": null,
@@ -894,7 +894,7 @@
     "path": "site/products/akinaza/v2/used.0123456789.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/v2/used.0123456789.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/v2/used.0123456789.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/v2/used.0123456789.mp4",
     "libraryPath": null,
@@ -905,7 +905,7 @@
     "path": "site/products/folioviv/kridoc/a.0123456789.png",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/kridoc/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/kridoc/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/kridoc/a.0123456789.png",
     "libraryPath": null,
@@ -916,7 +916,7 @@
     "path": "site/products/folioviv/pr-assets/a.0123456789.png",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/pr-assets/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/pr-assets/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/pr-assets/a.0123456789.png",
     "libraryPath": null,
@@ -927,7 +927,7 @@
     "path": "site/products/yomizaka/defaults/alex-bid.3f2a9c1b7e.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/verikora/defaults/alex-bid.3f2a9c1b7e.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/verikora/defaults/alex-bid.3f2a9c1b7e.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/verikora/defaults/alex-bid.3f2a9c1b7e.mp4",
     "libraryPath": null,
@@ -962,7 +962,7 @@
     "path": "sites",
     "placement": {
       "state": "misplaced",
-      "why": "not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": null,
     "libraryPath": null,
@@ -973,7 +973,7 @@
     "path": "sites/",
     "placement": {
       "state": "misplaced",
-      "why": "not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": null,
     "libraryPath": null,
@@ -984,7 +984,7 @@
     "path": "sites/../",
     "placement": {
       "state": "misplaced",
-      "why": "not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": null,
     "libraryPath": null,
@@ -1003,7 +1003,7 @@
     "path": "sites/akinaza/../x/a.0123456789.png",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/../x/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/../x/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/../x/a.0123456789.png",
     "libraryPath": null,
@@ -1014,7 +1014,7 @@
     "path": "sites/akinaza/defaults/a.0123456789.png",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/defaults/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/defaults/a.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/defaults/a.0123456789.png",
     "libraryPath": null,
@@ -1025,7 +1025,7 @@
     "path": "sites/akinaza/misc/a.png",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/misc/a.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/misc/a.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/misc/a.png",
     "libraryPath": null,
@@ -1036,7 +1036,7 @@
     "path": "sites/akinaza/nosuch-kind/a.8206ffd160.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/nosuch-kind/a.8206ffd160.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/nosuch-kind/a.8206ffd160.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/nosuch-kind/a.8206ffd160.mp4",
     "libraryPath": null,
@@ -1080,7 +1080,7 @@
     "path": "sites/akinaza/tour/hero.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/folioviv/tour/hero.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/folioviv/tour/hero.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/folioviv/tour/hero.mp4",
     "libraryPath": null,
@@ -1099,7 +1099,7 @@
     "path": "sites/yomizaka/tour/a.mp4",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/verikora/tour/a.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/verikora/tour/a.mp4 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/verikora/tour/a.mp4",
     "libraryPath": null,
@@ -1134,7 +1134,7 @@
     "path": "ui/a.0123456789.png/",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/a.0123456789.png/ would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/a.0123456789.png/ would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/a.0123456789.png/",
     "libraryPath": null,
@@ -1145,7 +1145,7 @@
     "path": "ui/a.0123456789.png/b.0123456789.png",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/a.0123456789.png/b.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/a.0123456789.png/b.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/a.0123456789.png/b.0123456789.png",
     "libraryPath": null,
@@ -1164,7 +1164,7 @@
     "path": "ui/a/b.0123456789.png",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/a/b.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/a/b.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/a/b.0123456789.png",
     "libraryPath": null,
@@ -1175,7 +1175,7 @@
     "path": "ui/brand/b.0123456789.png",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/brand/b.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/brand/b.0123456789.png would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/brand/b.0123456789.png",
     "libraryPath": null,
@@ -1186,7 +1186,7 @@
     "path": "ui/defaults/",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/defaults/ would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/defaults/ would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/defaults/",
     "libraryPath": null,
@@ -1205,7 +1205,7 @@
     "path": "ui/maps/..",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/maps/.. would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/maps/.. would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/maps/..",
     "libraryPath": null,
@@ -1216,7 +1216,7 @@
     "path": "ui/maps/a b",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/maps/a b would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/maps/a b would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/maps/a b",
     "libraryPath": null,
@@ -1227,7 +1227,7 @@
     "path": "ui/maps/defaults",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/maps/defaults would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/maps/defaults would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/maps/defaults",
     "libraryPath": null,
@@ -1238,7 +1238,7 @@
     "path": "ui/maps/org",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/maps/org would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/maps/org would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/maps/org",
     "libraryPath": null,
@@ -1249,7 +1249,7 @@
     "path": "ui/maps/v2",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/maps/v2 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/maps/v2 would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/maps/v2",
     "libraryPath": null,
@@ -1260,7 +1260,7 @@
     "path": "ui/shop/",
     "placement": {
       "state": "misplaced",
-      "why": "its target sites/ui/shop/ would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
+      "why": "its target sites/ui/shop/ would be misplaced: not sites/<www|blog|ui|java|sovkora|verikora|folioviv|kridoc>/<home|tour|gallery|gallery-video|video|cinema|compare|showcase|web|mobile|docs|personas|download|demo|demo-stories|films|posts|shared|landing|maps|shop|first-client>/…/<name>.<hash>.<ext>"
     },
     "targetOf": "sites/ui/shop/",
     "libraryPath": null,

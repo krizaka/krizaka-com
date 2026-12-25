@@ -9,6 +9,7 @@ import {
   libraryPath,
   misplaced,
   placement,
+  targetOf,
 } from "../scripts/bunny-layout.mjs";
 
 test("each writer stays under its prefix", () => {
@@ -115,11 +116,19 @@ test("render candidates under site/renders/<run>/ are transient, not misplaced (
   assert.notEqual(misplaced("site/renders/r01.png"), null);
 });
 
-test("Kridoc (the managed storage) has its brand folder, and is neither retired nor a product site (krizaka-internal#2033)", () => {
+test("Kridoc (the managed storage) has its brand folder, and is not retired (krizaka-internal#2033)", () => {
   assert.equal(misplaced("brand/kridoc/mark-dark.svg"), null);
   assert.equal(misplaced("org/v1/brand/kridoc/mark-dark.svg"), null);
   assert.ok(!RETIRED.some((re) => re.test("brand/kridoc/mark-dark.svg")));
-  assert.notEqual(misplaced("sites/kridoc/home/a.0123456789.png"), null);
+});
+
+test("Kridoc's site has its folder in the layout", () => {
+  assert.equal(misplaced("sites/kridoc/home/a.0123456789.png"), null);
+  assert.equal(targetOf("site/products/kridoc/home/a.0123456789.mp4"), "sites/kridoc/home/a.0123456789.mp4");
+});
+
+test("Kridoc has no application folder", () => {
+  assert.match(misplaced("apps/kridoc/uploads/a.0123456789.png"), /^not apps\//);
 });
 
 test("the marks keep their code-name folders until krizaka-ui re-exports them under the commercial names (krizaka-internal#2659)", () => {

@@ -21,6 +21,7 @@ import {
   RETIRED,
   SITE_AREA_NAMES,
   SITE_KINDS,
+  SITE_ONLY_PRODUCTS,
   SITES,
   TARGET,
   ZONE,
@@ -184,7 +185,7 @@ export function targetMisplaced(path) {
 
 const ORG = `org/${ORG_VERSION}`;
 /** The folders of a product in site/: its commercial name, or the code name a legacy object was written under. */
-const PRODUCT_FOLDERS = new Set([...PRODUCTS, ...Object.keys(LEGACY_PRODUCT)]);
+const PRODUCT_FOLDERS = new Set([...PRODUCTS, ...SITE_ONLY_PRODUCTS, ...Object.keys(LEGACY_PRODUCT)]);
 
 /** `from…` → `to…`: what follows the prefix is kept, and must not be empty. */
 const moved = (from, to) => (path) =>
