@@ -1,14 +1,16 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { FOREIGN_WRITERS } from "../scripts/bunny-layout.mjs";
 import {
   check,
+  checkManifestPrWithTools,
   hashOf,
   logicalPath,
   main,
+  openManifestPrWithTools,
   plan,
   prune,
   publishReadme,
@@ -486,29 +488,160 @@ test("two files of the same name in different folders keep two entries", async (
   });
 });
 
-test("the manifest PR commits the asset registry with the manifest (krizaka-internal#4482)", async () => {
-  const { openManifestPrWithTools } = await import("../scripts/cdn-assets.mjs");
+/** A fake `run`: records every command and its folder, in the worktree `root` on `branch`, whose open pull requests are `open`. */
+function openerRun({ open = [], branch = "wip/x", root = "/repo", tmp = "/scratch" } = {}) {
   const calls = [];
-  const run = (cmd, args) => {
-    calls.push([cmd, ...args]);
-    const answers = { "kz-config": "/tools\n", gh: "[]" };
-    if (args[0] === "rev-parse") {
-      return "wip/x\n";
-    }
-    return answers[cmd] ?? "https://github.com/krizaka/krizaka-com/pull/9\n";
+  const folders = [];
+  const answers = {
+    "git rev-parse --abbrev-ref": branch,
+    "git rev-parse --show-toplevel": root,
+    "kz-config tools": "/tools",
+    "kz-config tmp": tmp,
   };
-  const url = await openManifestPrWithTools({
-    manifestFile: "/repo/lib/cdn-manifest.json",
-    registryFile: "/repo/lib/assets.json",
-    files: ["a.mp4"],
-    log: () => {},
-    run,
-  });
-  assert.equal(url, "https://github.com/krizaka/krizaka-com/pull/9");
+  const run = (cmd, args, options) => {
+    calls.push([cmd, ...args]);
+    folders.push(options?.cwd);
+    const known = answers[[cmd, ...args].slice(0, 3).join(" ")];
+    return cmd === "gh" ? JSON.stringify(open) : `${known ?? "https://github.com/krizaka/krizaka-com/pull/9"}\n`;
+  };
+  return { calls, folders, run };
+}
+
+const openerArgs = {
+  manifestFile: "/repo/lib/cdn-manifest.json",
+  registryFile: "/repo/lib/assets.json",
+  files: ["a.mp4"],
+  closes: "8142",
+  bodyFile: "/bodies/pr.md",
+  log: () => {},
+};
+
+test("the manifest PR commits the asset registry with the manifest (krizaka-internal#4482)", async () => {
+  const { calls, run } = openerRun();
+  await openManifestPrWithTools({ ...openerArgs, run });
   assert.deepEqual(
     calls.find((c) => c[0] === "git" && c[1] === "add"),
     ["git", "add", "--", "/repo/lib/cdn-manifest.json", "/repo/lib/assets.json"],
   );
+});
+
+test("the manifest PR is opened through kg and closes the upload's ticket", async () => {
+  const { calls, folders, run } = openerRun();
+  const url = await openManifestPrWithTools({ ...openerArgs, run });
+  assert.equal(url, "https://github.com/krizaka/krizaka-com/pull/9");
+  assert.deepEqual(calls.at(-1), [
+    "/tools/kg",
+    "pr",
+    "open",
+    "--repo",
+    "krizaka-com",
+    "--head",
+    "wip/x",
+    "--title",
+    "chore(cdn): record uploaded files in the manifest",
+    "--lane",
+    "platform",
+    "--closes",
+    "8142",
+    "--body-file",
+    "/bodies/pr.md",
+  ]);
+  assert.equal(
+    folders.at(-1),
+    "/repo",
+    "kg runs at the root of the worktree: its format step and body rule start there",
+  );
+});
+
+test("the manifest commit joins the branch's open PR through kg", async () => {
+  const { calls, run } = openerRun({ open: [{ url: "https://github.com/krizaka/krizaka-com/pull/7" }] });
+  const url = await openManifestPrWithTools({ ...openerArgs, run });
+  assert.equal(url, "https://github.com/krizaka/krizaka-com/pull/7");
+  assert.deepEqual(calls.at(-1), [
+    "/tools/kg",
+    "pr",
+    "push",
+    "--repo",
+    "krizaka-com",
+    "--cause",
+    "other",
+    "--detail",
+    "1 uploaded file(s) recorded in the manifest",
+  ]);
+});
+
+/** A worktree and a teams' scratch folder, each with a body; `outside` is a body `kg pr open` refuses. */
+function bodies() {
+  const base = mkdtempSync(join(tmpdir(), "cdn-assets-pr-"));
+  const [root, tmp] = [join(base, "worktree"), join(base, "tmp")];
+  const files = {
+    inside: join(root, "pr.md"),
+    teams: join(tmp, "teams", "cto", "pr.md"),
+    outside: join(base, "pr.md"),
+    deep: join(root, "a", "b", "c", "d", "pr.md"),
+  };
+  for (const file of Object.values(files)) {
+    mkdirSync(join(file, ".."), { recursive: true });
+    writeFileSync(file, "the body");
+  }
+  return { root, tmp, files };
+}
+
+test("an upload whose PR could not open is refused before anything is sent", async () => {
+  const dir = fixture();
+  const { root, tmp, files } = bodies();
+  for (const [flags, refusal, branch] of [
+    [["--body-file", files.inside], /upload needs --closes <issue>/],
+    [["--closes", "soon", "--body-file", files.inside], /upload needs --closes <issue>/],
+    [["--closes", "8142"], /upload needs --body-file <file>/],
+    [["--closes", "8142", "--body-file", join(root, "absent.md")], /upload needs --body-file <file>/],
+    [["--closes", "8142", "--body-file", files.outside], /kg pr open refuses it elsewhere/],
+    [["--closes", "8142", "--body-file", files.deep], /kg pr open refuses it elsewhere/],
+    [["--closes", "8142", "--body-file", files.inside], /on main: work in a worktree branch/, "main"],
+  ]) {
+    const { calls, fetchImpl } = recorder();
+    const { run } = openerRun({ root, tmp, branch });
+    await assert.rejects(
+      main(["upload", join(dir, "tour"), "--to", "products/kridoc/home", ...flags], {
+        env,
+        fetchImpl,
+        log: () => {},
+        manifestFile: join(dir, "cdn-manifest.json"),
+        checkManifestPr: (arg) => checkManifestPrWithTools({ ...arg, run }),
+      }),
+      refusal,
+    );
+    assert.equal(calls.length, 0, "no request left");
+  }
+});
+
+test("a body in the worktree or the teams' scratch folder is accepted, and an open PR needs none", () => {
+  const { root, tmp, files } = bodies();
+  const manifestFile = join(root, "lib", "cdn-manifest.json");
+  const { run } = openerRun({ root, tmp });
+  for (const bodyFile of [files.inside, files.teams]) {
+    const pr = checkManifestPrWithTools({ closes: "8142", bodyFile, manifestFile, run });
+    assert.deepEqual(pr, { closes: "8142", bodyFile: realpathSync(bodyFile) });
+  }
+  const withPr = openerRun({ root, tmp, open: [{ url: "https://github.com/krizaka/krizaka-com/pull/7" }] });
+  assert.deepEqual(checkManifestPrWithTools({ manifestFile, run: withPr.run }), {});
+});
+
+test("the manifest holds the 48 recordings of Kridoc's home", () => {
+  const names = Object.keys(readManifest().files).filter((f) => f.startsWith("products/kridoc/home/"));
+  const expected = ["arrive", "due"].flatMap((clip) =>
+    ["phone", "wide"].flatMap((width) =>
+      ["dark", "light"].flatMap((theme) =>
+        ["en", "fr"].flatMap((locale) =>
+          ["-poster.jpg", ".mp4", ".webm"].map(
+            (end) => `products/kridoc/home/kridoc-web-${clip}-${width}-${theme}-${locale}${end}`,
+          ),
+        ),
+      ),
+    ),
+  );
+  assert.equal(expected.length, 48);
+  assert.deepEqual(names.sort(), expected.sort());
 });
 
 test("the registry is rebuilt in its own process, never imported while the upload's top-level await is pending", () => {

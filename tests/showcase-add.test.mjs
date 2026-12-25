@@ -10,6 +10,7 @@ import {
   REPO,
   addFilm,
   argProblems,
+  cdnUpload,
   cutArgs,
   parseTeaser,
   plan,
@@ -328,6 +329,45 @@ test(
     rmSync(root, { recursive: true, force: true });
   },
 );
+
+test("the upload names the ticket and the body of its PR, and neither when the branch has its PR", async () => {
+  const asked = [];
+  const cdn = async (argv) => {
+    asked.push(argv);
+    return 0;
+  };
+  const env = process.env.MEDIA_STORAGE_API_KEY;
+  process.env.MEDIA_STORAGE_API_KEY = "test";
+  try {
+    const upload = { dir: "/cuts", to: "products/sovkora/films", root: "/repo", cdn };
+    await cdnUpload({ ...upload, pr: { closes: "8142", bodyFile: "/repo/pr.md" } });
+    await cdnUpload({ ...upload, pr: {} });
+  } finally {
+    if (env === undefined) {
+      delete process.env.MEDIA_STORAGE_API_KEY;
+    } else {
+      process.env.MEDIA_STORAGE_API_KEY = env;
+    }
+  }
+  const command = ["upload", "/cuts", "--to", "products/sovkora/films"];
+  assert.deepEqual(asked, [[...command, "--closes", "8142", "--body-file", "/repo/pr.md"], command]);
+});
+
+test("a film whose PR could not open is refused before it is rendered", { skip: !tools }, async () => {
+  const root = sandbox();
+  const src = film(root, 5);
+  const before = snapshot(root);
+  const upload = async () => assert.fail("nothing is uploaded");
+  const checkPr = () => {
+    throw new Error("upload needs --closes <issue>");
+  };
+  await assert.rejects(
+    addFilm({ carousel: "sovkora", id: "new-one", source: src, root, upload, checkPr }),
+    /upload needs --closes <issue>/,
+  );
+  assert.deepEqual(snapshot(root), before);
+  rmSync(root, { recursive: true, force: true });
+});
 
 test("--replace keeps a withheld watch page withheld: lifting the hold is a decision, never a side effect", () => {
   const board = {

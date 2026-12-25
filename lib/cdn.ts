@@ -27,7 +27,7 @@ export function cdn(path: string): string {
   const hash = FILES[path];
   if (!hash)
     throw new Error(
-      `${path} is not on the CDN — upload it: node scripts/cdn-assets.mjs upload <file> --to ${path.replace(/\/[^/]+$/, "")}`,
+      `${path} is not on the CDN — upload it: node scripts/cdn-assets.mjs upload <file> --to ${path.replace(/\/[^/]+$/, "")} --closes <issue> --body-file <file>`,
     );
   // Layout v2 (ADR-014): `home/…` → sites/www/home/…, `products/<p>/…` → sites/<p>/…, `brand-films/…` → org/v1/films/….
   return `${CDN_URL}/${manifestObject(manifest.root, path, hash, versioned)}`;

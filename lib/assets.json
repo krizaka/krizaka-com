@@ -7103,6 +7103,438 @@
       ]
     },
     {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-dark-en-poster.926ccd70aa.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-dark-en.5f4873ab3a.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-dark-en.690d446636.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-dark-fr-poster.a3523abbb4.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-dark-fr.5dabe16da9.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-dark-fr.9e385438b7.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-light-en-poster.0fa000d2e8.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-light-en.1e3d2da73b.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-light-en.80b06f8ff6.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-light-fr-poster.5102f9b7b3.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-light-fr.27841b492b.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-phone-light-fr.ab7d322c7c.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-dark-en-poster.8de58532fd.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-dark-en.1d113d4f1f.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-dark-en.ccd10c34fc.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-dark-fr-poster.a50c13c389.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-dark-fr.47aeafa666.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-dark-fr.62c00a8893.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-light-en-poster.147e29baac.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-light-en.28c88de9c0.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-light-en.3a9a9e6467.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-light-fr-poster.637566447b.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-light-fr.229b8e3171.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-arrive-wide-light-fr.81bf484aa6.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-dark-en-poster.121fc3ec64.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-dark-en.3d9bd77588.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-dark-en.97d3596003.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-dark-fr-poster.2574e0dd47.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-dark-fr.6c9f445fb6.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-dark-fr.79e226861c.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-light-en-poster.310014a3f8.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-light-en.20097edbd9.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-light-en.6b0f9ddb0f.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-light-fr-poster.5446d869a3.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-light-fr.b7609291d1.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-phone-light-fr.c4ead2bb86.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-dark-en-poster.a33dc86d4c.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-dark-en.3c1eb8abad.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-dark-en.4188b55bb2.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-dark-fr-poster.fadfce3d71.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-dark-fr.0e501738a1.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-dark-fr.4e73f8b6bc.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-light-en-poster.bc402ed723.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-light-en.3973d089ed.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-light-en.e4bde015d9.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-light-fr-poster.1effe270e0.jpg",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-light-fr.059b2d2178.mp4",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/kridoc/home/kridoc-web-due-wide-light-fr.337d2a32b2.webm",
+      "owner": "kridoc",
+      "origin": "test",
+      "kind": "video",
+      "pages": [
+        "https://www.kridoc.com/"
+      ]
+    },
+    {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/cinema/nova-ardent-poster.64a9c43b07.webp",
       "owner": "sovkora",
       "origin": "test",

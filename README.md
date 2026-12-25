@@ -219,7 +219,7 @@ release job dispatches `production.yml` itself.
 One command, from a source file read where it lives (nothing from it is committed):
 
 ```bash
-node scripts/showcase-add.mjs sovkora my-film /path/to/film.mp4 --teaser 44-53 --poster /path/to/poster.jpg --after trailer
+node scripts/showcase-add.mjs sovkora my-film /path/to/film.mp4 --teaser 44-53 --poster /path/to/poster.jpg --after trailer --closes <issue> --body-file <file>
 node scripts/showcase-add.mjs <carousel> <id> <source.mp4> --dry-run     # prints what it would do, writes nothing
 ```
 
