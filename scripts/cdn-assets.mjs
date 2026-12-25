@@ -31,8 +31,8 @@
 // which defaults to the one the site reads (lib/cdn.ts). No dependency: Node ≥ 20.
 
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import {
@@ -680,7 +680,7 @@ async function ensureManifestPr({ entries, manifestFile, registryFile, pr, log, 
     url = await open({ manifestFile, registryFile, files: entries.map((e) => e.logical), ...pr, log });
   } catch (err) {
     throw new Error(
-      `uploaded, but no manifest PR could be opened (${err.message}): commit and push ${manifestFile} now`,
+      `uploaded, but no manifest PR could be opened (${err.message}): the files are on the CDN, so open the PR of ${manifestFile} now with kg pr open`,
       {
         cause: err,
       },
@@ -702,10 +702,11 @@ async function runUpload({
   fetchImpl,
   log,
   openManifestPr,
+  checkManifestPr = openManifestPr ? undefined : checkManifestPrWithTools,
   refreshRegistry,
 }) {
   if (!target) throw new Error("upload needs a file or a directory");
-  const pr = args.dryRun ? undefined : manifestPrOf(args);
+  const pr = args.dryRun ? {} : checkManifestPr?.({ closes: args.closes, bodyFile: args.bodyFile, manifestFile });
   const cfg = loadConfig(merged, { requireKey: !args.dryRun });
   const entries = await upload({ src: target, to: args.to, cfg, manifest, dryRun: args.dryRun, fetchImpl, log });
   if (!args.dryRun) {
@@ -732,18 +733,51 @@ async function runUpload({
   return 0;
 }
 
+/** The branch of the manifest's worktree, its root folder and its open pull request, if it has one. */
+function manifestBranch(manifestFile, run) {
+  const git = (...a) => run("git", a, { cwd: dirname(manifestFile), encoding: "utf8" }).trim();
+  const branch = git("rev-parse", "--abbrev-ref", "HEAD");
+  if (branch === "main" || branch === "HEAD") {
+    throw new Error(`on ${branch}: work in a worktree branch`);
+  }
+  const listed = run(
+    "gh",
+    ["pr", "list", "--repo", "krizaka/krizaka-com", "--head", branch, "--state", "open", "--json", "url"],
+    { encoding: "utf8" },
+  );
+  return { git, branch, root: git("rev-parse", "--show-toplevel"), openPr: JSON.parse(listed || "[]")[0]?.url };
+}
+
+// @fixed: how deep `kg pr open` looks for a body file under a folder it accepts (krizaka-agents core/body_file.py).
+const BODY_DEPTH = 3;
+
+/** Whether `kg pr open` would find `file` under `folder`. */
+function holdsBody(folder, file) {
+  if (!existsSync(folder)) return false;
+  const parts = relative(realpathSync(folder), realpathSync(file)).split(sep);
+  return parts[0] !== ".." && parts.length <= BODY_DEPTH + 1;
+}
+
 /**
- * The ticket the manifest PR closes and the file of its body, asked before the first file is sent: `kg pr open` opens
- * nothing without them (krizaka-internal#8142).
+ * What the manifest PR needs, asked before the first file is sent: a worktree branch and, unless the branch already has
+ * an open PR, the ticket it closes and a body file where `kg pr open` accepts one (krizaka-internal#8142).
  */
-function manifestPrOf({ closes, bodyFile }) {
+export function checkManifestPrWithTools({ closes, bodyFile, manifestFile, run = execFileSync }) {
+  const { root, openPr } = manifestBranch(manifestFile, run);
+  if (openPr) return {};
   if (!/^[1-9]\d*$/.test(String(closes ?? ""))) {
     throw new Error("upload needs --closes <issue>: the ticket its manifest PR closes (nothing was sent)");
   }
   if (!bodyFile || !existsSync(bodyFile)) {
     throw new Error("upload needs --body-file <file>: the body of its manifest PR (nothing was sent)");
   }
-  return { closes: String(closes), bodyFile: resolve(bodyFile) };
+  const teams = join(run("kz-config", ["tmp"], { encoding: "utf8" }).trim(), "teams");
+  if (![root, teams].some((folder) => holdsBody(folder, bodyFile))) {
+    throw new Error(
+      `--body-file must be in ${root} or ${teams}, at most ${BODY_DEPTH} folders deep: kg pr open refuses it elsewhere (nothing was sent)`,
+    );
+  }
+  return { closes: String(closes), bodyFile: realpathSync(bodyFile) };
 }
 
 /** The default opener: commit the manifest on the current branch, then `kg pr open` (or `kg pr push` when a PR is already open). */
@@ -757,30 +791,16 @@ export async function openManifestPrWithTools({
   run = execFileSync,
 }) {
   const tools = run("kz-config", ["tools"], { encoding: "utf8" }).trim();
-  const cwd = dirname(manifestFile);
-  const git = (...a) => run("git", a, { cwd, encoding: "utf8" }).trim();
-  const branch = git("rev-parse", "--abbrev-ref", "HEAD");
-  if (branch === "main" || branch === "HEAD") {
-    throw new Error(`on ${branch}: work in a worktree branch`);
-  }
+  const { git, branch, root, openPr } = manifestBranch(manifestFile, run);
   git("add", "--", manifestFile, ...(registryFile ? [registryFile] : []));
-  git(
-    "commit",
-    "-m",
-    `chore(cdn): record ${files.length} uploaded file(s) in the manifest (krizaka-internal#${closes})`,
-  );
-  const open = JSON.parse(
-    run("gh", ["pr", "list", "--repo", "krizaka/krizaka-com", "--head", branch, "--state", "open", "--json", "url"], {
-      encoding: "utf8",
-    }) || "[]",
-  );
-  if (open.length) {
+  git("commit", "-m", `chore(cdn): record ${files.length} uploaded file(s) in the manifest (krizaka-internal#4473)`);
+  if (openPr) {
     const detail = `${files.length} uploaded file(s) recorded in the manifest`;
     run(join(tools, "kg"), ["pr", "push", "--repo", "krizaka-com", "--cause", "other", "--detail", detail], {
-      cwd,
+      cwd: root,
       stdio: "inherit",
     });
-    return open[0].url;
+    return openPr;
   }
   const out = run(
     join(tools, "kg"),
@@ -800,7 +820,7 @@ export async function openManifestPrWithTools({
       "--body-file",
       bodyFile,
     ],
-    { cwd, encoding: "utf8" },
+    { cwd: root, encoding: "utf8" },
   );
   log(out.trim());
   return /https:\/\/github\.com\/\S+\/pull\/\d+/.exec(out)?.[0];
@@ -930,6 +950,7 @@ export async function main(
     log = console.log,
     manifestFile = MANIFEST,
     openManifestPr,
+    checkManifestPr,
     refreshRegistry = manifestFile === MANIFEST ? writeSiteRegistry : undefined,
   } = {},
 ) {
@@ -960,6 +981,7 @@ export async function main(
       fetchImpl,
       log,
       openManifestPr,
+      checkManifestPr,
       refreshRegistry,
     });
   }

@@ -3,7 +3,7 @@
 //
 //   node scripts/showcase-add.mjs <carousel> <id> <source.mp4> [--teaser <start>-<end> [--keep-audio]] [--poster file.jpg]
 //                                 [--after <id> | --no-order] [--replace] [--idea "…"] [--product <product>]
-//                                 [--secrets @dev] [--dry-run]
+//                                 [--secrets @dev] --closes <issue> --body-file <file> [--dry-run]
 //
 // From ONE source file (16:9, with or without sound) it
 //   1. renders what a carousel plays (krizaka-internal#2837's split): `<id>.mp4` 1280x720 H.264 for ≥768 px,
@@ -12,7 +12,7 @@
 //      equal quality, #2837);
 //   2. uploads them with scripts/cdn-assets.mjs under `products/<product>/films/` (layout v2, ADR-014), which records
 //      them in lib/cdn-manifest.json (the credentials come from `secret.sh`, are handed to cdn-assets in memory and are
-//      never printed);
+//      never printed) and opens the pull request that closes `--closes` with the body of `--body-file` (asked before the render);
 //   3. adds the film to `films` of content/films/home-showcase.json and its id to the carousel's `order` (the end, or
 //      right after `--after <id>`; `--no-order` leaves every order alone; to move a film later, move its id in that
 //      array: nothing else holds the order);
@@ -35,7 +35,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync 
 import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { main as cdnMain } from "./cdn-assets.mjs";
+import { main as cdnMain, checkManifestPrWithTools } from "./cdn-assets.mjs";
 import { parseArgs } from "./pr-assets.mjs";
 
 export const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -227,9 +227,13 @@ export function credentials(source, env = process.env) {
 }
 
 /** The default uploader: cdn-assets' own `upload`, which names the files by hash and records the manifest. */
-export async function cdnUpload({ dir, to, root, secrets }) {
+export async function cdnUpload({ dir, to, root, secrets, pr = {}, cdn = cdnMain }) {
   const env = { ...process.env, ...credentials(secrets) };
-  const code = await cdnMain(["upload", dir, "--to", to], { env, manifestFile: join(root, "lib/cdn-manifest.json") });
+  const ticket = pr.closes ? ["--closes", pr.closes, "--body-file", pr.bodyFile] : []; // none: the branch has its PR
+  const code = await cdn(["upload", dir, "--to", to, ...ticket], {
+    env,
+    manifestFile: join(root, "lib/cdn-manifest.json"),
+  });
   if (code) {
     throw new Error("cdn-assets upload failed");
   }
@@ -289,6 +293,7 @@ export async function addFilm(opts) {
     root = REPO,
     secrets = "@dev",
     upload = cdnUpload,
+    checkPr = opts.upload ? undefined : checkManifestPrWithTools,
     today = new Date().toISOString().slice(0, 10),
   } = opts;
   const storyboard = join(root, "content/films/home-showcase.json");
@@ -331,10 +336,15 @@ export async function addFilm(opts) {
   if (dryRun) {
     return result;
   }
+  const pr = checkPr?.({
+    closes: opts.closes,
+    bodyFile: opts.bodyFile,
+    manifestFile: join(root, "lib/cdn-manifest.json"),
+  });
   const dir = mkdtempSync(join(tmpdir(), `showcase-add-${id}-`));
   try {
     result.sizes = render({ source, poster, dir, files, info, teaser, keepAudio });
-    await upload({ dir, to: files.to, root, secrets });
+    await upload({ dir, to: files.to, root, secrets, pr });
     const manifest = readJson(join(root, "lib/cdn-manifest.json"));
     const missing = result.manifestKeys.filter((k) => !manifest.files[k]);
     if (missing.length > 0) {
@@ -352,7 +362,7 @@ export async function addFilm(opts) {
   return result;
 }
 
-const USAGE = `usage: node scripts/showcase-add.mjs <carousel> <id> <source.mp4> [--teaser <start>-<end> [--keep-audio]] [--poster file.jpg] [--after <id> | --no-order] [--replace] [--idea "…"] [--product <p>] [--secrets @dev] [--dry-run]`;
+const USAGE = `usage: node scripts/showcase-add.mjs <carousel> <id> <source.mp4> [--teaser <start>-<end> [--keep-audio]] [--poster file.jpg] [--after <id> | --no-order] [--replace] [--idea "…"] [--product <p>] [--secrets @dev] --closes <issue> --body-file <file> [--dry-run]`;
 const FLAGS = new Set(["--dry-run", "--no-order", "--replace", "--keep-audio"]);
 
 async function cli(argv) {
@@ -372,6 +382,8 @@ async function cli(argv) {
     idea: args.idea,
     product: args.product,
     secrets: args.secrets,
+    closes: args.closes,
+    bodyFile: args.bodyFile && resolve(args.bodyFile),
     dryRun: argv.includes("--dry-run"),
     noOrder: argv.includes("--no-order"),
     replace: argv.includes("--replace"),
