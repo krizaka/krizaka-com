@@ -84,7 +84,7 @@ try {
               const section = hash ? document.getElementById(hash) : null;
               const s = section?.getBoundingClientRect();
               const meta = [...document.querySelectorAll('meta[name="theme-color"]')].find(
-                (m) => window.matchMedia(m.media).matches,
+                (m) => globalThis.matchMedia(m.media).matches,
               );
               const colorOf = (value) => {
                 const probe = document.body.appendChild(document.createElement("i"));
