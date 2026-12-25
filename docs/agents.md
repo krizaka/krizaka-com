@@ -114,7 +114,7 @@
   (`lib/story-clips.ts`) and the watch pages; a slide in an `order` must have its files (`scripts/check-showcase-media.mjs` reads the real
   files), and a slide the founder takes out is `retired` with its reason. The media library's clips (`library`) play nowhere until the founder's
   annex B. **Adding a film** is one command, `node scripts/showcase-add.mjs <carousel> <id> <source.mp4> [--teaser <start>-<end>] [--poster …]
-[--after <id> | --no-order] [--replace] [--dry-run]` (`tests/showcase-add.test.mjs`): it renders the cuts, uploads them under
+[--after <id> | --no-order] [--replace] --closes <issue> --body-file <file> [--dry-run]` (`tests/showcase-add.test.mjs`): it renders the cuts, uploads them under
   `products/<product>/films/`, adds the film to `films` and stubs its words empty so the lint refuses the PR until they are written. **The Sovkora
   Files are made-up stories with generated faces** and their words say so; they are never titled as customers. The source films stay in the
   company folder; only the rendered cuts go to Bunny. **Sound is a control only where there is sound**: a sound control (the player's mute
@@ -424,10 +424,11 @@
   brand-films/<series>/<name>.mp4      → org/v1/films/<series>/<name>.<hash>.mp4
   ```
 
-  `node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --env-file <path/to/.env>` (`--dry-run` to preview)
-  sends each file as `<name>.<hash>.<ext>` (first 10 hex of its SHA-256 — a URL never changes content, so it is cached
-  for good) and records its hash in `lib/cdn-manifest.json` — commit that file, never the media. A file already
-  recorded with the same hash is skipped. `check` asks the pull zone for every recorded file; `prune` previews (and
+  `node scripts/cdn-assets.mjs upload <file-or-dir> --to <path> --closes <issue> --body-file <file> --env-file <path/to/.env>`
+  (`--dry-run` to preview), run in a worktree branch, sends each file as `<name>.<hash>.<ext>` (first 10 hex of its
+  SHA-256 — a URL never changes content, so it is cached for good), records its hash in `lib/cdn-manifest.json`, commits
+  that file and opens its pull request, which closes the ticket of `--closes` with the body of `--body-file` (a file of the worktree or of `workspace/tmp/teams/`; without both, nothing is sent, unless the branch already has its PR). The media
+  are never committed. A file already recorded with the same hash is skipped. `check` asks the pull zone for every recorded file; `prune` previews (and
   with `--yes` deletes) the old versions the manifest no longer names, never under another writer's prefixes (`FOREIGN_WRITERS` / `FOREIGN_WRITERS_V2` in `bunny-layout.mjs`: the product sites, the blog), and keeps the legacy `site/` copy of every current entry until the v2 release is live. Same credentials as §5.1, never printed.
 
 - Code never writes a media URL: `lib/cdn.ts` turns a logical path (`cdn("products/sovkora/gallery/

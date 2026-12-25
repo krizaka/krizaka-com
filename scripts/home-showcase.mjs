@@ -4,7 +4,7 @@
 //   node scripts/home-showcase.mjs plan                        what each shot costs at most, nothing sent
 //   node scripts/home-showcase.mjs render <shot|carousel|all> --env-file <path> [--take <n>] [--out <dir>]
 //   node scripts/home-showcase.mjs encode <shot|carousel|all> [--out <dir>]
-//   then: node scripts/cdn-assets.mjs upload <out>/upload/<carousel> --to home/showcase/<carousel> --env-file <path>
+//   then: node scripts/cdn-assets.mjs upload <out>/upload/<carousel> --to home/showcase/<carousel> --closes <issue> --body-file <file> --env-file <path>
 //
 // render: each shot is cut from its reel on one continuous take (vertical, 720x1280, no audio), sent to Runway's video to
 // video model named by the storyboard (Aleph 2.0, targetAspectRatio 16:9) with the shared look prompt and the shot's own,
