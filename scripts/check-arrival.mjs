@@ -20,10 +20,14 @@ const toBottom = (page) =>
 
 try {
   for (const vp of VIEWPORTS) {
-    const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+    // The reader chose the other theme than the system's.
+    const context = await browser.newContext({
+      viewport: { width: vp.width, height: vp.height },
+      colorScheme: "light",
+    });
     await context.addInitScript(() => {
       try {
-        sessionStorage.setItem("kz-intro", "done");
+        localStorage.setItem("kz-theme", "dark");
       } catch {}
     });
     const page = await context.newPage();
@@ -79,6 +83,16 @@ try {
               );
               const section = hash ? document.getElementById(hash) : null;
               const s = section?.getBoundingClientRect();
+              const meta = [...document.querySelectorAll('meta[name="theme-color"]')].find(
+                (m) => window.matchMedia(m.media).matches,
+              );
+              const colorOf = (value) => {
+                const probe = document.body.appendChild(document.createElement("i"));
+                probe.style.color = value;
+                const { color } = getComputedStyle(probe);
+                probe.remove();
+                return color;
+              };
               return {
                 scrollY: Math.round(window.scrollY),
                 h1: h1?.textContent?.trim().slice(0, 40),
@@ -88,6 +102,8 @@ try {
                 focus: document.activeElement?.tagName.toLowerCase(),
                 hasFooterLink: Boolean(mine),
                 current: mine?.getAttribute("aria-current"),
+                frame: colorOf(meta?.content),
+                paper: colorOf("var(--kz-surface-0)"),
                 targetInView: Boolean(s && s.bottom > 0 && s.top < window.innerHeight),
               };
             },

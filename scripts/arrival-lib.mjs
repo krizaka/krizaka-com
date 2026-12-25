@@ -1,6 +1,7 @@
 /* Arriving on a page from the footer (pure judgement, tested in tests/check-arrival.test.mjs; the browser part is
    scripts/check-arrival.mjs). A visitor who clicks a footer link must land at the top of the page, see its heading, have
-   the screen reader moved to it, and see the footer link of that page marked as the current one. */
+   the screen reader moved to it, and see the footer link of that page marked as the current one. The browser's own frame
+   (`theme-color`) keeps the theme the reader chose: the navigation draws the page's metadata again. */
 
 export const VIEWPORTS = [
   { name: "desktop", width: 1440, height: 900 },
@@ -43,6 +44,9 @@ export function arrivalProblems(c, r) {
     out.push(
       `${where}: the focused h1 wears a ring (outline-style ${r.h1Outline}): « le cadre », a ring is for a control`,
     );
+  }
+  if (r.frame !== r.paper) {
+    out.push(`${where}: the browser's frame is ${r.frame}, the page is ${r.paper}: theme-color lost the reader's choice`);
   }
   if (r.hasFooterLink && r.current !== "page")
     out.push(`${where}: the footer link is not aria-current="page" on its own page`);
