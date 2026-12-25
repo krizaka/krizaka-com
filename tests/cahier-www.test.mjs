@@ -2,42 +2,20 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-// www.krizaka.com in the Cahier (krizaka-ui ADR-004, #417): the home is a field notebook — an asymmetric first page with
-// the flock's plate, every section numbered in the margin instead of an uppercase eyebrow, and the site's own styles free
-// of the template tells (caps, tracking, blur, glow, washes, pills on the chrome).
+// www.krizaka.com keeps the discipline of the Cahier (krizaka-ui ADR-004, #417): the site's own styles are free of the template
+// tells (caps, tracking, blur, glow, washes, pills on the chrome), and no section of the home wears an eyebrow.
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
-const hero = read("app/components/home/HomeHero.tsx");
-const home = read("app/components/home/home.css");
-const msgs = { en: JSON.parse(read("messages/en.json")), fr: JSON.parse(read("messages/fr.json")) };
 
-test("the first page is asymmetric: the words on the left, the proof on the right, never centred", () => {
-  assert.doesNotMatch(hero, /Showcase|id="fig-1"/, "no carousel in the hero (krizaka-internal#3243)");
-  assert.doesNotMatch(hero, /taped-photo|<TapedPhoto|<Flock|BirdPlate/);
-  const inner = home.match(/\.kz-home-hero-inner \{([^}]*)\}/)?.[1] ?? "";
-  assert.doesNotMatch(inner, /text-align: center|align-items: center/, "a centred hero");
-  assert.match(home, /\.kz-home-hero-grid \{[^}]*grid-template-columns/);
-});
-
-test("every section of the home is numbered in the margin (§ n), none carries an eyebrow", () => {
-  const sections = ["HomeHero", "ProductShowcase", "ServicesLine", "Direction", "Principles"];
-  for (const s of sections)
-    assert.doesNotMatch(read(`app/components/home/${s}.tsx`), /eyebrow=/, `${s} still has an eyebrow`);
-  for (const s of ["ServicesLine", "Direction", "Principles"])
-    assert.match(read(`app/components/home/${s}.tsx`), /\.number\}/, `${s} has no number`);
-  for (const l of ["en", "fr"]) {
-    const h = msgs[l].site.home;
-    assert.deepEqual(
-      [h.hero.number, h.products.number, h.services.number, h.direction.number, h.principles.number],
-      ["§ 1", "§ 2", "§ 3", "§ 4", "§ 5"],
-      l,
-    );
-  }
+test("no section of the home carries an eyebrow", () => {
+  assert.doesNotMatch(read("app/[locale]/page.tsx"), /eyebrow=/);
 });
 
 test("the site's own styles carry no template tell", () => {
   const files = [
     "app/globals.css",
-    "app/components/home/home.css",
+    "app/[locale]/page.tsx",
+    "app/components/PageParts.tsx",
+    "app/[locale]/story/story.css",
     "app/[locale]/docs/open-source.css",
     "app/[locale]/contact/ContactClient.tsx",
     "app/components/ProductStatus.tsx",
@@ -65,14 +43,5 @@ test("the site's own styles carry no template tell", () => {
     read("app/globals.css"),
     /bp-glide \{ background: linear-gradient/,
     "the brand wash between sections",
-  );
-});
-
-test("the hero keeps its contract: one primary action, server-rendered, with its first-paint text before the scene", () => {
-  assert.equal(hero.match(/variant="primary"/g)?.length, 1);
-  assert.doesNotMatch(hero, /"use client"|data-reveal/);
-  assert.ok(
-    hero.indexOf("kz-home-actions") < hero.indexOf("kz-home-hero-proof"),
-    "the proof follows the first-paint text",
   );
 });

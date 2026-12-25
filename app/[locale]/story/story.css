@@ -439,3 +439,16 @@
 .st-work-steps strong {
   color: var(--kz-text-primary);
 }
+/* The engine's flow and the film's plate, drawn by EngineFlowView and FilmLightbox: this page is the last to show them, until
+   its own redesign. */
+.kz-home-flow {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.kz-home-film {
+  padding: 0;
+  overflow: hidden;
+}

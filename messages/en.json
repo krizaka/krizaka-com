@@ -44,7 +44,6 @@
       "theme": "Change theme",
       "open": "Open the menu",
       "close": "Close the menu",
-      "contactCta": "Contact us",
       "preferences": "Preferences",
       "mainAria": "Main navigation",
       "homeAria": "Krizaka, home",
@@ -96,8 +95,6 @@
       "lead": "Sovkora is the engine every Krizaka product's AI runs on: that is our core know-how. Each product proves it in its own field, on its own site, with its source on GitHub.",
       "source": "Source",
       "sourceAria": "{name} — source on GitHub",
-      "releaseNotes": "Release notes",
-      "releaseNotesAria": "{name}: release notes",
       "cards": {
         "sovkora": {
           "line": "The AI that stays home. Your models, your machines: your data stays in."
@@ -145,33 +142,19 @@
         }
       },
       "visitSite": "See the site",
-      "visitSiteAria": "{name}: see the site (new tab)",
-      "visitWaiting": "See the page (opening soon)",
-      "visitWaitingAria": "{name}: see the waiting page (new tab)"
+      "visitWaiting": "See the page (opening soon)"
     },
     "home": {
       "hero": {
-        "number": "§ 1",
         "eyebrow": "Software studio · Montréal, Québec",
-        "title": "Document software, built in the open.",
-        "lead": "Verikora reads a lease line by line, on the landlord's side. Every finding cites its page and the Civil Code article. It all runs on Sovkora, our engine, and our code is public.",
-        "primary": "Talk to us about your files",
+        "title": ["Software for local businesses.", "Made in Montréal."],
+        "lead": "For property managers and small businesses.",
+        "action": "Contact us",
         "film": "Watch the full film",
         "filmLength": "31 s",
-        "proofsLabel": "Krizaka in figures, read at build",
-        "proofs": {
-          "groups": {
-            "published": "What we publish",
-            "used": "What gets used"
-          },
-          "more": "more than",
-          "repositories": "public repositories",
-          "npm": "packages on npm",
-          "downloads": "npm downloads last week",
-          "license": "{license} on every open-source library"
-        },
         "filmClose": "Close the film"
       },
+      "state": ["Our products are in development.", "Sign-up is closed."],
       "engine": {
         "givesLabel": "What Sovkora provides",
         "powers": "It powers",
@@ -196,9 +179,8 @@
         "line": "The AI that stays home. Your models, your machines: your data stays in."
       },
       "products": {
-        "number": "§ 2",
-        "title": "Our products: tools for the documents of property managers and small businesses, and the engine that runs them.",
-        "lead": "Sovkora, our engine, runs the AI of our products. Verikora checks the paperwork: leases, contracts, invoices. Folioviv runs a service business: bookings, invoices, GST and QST. Kridoc stores a business's documents and files. Each one lives on its own site.",
+        "title": "Our products.",
+        "label": "Krizaka's products",
         "engineUse": "On Sovkora · {use}",
         "enginePlanned": "On Sovkora, planned · {use}",
         "flow": {
@@ -212,54 +194,13 @@
           "yours": "Your applications",
           "yoursUse": "Your applications call the same engine, on your servers or in Canada: Krizaka Entreprise.",
           "yoursLink": "See Krizaka Entreprise"
-        },
-        "notesLabel": "Notes on the products",
-        "backLabel": "Back to the entry",
-        "fields": {
-          "runs": "on Sovkora",
-          "planned": "planned",
-          "role": "role",
-          "engineRole": "the engine",
-          "back": "gets back",
-          "site": "site"
-        },
-        "notes": {
-          "sovkora": "Every request crosses one deterministic pipeline to a local model: your documents, your models, your network. Nothing leaves.",
-          "verikora": "A lease is checked rule by rule against the law in force on its date; every finding quotes its passage, every check is a traced Sovkora run.",
-          "folioviv": "Bilingual invoices with GST and QST to the cent, a ledger the database keeps balanced, and the GST/QST return prepared for the merchant to file.",
-          "kridoc": "Kridoc stores a business's documents and files, with Québec's Law 25 in mind. It is in development."
-        },
-        "birds": {
-          "beaver": "the beaver"
-        },
-        "rowLabel": "Our four products, the engine first",
-        "roles": {
-          "verikora": "checks the papers",
-          "sovkora": "the engine",
-          "folioviv": "runs the shop"
-        },
-        "siteValue": "{host} · not open yet",
-        "highlights": {
-          "verikora": "You'll love this: a « no children » clause flagged, with article 1899 cited.",
-          "sovkora": "You'll love the short-film studio: a brief becomes an edited film.",
-          "folioviv": "You'll love your GST and QST return, prepared from your invoices."
-        },
-        "howWeBuild": {
-          "line": "The factory that ships our products: AI agents write the changes, checks can refuse them, another agent reviews them, and a person keeps every decision that cannot be undone.",
-          "status": "Our own technology · in development",
-          "works": "Works with Claude Code",
-          "chaptersLabel": "The story, in the blog",
-          "visitSite": "See how it works",
-          "siteAria": "Krizaka Agents: see how it works (new tab)",
-          "writeToUs": "Contact us",
-          "writeToUsAria": "Krizaka Agents: contact us",
-          "chapters": {
-            "building": "Building almost alone, with agents",
-            "coordinator": "Agents under a coordinator, with the measures",
-            "rules": "Working with agents: rules that say no",
-            "architecture": "The architecture of our AI agents tooling"
-          }
         }
+      },
+      "libraries": {
+        "title": "What we stand on is open.",
+        "lead": "The blocks under every product are public, under {license}. We use them first.",
+        "label": "Krizaka's open libraries",
+        "source": "{name}: source"
       },
       "stack": {
         "facts": {
@@ -322,7 +263,6 @@
         }
       },
       "services": {
-        "number": "§ 3",
         "title": "For companies: Krizaka Entreprise.",
         "lead": "What we build for our products, we can build for you. Tell us about your project.",
         "cta": "Discover Krizaka Entreprise",
@@ -331,15 +271,24 @@
             "title": "Custom modules",
             "line": "A module for your case, on our open building blocks, in a repository you can read."
           },
-          "ai": {
-            "title": "Sovereign AI",
-            "line": "Sovkora on your servers or in Canada, with your models and every run traced."
-          },
           "maintenance": {
             "title": "Maintenance",
             "line": "Updates and fixes, by the team that built it."
           }
         }
+      },
+      "ways": {
+        "title": "How we work.",
+        "rows": [
+          "Krizaka is a Montréal company, subject to Québec's Law 25.",
+          "Every word exists in French and English.",
+          "This site and Verikora run on servers in Canada.",
+          "Verikora reads facts off the file, with no score and no verdict on a person."
+        ]
+      },
+      "closing": {
+        "title": "Tell us what you want to build.",
+        "lead": "One message is enough to start."
       },
       "direction": {
         "number": "§ 4",
@@ -364,30 +313,6 @@
             "title": "Later",
             "body": "More useful products, on the same open stack.",
             "points": ["Every new product on Sovkora and Krizaka UI"]
-          }
-        }
-      },
-      "principles": {
-        "number": "§ 5",
-        "eyebrow": "How we work",
-        "title": "Four rules, checked rather than promised.",
-        "folio": "page {page} of {total}",
-        "items": {
-          "facts": {
-            "title": "A check reports what it saw",
-            "body": "Verikora reads facts off the file, with no score and no verdict on a person. Every report also says what it did not examine, and the decision stays yours."
-          },
-          "kept": {
-            "title": "What Verikora keeps, for how long, and why",
-            "body": "By default Verikora purges a document's file and its text right after the check, and keeps the report, the file's hash and the signed certificate so a check can be proven later. A document stays longer only if you choose to keep it. When closing an applicant file, a manager may keep its documents one year after the decision, the period Québec's Law 25 (s. 11) refers to for information behind a decision. Encrypted backups can still hold a copy while they rotate: 30 days for ours."
-          },
-          "canada": {
-            "title": "Made in Montréal, French first, hosted in Canada",
-            "body": "Krizaka is a Montréal company, subject to Québec's Law 25. Every word exists in French and English. This site and Verikora run on servers in Canada, and this site counts its own visits, first-party and cookieless, with no tracker and no third-party analytics."
-          },
-          "open": {
-            "title": "Built in the open",
-            "body": "More than {count} public repositories and more than {npm} npm packages, readable line by line. Our libraries are under Apache-2.0."
           }
         }
       },

@@ -41,7 +41,6 @@ test("one status word per product: In development (all four)", () => {
   assert.equal(labels("en").development, "In development");
   assert.equal(labels("en").paused, "Paused");
   assert.equal(labels("en").design, "In design");
-  assert.match(read("app/components/home/ProductShowcase.tsx"), /paused: "/, "a stamp tone for the new status");
 });
 
 test("the card's link says it opens a waiting page, and no card shows a « latest release »", () => {
@@ -49,16 +48,9 @@ test("the card's link says it opens a waiting page, and no card shows a « lates
     const p = m[l].site.products;
     const fr = l === "fr";
     assert.equal(p.visitWaiting, fr ? "Voir la page (bientôt ouverte)" : "See the page (opening soon)");
-    assert.match(p.visitWaitingAria, fr ? /page d'attente/ : /waiting page/);
-    assert.equal(m[l].site.home.products.fields.latest, undefined);
-    assert.equal(m[l].site.home.products.latestValue, undefined);
   }
-  const showcase = read("app/components/home/ProductShowcase.tsx");
-  assert.doesNotMatch(
-    showcase,
-    /latestRelease|RELEASES|fields\.latest/,
-    "AGENTS §2: no app version on a coming-soon page",
-  );
+  for (const f of ["app/[locale]/page.tsx", "app/[locale]/story/page.tsx"])
+    assert.doesNotMatch(read(f), /latestRelease|RELEASES/, `${f}: no app version of a coming-soon page`);
   assert.ok(!existsSync(new URL("../lib/latest-release.ts", import.meta.url)), "nothing reads it any more");
 });
 
@@ -94,15 +86,9 @@ test("the site state of a product is the registry (urls.siteLive), and the three
     const p = m[l].site.products;
     assert.equal(p.visitSite, labels[l].live, `${l}: open`);
     assert.equal(p.visitWaiting, labels[l].waiting, `${l}: soon`);
-    assert.match(p.visitWaitingAria, l === "fr" ? /page d'attente/ : /waiting page/);
-    assert.doesNotMatch(p.visitSiteAria, l === "fr" ? /page d'attente/ : /waiting page/);
     assert.ok(m[l].site.home.products.flow.visitWaiting, `${l}: the engine flow has a soon label`);
   }
-  for (const f of [
-    "app/components/home/ProductShowcase.tsx",
-    "app/components/home/EngineFlowView.tsx",
-    "app/[locale]/story/page.tsx",
-  ]) {
+  for (const f of ["app/components/home/EngineFlowView.tsx", "app/[locale]/story/page.tsx"]) {
     const src = read(f);
     assert.match(src, /\.siteLive/, `${f}: draws the label of the state`);
     assert.doesNotMatch(src, /siteState|status === "devPreview"/, `${f}: no state derived from the status here`);

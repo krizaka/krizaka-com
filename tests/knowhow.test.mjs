@@ -26,18 +26,12 @@ test("the known know-hows are the ones Oussama named", () => {
   assert.match(k.sovkora.name, /engine/i);
 });
 
-test("the home and /story render the products from PRODUCTS: the home's rows, /story's chapters", () => {
+test("/story renders the products from PRODUCTS, one chapter each", () => {
   const story = read("app/[locale]/story/page.tsx");
   assert.match(story, /h\.knowhow\[id\]/);
   assert.match(story, /href=\{p\.siteUrl\}/);
   assert.match(story, /href=\{p\.repoUrl\}/);
   assert.match(story, /PRODUCT_CHAPTERS/);
-  const home = read("app/components/home/ProductShowcase.tsx");
-  // 2026-10-20 (home redesign, « one label instead of three »): on the home the know-how is SHOWN, not said again as a mono
-  // eyebrow beside the status; since krizaka-internal#3243 the home has no carousel: a row says it in one line.
-  assert.doesNotMatch(home, /h\.knowhow/, "one label per row on the home: the status");
-  assert.doesNotMatch(home, /<Showcase\b/, "no carousel on the home");
-  assert.match(home, /href=\{p\.repoUrl\}/);
   assert.doesNotMatch(story, /ProfileCard|StatGauge|ChoiceGrid/, "/story draws no tile of its own");
   const os = read("app/[locale]/docs/page.tsx");
   assert.doesNotMatch(

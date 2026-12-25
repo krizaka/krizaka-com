@@ -1,6 +1,6 @@
 /* What the home may show of moving media (krizaka-internal#3243): nothing at load. The founder's feedback of 2026-11-13: « le
-   but de krizaka.com c'est le site de la compagnie » — no carousel, no <video>, no sound or pause control before the visitor
-   asks for a film (which lives on its watch page). Pure: the browser's snapshot in, one line per problem out
+   but de krizaka.com c'est le site de la compagnie » — no carousel, no <video>, no sound or pause control at all (a film
+   lives on its watch page). Pure: the browser's snapshot in, one line per problem out
    (scripts/check-showcase-player.mjs reads the snapshot, tests/home-media.test.mjs proves the rule). */
 
 /** What the page holds once loaded and scrolled to its end. */

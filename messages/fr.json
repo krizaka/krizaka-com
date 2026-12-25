@@ -44,7 +44,6 @@
       "theme": "Changer de thème",
       "open": "Ouvrir le menu",
       "close": "Fermer le menu",
-      "contactCta": "Nous contacter",
       "preferences": "Préférences",
       "mainAria": "Navigation principale",
       "homeAria": "Krizaka, accueil",
@@ -96,8 +95,6 @@
       "lead": "Sovkora est le moteur sur lequel tourne l'IA de chaque produit Krizaka : c'est notre savoir-faire central. Chaque produit le prouve dans son domaine, sur son propre site, avec son code source sur GitHub.",
       "source": "Code source",
       "sourceAria": "{name} — code source sur GitHub",
-      "releaseNotes": "Journal des versions",
-      "releaseNotesAria": "{name} : journal des versions",
       "cards": {
         "sovkora": {
           "line": "L'IA qui reste chez vous. Vos modèles, vos machines : vos données ne sortent pas."
@@ -145,33 +142,19 @@
         }
       },
       "visitSite": "Voir le site",
-      "visitSiteAria": "{name} : voir le site (nouvel onglet)",
-      "visitWaiting": "Voir la page (bientôt ouverte)",
-      "visitWaitingAria": "{name} : voir la page d'attente (nouvel onglet)"
+      "visitWaiting": "Voir la page (bientôt ouverte)"
     },
     "home": {
       "hero": {
-        "number": "§ 1",
         "eyebrow": "Studio logiciel · Montréal, Québec",
-        "title": "Des logiciels de documents, construits au grand jour.",
-        "lead": "Verikora lit un bail, ligne par ligne, du côté du locateur. Chaque constat cite sa page et l'article du Code civil. Tout tourne sur Sovkora, notre moteur, et notre code est public.",
-        "primary": "Parlez-nous de vos dossiers",
+        "title": ["Des logiciels pour les entreprises d'ici.", "Faits à Montréal."],
+        "lead": "Pour les gestionnaires d'immeubles et les petites entreprises.",
+        "action": "Nous contacter",
         "film": "Voir le film en entier",
         "filmLength": "31 s",
-        "proofsLabel": "Krizaka en chiffres, lus au build",
-        "proofs": {
-          "groups": {
-            "published": "Ce que nous publions",
-            "used": "Ce qui est utilisé"
-          },
-          "more": "plus de",
-          "repositories": "dépôts publics",
-          "npm": "paquets sur npm",
-          "downloads": "téléchargements npm la semaine dernière",
-          "license": "{license} sur chaque bibliothèque open source"
-        },
         "filmClose": "Fermer le film"
       },
+      "state": ["Nos produits sont en développement.", "Les inscriptions sont fermées."],
       "engine": {
         "givesLabel": "Ce que fournit Sovkora",
         "powers": "Il propulse",
@@ -196,9 +179,8 @@
         "line": "L'IA qui reste chez vous. Vos modèles, vos machines : vos données ne sortent pas."
       },
       "products": {
-        "number": "§ 2",
-        "title": "Nos produits : des outils pour les documents des gestionnaires et des petites entreprises, et le moteur qui les fait tourner.",
-        "lead": "Sovkora, notre moteur, fait tourner l'IA de nos produits. Verikora vérifie les papiers : baux, contrats, factures. Folioviv fait tourner une entreprise de services : rendez-vous, factures, TPS et TVQ. Kridoc range les documents et fichiers d'une entreprise. Chacun vit sur son propre site.",
+        "title": "Nos produits.",
+        "label": "Les produits de Krizaka",
         "engineUse": "Sur Sovkora · {use}",
         "enginePlanned": "Sur Sovkora, prévu · {use}",
         "flow": {
@@ -212,54 +194,13 @@
           "yours": "Vos applications",
           "yoursUse": "Vos applications appellent le même moteur, chez vous ou au Canada : Krizaka Entreprise.",
           "yoursLink": "Voir Krizaka Entreprise"
-        },
-        "notesLabel": "Notes sur les produits",
-        "backLabel": "Retour à la fiche",
-        "fields": {
-          "runs": "sur Sovkora",
-          "planned": "prévu",
-          "role": "rôle",
-          "engineRole": "le moteur",
-          "back": "reçoit",
-          "site": "site"
-        },
-        "notes": {
-          "sovkora": "Chaque requête traverse un même pipeline déterministe jusqu’à un modèle local : vos documents, vos modèles, votre réseau. Rien ne sort.",
-          "verikora": "Un bail est vérifié règle par règle selon le droit en vigueur à sa date ; chaque constat cite son passage, chaque vérification est une exécution Sovkora tracée.",
-          "folioviv": "Des factures bilingues avec TPS et TVQ au cent près, un grand livre que la base garde équilibré, et la déclaration de TPS/TVQ préparée pour que le commerçant la produise.",
-          "kridoc": "Kridoc range les documents et fichiers d'une entreprise, avec la Loi 25 du Québec en tête. Il est en développement."
-        },
-        "birds": {
-          "beaver": "le castor"
-        },
-        "rowLabel": "Nos quatre produits, le moteur d'abord",
-        "roles": {
-          "verikora": "vérifie les papiers",
-          "sovkora": "le moteur",
-          "folioviv": "fait tourner la boutique"
-        },
-        "siteValue": "{host} · pas encore ouvert",
-        "highlights": {
-          "verikora": "Vous allez adorer : une clause « pas d'enfants » repérée, l'article 1899 cité.",
-          "sovkora": "Vous allez adorer le studio court métrage : un brief devient un film monté.",
-          "folioviv": "Vous allez adorer votre déclaration de TPS et TVQ préparée depuis vos factures."
-        },
-        "howWeBuild": {
-          "line": "L'usine qui livre nos produits : des agents IA écrivent les changements, des contrôles peuvent les refuser, un autre agent les relit, et une personne garde chaque décision qui ne peut pas se défaire.",
-          "status": "Notre technologie · en développement",
-          "works": "Fonctionne avec Claude Code",
-          "chaptersLabel": "Le récit, sur le blogue",
-          "visitSite": "Voir comment ça marche",
-          "siteAria": "Krizaka Agents : voir comment ça marche (nouvel onglet)",
-          "writeToUs": "Nous contacter",
-          "writeToUsAria": "Krizaka Agents : nous contacter",
-          "chapters": {
-            "building": "Construire presque seul, avec des agents",
-            "coordinator": "Des agents sous un coordinateur, avec les mesures",
-            "rules": "Travailler avec des agents : des règles qui disent non",
-            "architecture": "L'architecture de notre outillage d'agents IA"
-          }
         }
+      },
+      "libraries": {
+        "title": "Ce qui nous porte est ouvert.",
+        "lead": "Les briques sous chaque produit sont publiques, sous {license}. Nous les utilisons d'abord.",
+        "label": "Les bibliothèques ouvertes de Krizaka",
+        "source": "{name} : code source"
       },
       "stack": {
         "facts": {
@@ -322,7 +263,6 @@
         }
       },
       "services": {
-        "number": "§ 3",
         "title": "Pour les entreprises : Krizaka Entreprise.",
         "lead": "Ce que nous bâtissons pour nos produits, nous pouvons le bâtir pour vous. Parlez-nous de votre projet.",
         "cta": "Découvrir Krizaka Entreprise",
@@ -331,15 +271,24 @@
             "title": "Modules sur mesure",
             "line": "Un module pour votre cas, sur nos briques ouvertes, dans un dépôt que vous lisez."
           },
-          "ai": {
-            "title": "IA souveraine",
-            "line": "Sovkora chez vous ou au Canada, avec vos modèles et chaque exécution tracée."
-          },
           "maintenance": {
             "title": "Maintenance",
             "line": "Mises à jour et correctifs, par l'équipe qui l'a construit."
           }
         }
+      },
+      "ways": {
+        "title": "Notre façon de travailler.",
+        "rows": [
+          "Krizaka est une entreprise montréalaise, soumise à la Loi 25.",
+          "Chaque mot existe en français et en anglais.",
+          "Ce site et Verikora tournent sur des serveurs au Canada.",
+          "Verikora lit des faits dans le fichier, sans score et sans verdict sur une personne."
+        ]
+      },
+      "closing": {
+        "title": "Dites-nous ce que vous voulez construire.",
+        "lead": "Un message suffit pour commencer."
       },
       "direction": {
         "number": "§ 4",
@@ -364,30 +313,6 @@
             "title": "Plus tard",
             "body": "D'autres produits utiles, sur la même pile ouverte.",
             "points": ["Chaque nouveau produit sur Sovkora et Krizaka UI"]
-          }
-        }
-      },
-      "principles": {
-        "number": "§ 5",
-        "eyebrow": "Notre façon de travailler",
-        "title": "Quatre règles, vérifiées plutôt que promises.",
-        "folio": "page {page} sur {total}",
-        "items": {
-          "facts": {
-            "title": "Une vérification dit ce qu'elle a vu",
-            "body": "Verikora lit des faits dans le fichier, sans score et sans verdict sur une personne. Chaque rapport dit aussi ce qu'il n'a pas examiné, et la décision reste la vôtre."
-          },
-          "kept": {
-            "title": "Ce que Verikora garde, combien de temps et pourquoi",
-            "body": "Par défaut, Verikora purge le fichier d'un document et son texte juste après la vérification, et garde le rapport, l'empreinte du fichier et le certificat signé, pour qu'une vérification puisse être prouvée plus tard. Un document reste plus longtemps seulement si vous choisissez de le garder. En fermant un dossier de candidat, un gestionnaire peut garder ses documents un an après la décision, la durée que l'article 11 de la Loi 25 du Québec vise pour les renseignements qui fondent une décision. Les sauvegardes chiffrées peuvent encore en contenir une copie le temps de leur rotation : 30 jours pour les nôtres."
-          },
-          "canada": {
-            "title": "Fait à Montréal, en français d'abord, hébergé au Canada",
-            "body": "Krizaka est une entreprise montréalaise, soumise à la Loi 25. Chaque mot existe en français et en anglais. Ce site et Verikora tournent sur des serveurs au Canada, et ce site compte lui-même ses visites, sans cookie, sans traceur ni outil d'analyse tiers."
-          },
-          "open": {
-            "title": "Construit au grand jour",
-            "body": "Plus de {count} dépôts publics et plus de {npm} paquets npm, lisibles ligne à ligne. Nos bibliothèques sont sous Apache-2.0."
           }
         }
       },

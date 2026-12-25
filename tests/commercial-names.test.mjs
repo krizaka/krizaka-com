@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { CODE_NAMES, brandOf, catalogueValues, findCodeNames } from "@krizaka/org";
 import { PRODUCTS } from "../lib/products.ts";
+import { renderAt, textOf } from "./helpers/render.mjs";
 
 // Commercial names (Oussama, 2026-11-01, krizaka-internal#2103): the site shows Verikora, Folioviv and Sovkora; the code names
 // (verikora, folioviv, sovkora) stay in ids, addresses and repositories, never in a rendered word.
@@ -37,11 +38,12 @@ test("no code name in a message or in the llms files", () => {
   assert.ok(readdirSync(new URL("../content", import.meta.url)).length > 0);
 });
 
-test("the home's lead names Sovkora, Verikora and Folioviv in both languages", () => {
-  for (const lang of ["en", "fr"]) {
-    const home = JSON.parse(read(`messages/${lang}.json`)).site.home;
-    const text = JSON.stringify(home);
-    for (const n of ["Sovkora", "Verikora", "Folioviv"]) assert.ok(text.includes(n), `${lang}: ${n}`);
+test("the home names Sovkora, Verikora and Folioviv in both languages, and no retired name", async () => {
+  for (const locale of ["en", "fr"]) {
+    const html = await renderAt("app/[locale]/page.tsx", `/${locale}`, { params: Promise.resolve({ locale }) });
+    const text = textOf(html);
+    for (const n of ["Sovkora", "Verikora", "Folioviv"]) assert.ok(text.includes(n), `${locale}: ${n}`);
+    for (const code of Object.keys(CODE_NAMES)) assert.ok(!text.toLowerCase().includes(code), `${locale}: ${code}`);
   }
 });
 

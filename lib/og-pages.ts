@@ -9,7 +9,7 @@ type Words = { section: string; title: string; path: string };
 const PAGES = {
   home: ({ site }: TranslationDictionary): Words => ({
     section: site.home.hero.eyebrow,
-    title: site.home.hero.title,
+    title: site.home.hero.title.join(" "),
     path: "",
   }),
   docs: ({ site }: TranslationDictionary): Words => ({

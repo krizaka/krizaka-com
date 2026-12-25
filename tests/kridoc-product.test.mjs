@@ -44,11 +44,7 @@ test("Kridoc's one line says business documents and files storage and Law 25, ne
     assert.match(line, /Law 25|Loi 25/, l);
     assert.match(line, /documents/, l);
     assert.match(line, /files|fichiers/, l);
-    const all = JSON.stringify([
-      line,
-      messages[l].site.home.products.notes.kridoc,
-      messages[l].site.structuredData.family.kridoc,
-    ]);
+    const all = JSON.stringify([line, messages[l].site.structuredData.family.kridoc]);
     assert.doesNotMatch(all, /hosting|hébergement|database|base de donn|\$|€|prix|price|gratuit|free/i, l);
   }
 });
@@ -67,16 +63,8 @@ test("every surface PRODUCTS feeds carries Kridoc: llms.txt, JSON-LD", () => {
   for (const l of ["en", "fr"]) assert.ok(messages[l].site.structuredData.family.kridoc, l);
 });
 
-test("Kridoc is a row of the home like the others: its mark is KridocLogo, a Source link, no release notes yet", () => {
-  const row = read("app/components/home/ProductShowcase.tsx");
-  assert.match(row, /<ProductMark id=\{p\.id\} size=\{30\} \/>/);
+test("Kridoc has its own mark wherever /story and the contact form draw one", () => {
   assert.match(read("app/components/ProductMark.tsx"), /id === "kridoc" \? \(\s*<KridocLogo/);
-  assert.match(row, /\{p\.repoUrl && \(/);
-  assert.match(row, /RELEASE_PRODUCT_IDS/);
-  // Release notes are the changelog filtered on the product: krizaka/.github's release-repos.json does not list Kridoc, so no link until it does.
-  assert.doesNotMatch(read("lib/product-hosts.ts"), /RELEASE_PRODUCT_IDS = \[[^\]]*kridoc/);
-  for (const l of ["en", "fr"])
-    assert.doesNotMatch(messages[l].site.home.products.notes.kridoc, /not public|pas encore public/, l);
 });
 
 test("left out on purpose: /story has no chapter, the changelog no chip, the mobile discovery no entry", () => {

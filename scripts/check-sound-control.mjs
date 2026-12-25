@@ -55,7 +55,6 @@ const readVideos = (labelSource) => {
 /** A page loaded and scrolled to its end, then every video it mounted. */
 async function videosOf(browser, base, path) {
   const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width: 1280, height: 900 } });
-  await context.addInitScript(() => sessionStorage.setItem("kz-intro", "done"));
   const page = await context.newPage();
   await page.goto(base + path, { waitUntil: "load", timeout: 60_000 });
   await page.evaluate(async () => {

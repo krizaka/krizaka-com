@@ -1,4 +1,4 @@
-/* The engine and the products it powers, drawn on Sovkora's card on the home — @krizaka/ui's EngineFlow (SVG + CSS, the
+/* The engine and the products it powers, drawn on /story — @krizaka/ui's EngineFlow (SVG + CSS, the
    one motion system; the generic piece of krizaka-lab's « Sovkora Neural Pipeline Flow »). Radial on desktop and
    tablet (Sovkora at the centre: « one engine, the products it powers » in one glance), top to bottom on a phone (the
    products in a row above, flowing down into the engine).
@@ -25,7 +25,7 @@ export default function EngineFlowView({ t }: Readonly<{ t: TranslationDictionar
     return {
       id: u.id,
       label: p.name,
-      className: "brand-" + u.id + " kz-home-n-" + u.id, // kz-home-n-<id>: ProductsLink ties the node to its row
+      className: "brand-" + u.id + " kz-home-n-" + u.id,
       mark: <ProductMark id={u.id} size={28} />,
       // Requests in from every wired product; results back where they run (every wired use has `results`).
       flow: !u.planned && u.back.length > 0 ? "both" : "in",

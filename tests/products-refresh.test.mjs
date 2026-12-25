@@ -5,14 +5,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { openSourceRepositories } from "../lib/repository-catalogue.ts";
 import { isOperatedPackage, packageRows } from "../lib/package-catalogue.ts";
 import { howItFits } from "../lib/how-it-fits.ts";
-import { cssDecls, cssHas, cssSelectors, jsx } from "./helpers/source.mjs";
 
-// 2026-10-26 (Oussama): the libraries leave the home and live on /open-source; /open-source lists only what is open source —
-// the products are operated by Krizaka; the cards are pinned tags, slightly tilted, straight under reduced motion.
+// 2026-10-26 (Oussama): /open-source lists only what is open source — the products are operated by Krizaka. The home names the
+// four libraries in one line each (krizaka-internal#8102); their cards stay on /story.
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const PRODUCTS = ["sovkora", "verikora", "folioviv"];
 
-test("the home has no library block: the stack rows are gone, /open-source carries the stack", () => {
+test("the home has no library card: the stack rows are gone, /story carries the cards", () => {
   const home = read("app/[locale]/page.tsx");
   assert.doesNotMatch(home, /OpenStack|StackCards|StackRow/);
   assert.ok(
@@ -21,7 +20,7 @@ test("the home has no library block: the stack rows are gone, /open-source carri
   );
   assert.ok(!existsSync(new URL("../app/components/home/stack", import.meta.url)), "the rows' visuals are gone");
   assert.match(read("app/[locale]/story/page.tsx"), /<StackTiles locale=\{locale\} \/>/);
-  assert.doesNotMatch(read("lib/home-sections.ts"), /"stack"/);
+  assert.doesNotMatch(read("lib/home.ts"), /"stack"/);
 });
 
 test("no product in the open-source repositories", () => {
@@ -92,18 +91,6 @@ test("the open-source page and its tables name no product, claim no licence for 
       assert.doesNotMatch(words, new RegExp(name), `${lang}: ${name}`);
   }
   assert.match(JSON.parse(read("messages/en.json")).site.openSource.lead, /operated by Krizaka/);
-});
-
-test("the rows are not cards: no tilt, no transform, no plate, nothing under the pointer (krizaka-internal#3243)", () => {
-  const css = "app/components/home/home.css";
-  const rows = cssSelectors(css).filter((x) => /\.kz-row/.test(x));
-  assert.ok(rows.length > 0, "the rows have their rules");
-  for (const sel of rows) {
-    const d = cssDecls(css, sel);
-    assert.equal(d.transform, undefined, `${sel}: no transform`);
-    assert.equal(d.animation, undefined, `${sel}: no animation`);
-  }
-  assert.ok(!cssSelectors(css).some((x) => /\.kz-entry(?!-flow)/.test(x)), "no entry (tag and plate) rule is left");
 });
 
 test("the visuals show what the apps do: the finding with its passage and law, the booking's paid invoice, said as demo", () => {

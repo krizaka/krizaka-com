@@ -43,10 +43,9 @@ test("the container smoke runs both checks, and the home is wired to none of the
   const smoke = read("scripts/ci-container-smoke.sh");
   assert.match(smoke, /node scripts\/check-showcase-player\.mjs/);
   assert.match(smoke, /check-sound-control\.mjs/);
-  for (const f of [
-    "app/[locale]/page.tsx",
-    "app/components/home/HomeHero.tsx",
-    "app/components/home/ProductShowcase.tsx",
-  ])
+  for (const f of ["app/[locale]/page.tsx", "app/components/PageParts.tsx"])
     assert.doesNotMatch(read(f), /media-carousel|media-player|video-player|pausable-loop/, f);
+  const { dependencies } = JSON.parse(read("package.json"));
+  for (const lib of ["framer-motion", "motion", "gsap", "lottie-web"])
+    assert.equal(dependencies[lib], undefined, `no animation library: ${lib}`);
 });

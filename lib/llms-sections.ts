@@ -49,7 +49,7 @@ export function stackLines(stack: readonly StackPart[], about: LlmsAbout): strin
   return stack.map((part) => `- ${part.name} — ${lineOf(about.stack, part.id, "stack part")}: ${part.url}`).join("\n");
 }
 
-/** The line of Krizaka Agents, the last row of the home's products: its state in words, its site, no source. */
+/** The line of Krizaka Agents, last after the products as on the home: its state in words, its site, no source. */
 export function agentsLine(agents: LlmsMember, about: LlmsAbout): string {
   return `- ${agents.name} (in development) — ${lineOf(about.others, agents.id, "member")}. Site: ${agents.url}`;
 }
@@ -83,7 +83,7 @@ const INDEX = `# Krizaka
 
 ## Key pages
 
-- Home — who Krizaka is and its products, one entry each with its site and source: {{SITE_URL}}/en#products
+- Home — who Krizaka works for, its products and its open-source libraries, one entry each with its site: {{SITE_URL}}/en#products
 - Docs — where to start with the open-source stack and the products: {{SITE_URL}}/en/docs
 - Our services (Krizaka Entreprise: custom modules, sovereign AI adoption, maintenance): {{SITE_URL}}/en/services
 - Our story (where the names come from): {{SITE_URL}}/en/story

@@ -1,6 +1,6 @@
-/* The Krizaka products, as krizaka.com shows them: one card each on the home — the mark, the name, one line, the
-   status, a link to the product's site (its commercial www domain, lib/product-hosts.ts) and a link to its source;
-   the same address serves the nav, the sitemap and the JSON-LD. This site carries no product demo,
+/* The Krizaka products, as /story, the documentation hub, the changelog, llms.txt and the JSON-LD show them: the name, the
+   status, the product's site (its commercial www domain, lib/product-hosts.ts) and its source. The home reads the org's
+   family instead (lib/family.ts). This site carries no product demo,
    recording or documentation (next.config.ts redirects the old addresses). Structure only: the words are messages.
    Kridoc, the business documents and files storage, joined on 2026-11-14. The products paused on 2026-10-25 left the org (krizaka/.github#413): they are not presented here. */
 

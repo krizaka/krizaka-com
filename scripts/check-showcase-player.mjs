@@ -69,7 +69,6 @@ const problems = [];
 try {
   for (const { viewport, locale } of cases) {
     const context = await browser.newContext({ reducedMotion: "no-preference", viewport });
-    await context.addInitScript(() => sessionStorage.setItem("kz-intro", "done"));
     const page = await context.newPage();
     problems.push(
       ...homeMediaProblems(await snapshotOf(page, base, locale), `${engine} /${locale} ${viewport.width}px`),

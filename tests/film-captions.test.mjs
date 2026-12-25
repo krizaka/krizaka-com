@@ -25,7 +25,7 @@ test("« Le monde de Krizaka » and « La famille Krizaka » are retired (2026-1
   ])
     assert.ok(!existsSync(route), route);
   for (const file of [
-    "app/components/home/HomeHero.tsx",
+    "app/[locale]/page.tsx",
     "app/[locale]/story/page.tsx",
     "lib/story-film.ts",
     "lib/watch-films.ts",
@@ -39,11 +39,15 @@ test("« Le monde de Krizaka » and « La famille Krizaka » are retired (2026-1
   }
 });
 
-test("the home's ambient loop is gone with the valley plate (2026-11-04); the film opens from its figure, /story keeps the lightbox", () => {
+test("the home shows no film; the brand film opens in /story's lightbox, whose player loads only when it opens", () => {
   assert.ok(!existsSync("app/components/home/AmbientLoop.tsx"), "AmbientLoop is deleted");
-  // krizaka-internal#2445: « Watch the full film » left the hero; the film is Fig. 1b, opened by its own play button.
-  assert.ok(!hasJsx("app/components/home/HomeHero.tsx", "FilmLightbox"));
+  assert.ok(!hasJsx("app/[locale]/page.tsx", "FilmLightbox"));
   assert.ok(hasJsx("app/[locale]/story/page.tsx", "FilmLightbox"));
+  const box = readFileSync("app/components/home/FilmLightbox.tsx", "utf8");
+  assert.match(box, /dynamic\(\(\) => import\("@krizaka\/ui\/video-player"\)/);
+  assert.match(box, /<Dialog\.Root>/);
+  assert.match(box, /preload="none"/);
+  for (const lang of ["en", "fr"]) assert.ok(messages(lang).site.home.hero.film, lang);
 });
 
 test("« l'aube » is withdrawn from the site (Oussama, 2026-10-20): no page draws it, the manifest names none of its files", async () => {

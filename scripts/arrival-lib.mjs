@@ -46,7 +46,9 @@ export function arrivalProblems(c, r) {
     );
   }
   if (r.frame !== r.paper) {
-    out.push(`${where}: the browser's frame is ${r.frame}, the page is ${r.paper}: theme-color lost the reader's choice`);
+    out.push(
+      `${where}: the browser's frame is ${r.frame}, the page is ${r.paper}: theme-color lost the reader's choice`,
+    );
   }
   if (r.hasFooterLink && r.current !== "page")
     out.push(`${where}: the footer link is not aria-current="page" on its own page`);
