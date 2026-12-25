@@ -87,14 +87,13 @@
   (`.rd-plate`, `.rd-plate-caption` in `app/globals.css`, shared with the home's carousels); no taped print, no tilt.
 - **French is the default language** (Loi 96, `lib/locale-negotiation.ts`): an unprefixed URL goes to the cookie `NEXT_LOCALE` if set, else English only when the browser asks for English and never French, else French; hreflang `x-default` → `/fr`.
 
-- **Services and a short home** (founder, 2026-10-30, #487): the home's « what we know how to do » section is gone; in its slot (§ 4) one line leads to **`/services`** (« Nos services », longform): Krizaka Entreprise, the one offer for companies — custom modules, adoption of a sovereign AI, maintenance — **no price of any kind** (founder, 2026-11-03: « les gens ont besoin de nous, on les laisse venir »: no amount, no « à partir de », no tiers, no « sur devis » / « on quote » — `tests/services-page.test.mjs` refuses them in both languages; they come back only when a product opens and the founder decides on krizaka-internal#40 / #1997), a longform of `PageHero`, the three parts as a numbered list (`OfferList`, founder 2026-11-05: « a list, not three squares »; the home's « For companies » shows the same list, compact, each entry to its part), the proof as a ledger of links (`WorkLedger`, not boxes) and folded questions (`lib/services-page.ts`), one action (the contact form, topic `enterprise`, « Parlez-nous de votre projet »), words in `site.services`, a `Service` JSON-LD node under the Organization, in the bar (Open source · Services), the footer, the sitemap and `llms.txt`. **`/open-source` is lighter**: hero, stack, packages, how it fits, contribute — no CI intro, standards, repositories table or nomenclature (GitHub is the source of the repository list).
-- **The footer is data, as an admin configures it** (founder, 2026-11-01): `lib/footer.ts` holds it in the exact settings
-  shape the apps store (`FooterSettings` of `@krizaka/ui/site-footer`, validated by `footerSettingsProblems`): three columns —
-  Products (status once), Open source, Krizaka — at most six links each, then one legal line that names the company once
-  (`Technologies Krizaka Inc. · NEQ … · Montréal (Québec)`), the site's version and the legal links. `SiteFooter.tsx` only
-  resolves the words and prefixes the locale; never a column typed in the component (`tests/footer.test.mjs`).
-  **Socials** (founder, 2026-11-06, krizaka-internal#365): the settings name the accounts by id (`social: ["instagram"]`);
-  `SiteFooter.tsx` passes `org.links.social` of `@krizaka/org` to `resolveFooterSettings`, which draws the icon and link on the
+- **Services and a short home** (founder, 2026-10-30, #487): the home's « what we know how to do » section is gone; in its slot (§ 4) one line leads to **`/services`** (« Nos services », longform): Krizaka Entreprise, the one offer for companies — custom modules, adoption of a sovereign AI, maintenance — **no price of any kind** (founder, 2026-11-03: « les gens ont besoin de nous, on les laisse venir »: no amount, no « à partir de », no tiers, no « sur devis » / « on quote » — `tests/services-page.test.mjs` refuses them in both languages; they come back only when a product opens and the founder decides on krizaka-internal#40 / #1997), a longform of `PageHero`, the three parts as a numbered list (`OfferList`, founder 2026-11-05: « a list, not three squares »; the home's « For companies » shows the same list, compact, each entry to its part), the proof as a ledger of links (`WorkLedger`, not boxes) and folded questions (`lib/services-page.ts`), one action (the contact form, topic `enterprise`, « Parlez-nous de votre projet »), words in `site.services`, a `Service` JSON-LD node under the Organization, in the bar, the footer, the sitemap and `llms.txt`. **`/open-source` is lighter**: hero, stack, packages, how it fits, contribute — no CI intro, standards, repositories table or nomenclature (GitHub is the source of the repository list).
+- **The footer** (krizaka-internal#8101) is `SiteFooter` of `@krizaka/ui`, drawn once by the locale layout, in three rows: the family
+  strip (`FamilyStrip.tsx`, from `lib/family.ts`: the six members that have a mark, then the blog and the four libraries, all read from
+  `@krizaka/org`; the current site is plain text), this site's own pages (`FOOTER_LINKS`, `lib/footer.ts`), then one line with the
+  company's legal identity, the legal pages and the accounts, from `@krizaka/org`. No version, no repository; never a link typed in the
+  component (`tests/footer.test.mjs`, `tests/family.test.mjs`).
+  **Socials** (founder, 2026-11-06, krizaka-internal#365): `SiteFooter.tsx` passes `org.links.social` of `@krizaka/org`, drawn on the
   last line, and the Organization JSON-LD `sameAs` reads the same list. The Instagram address is never typed here.
   The product ids are the brand ids of `@krizaka/org` 1.x themselves (no bridge); the repositories are the renamed ones.
 - **The home's order** (founder, 2026-11-13, krizaka-internal#3243, after the design intervention #2926, `docs/design/2926-home-media.md`;
@@ -108,7 +107,7 @@
   retired), the principles (§ 5), and it stops there: no Montréal section, no closing contact panel, no FAQ. **Each section shows at most one
   moving image, and only on demand**: today none does. **The films live on their watch pages** `/<locale>/films/<id>` (`lib/watch-films.ts`: the
   brand film, the Sovkora Files; the Sovkora trailer's page is **withheld** while its file ends on a wrong licence card: `watch.withheld`), reached
-  by a text link from `/story` and from the footer (`lib/footer.ts`), where the whole film plays with its sound on the player's control; never in
+  by a text link from `/story`, where the whole film plays with its sound on the player's control; never in
   the page, never autoplayed. **The storyboard** `content/films/home-showcase.json` (rendered by `scripts/home-showcase.mjs`, uploaded under
   `home/showcase/<carousel>/` with `cdn-assets`, read by `lib/home-showcase.ts`) no longer feeds a carousel: it feeds `/story`'s clips
   (`lib/story-clips.ts`) and the watch pages; a slide in an `order` must have its files (`scripts/check-showcase-media.mjs` reads the real
@@ -120,14 +119,14 @@
   company folder; only the rendered cuts go to Bunny. **Sound is a control only where there is sound**: a sound control (the player's mute
   button) is shown exactly when the served video file has an audio track, and a silent clip says nothing about sound
   (`scripts/check-sound-control.mjs`: ffprobe on each served file against the page; `scripts/check-showcase-player.mjs`: the home mounts no
-  `<video>` before the visitor asks). The products are reached one way, the bar's « Products » (`barHref`: the bare anchor on the home, so it
-  scrolls). `/story` is in the footer, « Contact us » in the bar. **The libraries are not on the home** (2026-10-26): Krizaka UI, Motion, Java
+  `<video>` before the visitor asks). The products are reached one way, the bar's « Products » (`/<locale>#products`).
+  `/story` is in the footer, « Contact » in the bar. **The libraries are not on the home** (2026-10-26): Krizaka UI, Motion, Java
   and TypeScript live under Docs (`StackTiles`, from `lib/stack.ts`); the products are _operated by Krizaka_, out of every open-source list, and no
   page here claims a licence for them. The section numbers (§ n) and the folio come from `lib/home-sections.ts` (`tests/home.test.mjs`,
   `tests/home-order.test.mjs`, `tests/home-showcase.test.mjs`).
 
-- **Docs (founder, 2026-10-30; overrides every « Open source » line above).** The bar's centre is **Services then Docs**
-  (`NAV_BAR_LINKS`); « Docs » (FR « Documentation ») is `/docs`, the old `/open-source` page renamed because it read as « une page de stats ».
+- **Docs (founder, 2026-10-30; overrides every « Open source » line above).** The bar is **Products, Services,
+  Contact** (`NAV_BAR_LINKS`, krizaka-internal#8101) and does not name it; « Docs » (FR « Documentation ») is `/docs`, the old `/open-source` page renamed because it read as « une page de stats ».
   It is **a documentation hub people can follow** (docs-hub template): « where do I start? » by who you are
   (`lib/docs-start.ts`: build an interface → ui.krizaka.com, a Java service → java.krizaka.com, our products, contribute),
   2-3 first pages each, the Krizaka UI quick start, **one quiet line of figures** (never the hero), how it fits, then the
@@ -142,7 +141,8 @@
 
 ## 2.2 Text & languages — nothing hard-coded
 
-- **Every user-facing string lives in `messages/en.json` and `messages/fr.json`** (`lib/i18n.ts`).
+- **Every user-facing string lives in `messages/en.json` and `messages/fr.json`** (`lib/i18n.ts`), in plain characters:
+  `lib/typography.ts` sets the curly apostrophes and the French no-break spaces when the catalogue is read.
   `en.json` is the reference: its shape is the `TranslationDictionary` type, so a missing French key
   fails type-checking, and `npm run lint` runs `krizaka-i18n check messages` (same keys, no empty
   strings, same `{placeholders}`, same markup).
@@ -174,7 +174,8 @@
 - The documentation of the components is **only** on ui.krizaka.com: there is no public Storybook (krizaka-ui's is an
   internal test tool) — never link one.
 - **The site's faces are `@krizaka/fonts`**, loaded by `next/font/local` in the locale layout (preloaded, fingerprinted,
-  CLS 0) and mapped to the token roles in `app/globals.css`. Never `next/font/google`, never a font file committed here.
+  CLS 0) and mapped to the token roles in `app/globals.css`: Plus Jakarta Sans for the titles, Atkinson Hyperlegible Next for the text;
+  the monospace is the system's. Never `next/font/google`, never a font file committed here.
 
 ## 2.4 Search engines & AI assistants — one contract for the whole family
 
@@ -218,16 +219,16 @@
 ## 3. Theming — dark **and** light are first-class
 
 - One token system: `@krizaka/tokens` through the `@krizaka/tailwind` preset (imported by `app/globals.css`) —
-  dark on `:root`, light on `html.light`, toggled by `app/components/ThemeProvider.tsx` (persisted as `kz-theme`).
+  dark on `:root`, light on `html.light`. With no choice saved the page wears the theme of the system (`defaultMode="system"` on
+  `ThemeScript` and `ThemeProvider` of `@krizaka/ui/theme`); the bar's button saves one as `kz-theme`.
   `app/globals.css` only adds the site's own tokens (font, grid, sheen, transitions).
 - **Components use `var(--kz-*)` only.** No hard-coded hex/rgb/zinc colors, no
   Tailwind literal color utilities (`bg-zinc-900`, `text-blue-400`, …) for
   surfaces/text/borders. Semantic accents (e.g. per-phase/per-layer identity)
   may use fixed mid-tone colors that read on both themes.
-- **The Cahier register, not the product register** (ADR-006, Krizaka UI 2027): this site never sets `data-surface="product"` or a
-  `.brand-<product>` root on `<html>` / `<body>` (the product cards scope their brand on the card), so the 2027 product values and
-  Plus Jakarta Sans never reach it; Young Serif stays. Fields and checkboxes draw `--kz-border-control` (the Cahier aliases it to the
-  strong border); `tests/cahier-register.test.mjs` guards it.
+- **The product register** (krizaka-internal#8101): `<html data-surface="product">`, never a `.brand-<product>` root on `<html>` / `<body>`
+  (a product's card scopes its brand on the card). The register gives the title face and the monospace: `app/globals.css` never sets
+  `--kz-font-display` or `--kz-font-mono`; `tests/register.test.mjs` guards it. The pages not redrawn yet keep their own styles on it.
 - `color-scheme` is pinned to the active theme (`:root` dark / `html.light`
   light) so scrollbars, controls and third-party CSS follow it.
 - Every new view must be verified in **both** themes before it is considered done.
@@ -277,13 +278,13 @@
 - **Every page declares its template** — one of the page templates of `@krizaka/ui` (category _Templates_ of ui.krizaka.com:
   landing, product, how-it-works, gallery, docs-hub, docs-article, component, catalogue, longform, changelog, contact,
   legal, status, error, pricing) or `redirect` — in `lib/page-templates.ts`. `npm run lint` fails on a page missing
-  from the map (`scripts/check-page-templates.mjs`). A page is rebuilt on its template's component (the legal pages on `LegalPage`, the 404 on `ErrorPage`); a composition the catalogue lacks is added
+  from the map (`scripts/check-page-templates.mjs`). A page is rebuilt on its template's component (the legal pages on `LegalPage`); a composition the catalogue lacks is added
   to krizaka-ui first.
 - **One shell.** `Page` (`@krizaka/ui/page`) is the frame of everything: the content is at most `--kz-page-max` (72rem)
   wide between the gutters `--kz-page-gutter` (16 → 32 px); the documentation uses `--kz-page-max-docs` (88rem). The
   bar (`SiteBar`, `.kz-site-bar`), every hero, section, the footer share those edges —
   no page centres its own container (`maxWidth: 1100px`, `.os-section`…). Settings live in `app/globals.css` (« One
-  frame for every page »): `--kz-hero-top` clears the bar, `--kz-anchor-offset` places anchors.
+  frame for every page »): `--kz-hero-top` is the space from the bar to a title, `--kz-anchor-offset` places anchors.
 - **Styles.** The blocks' stylesheet is `@krizaka/ui/blocks.css`, imported once by package path in
   `app/[locale]/layout.tsx` — never by a relative `@import` inside `globals.css` (the production build dropped one, #74).
 - The blocks, by role:
@@ -357,7 +358,7 @@
   the release; `production.yml` fast-forwards the `production` branch to the tag (`scripts/promote-production.mjs`, never
   forced, never backwards). **The DigitalOcean app deploys from `production`, not `main`** (switched once by
   `scripts/do-app-production-branch.sh`). Never push to `production` by hand, never hand-edit the version or `CHANGELOG.md`.
-  The footer shows krizaka.com's own version only (`vX.Y.Z` → its GitHub release); package versions are never on the page.
+  No version is on the page, the site's or a package's.
 
 ## 5.1 PR captures — never committed
 

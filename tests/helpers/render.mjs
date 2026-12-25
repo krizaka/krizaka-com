@@ -27,6 +27,8 @@ registerHooks({
     return next(specifier, context);
   },
   load(url, context, next) {
+    // A stylesheet draws nothing here.
+    if (/\.css$/.test(url)) return { format: "module", source: "", shortCircuit: true };
     if (own(url) && url.endsWith(".json"))
       return {
         format: "module",
@@ -69,13 +71,24 @@ export async function renderAt(file, path, props = {}) {
   );
 }
 
+/** The words of an HTML fragment, without its drawings. */
+export const textOf = (html) =>
+  html
+    .replaceAll(/<svg.*?<\/svg>/gs, "")
+    .replaceAll(/<[^<>]+>/g, "")
+    .trim();
+
 /** The links of an HTML fragment, in order: address, visible text, `aria-current`. */
 export const linksOf = (html) =>
-  [...html.matchAll(/<a\b([^>]*)>(.*?)<\/a>/gs)].map(([, attrs, inner]) => ({
-    href: /\bhref="([^"]*)"/.exec(attrs)?.[1],
-    text: inner
-      .replaceAll(/<svg.*?<\/svg>/gs, "")
-      .replaceAll(/<[^>]+>/g, "")
-      .trim(),
-    current: /\baria-current="([^"]*)"/.exec(attrs)?.[1],
-  }));
+  html
+    .split("<a ")
+    .slice(1)
+    .map((rest) => {
+      const [attrs] = rest.split(">", 1);
+      const inner = rest.slice(attrs.length + 1, rest.indexOf("</a>"));
+      return {
+        href: /\bhref="([^"]*)"/.exec(attrs)?.[1],
+        text: textOf(inner),
+        current: /\baria-current="([^"]*)"/.exec(attrs)?.[1],
+      };
+    });

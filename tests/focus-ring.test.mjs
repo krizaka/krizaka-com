@@ -17,3 +17,11 @@ test("globals.css hides the ring of a non-control focused by script, after the u
 
 // The same rules in a real browser (a heading or a dialog focused by script has no ring, a keyboard-focused button keeps it)
 // need Chromium: scripts/check-focus-ring.mjs, run by scripts/ci-container-smoke.sh after `playwright install`.
+
+test("the browser check cuts the site's focus rules out of globals.css: the ring and the rule that hides it", async () => {
+  const { siteFocusRules } = await import("../scripts/check-focus-ring.mjs");
+  const rules = siteFocusRules(css);
+  assert.match(rules, /^:focus-visible \{/);
+  assert.ok(rules.includes('[tabindex="-1"]:is(:focus, :focus-visible)'));
+  assert.doesNotMatch(rules, /::selection|var\(--kz-accent\)/);
+});

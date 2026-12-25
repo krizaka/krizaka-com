@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, id } = await params;
   const f = watchFilm(id);
   if (!f) {
-    return {};
+    notFound();
   }
   const { title, description } = pageWords(locale, f);
   const share = shareMetadata(locale, watchPath(f.id), { title, description });

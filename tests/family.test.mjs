@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { family } from "@krizaka/org";
 
-import { linksOf, renderAt } from "./helpers/render.mjs";
+import { linksOf, renderAt, textOf } from "./helpers/render.mjs";
 
 // The family strip of the footer (krizaka-internal#8101): the members and their addresses are @krizaka/org's.
 const LIBRARIES = ["Krizaka UI", "Krizaka Java", "Krizaka TypeScript", "Krizaka Rust"];
@@ -15,12 +15,7 @@ test("the strip has the six marks, the blog and the four libraries", async () =>
     ["en", "Blog"],
   ]) {
     const html = await strip(`/${locale}`);
-    const names = [...html.matchAll(/<li>(.*?)<\/li>/gs)].map(([, li]) =>
-      li
-        .replaceAll(/<svg.*?<\/svg>/gs, "")
-        .replaceAll(/<[^>]+>/g, "")
-        .trim(),
-    );
+    const names = [...html.matchAll(/<li>(.*?)<\/li>/gs)].map(([, li]) => textOf(li));
     assert.deepEqual(names, [
       "Krizaka",
       "Sovkora",

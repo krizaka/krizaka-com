@@ -43,7 +43,9 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, block: id } = await params;
   const block = blockById(id);
-  if (!block) return {};
+  if (!block) {
+    notFound();
+  }
   const w = getDictionary(locale).site.blocks;
   const item = w.items[block.id];
   const title = format(w.page.metaTitle, { name: item.name });

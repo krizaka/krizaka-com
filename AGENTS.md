@@ -31,7 +31,7 @@ npm run seo:check      # seo-family audit against a running container (CI)
 - Take libraries first: `@krizaka/*`; a missing function goes into the package first, never a local copy.
 - Keep UI in `app/components/`, logic and data access in `lib/`; Server Components by default, `"use client"` only for state, effects or browser APIs; prefer static generation; send a client only its slice of data.
 - Build every page from `@krizaka/ui` blocks and declare its template in `lib/page-templates.ts`; one shell (`Page`); every action is the `@krizaka/ui` `Button` (`ButtonLink` for links). A missing block goes to krizaka-ui first.
-- Use `var(--kz-*)` tokens only: no hex/rgb, no Tailwind literal colors. Dark and light are both first-class; check both. Cahier register: never `data-surface="product"` or `.brand-<product>` on `<html>`/`<body>`.
+- Use `var(--kz-*)` tokens only: no hex/rgb, no Tailwind literal colors. Dark and light are both first-class; check both. Product register: `data-surface="product"` on `<html>`, never `.brand-<product>` on `<html>`/`<body>`.
 - Keep every user-facing string in `messages/en.json` and `messages/fr.json` (`lib/i18n.ts`); never choose a text with `locale === "fr" ? …`; variables via `format`, emphasis via `<Rich>`.
 - Read facts from data: product names and addresses from `@krizaka/org` (`displayName`, `siteUrlOf`), versions from `lib/registry-versions.json`, media through `lib/cdn.ts`. Never type them.
 - Link a product only by its commercial www address (`siteUrl`), never a `www.<code>.com` or `dev.<code>.com` host, never a retired code name. Never add a product page back: change the product's site.

@@ -3,14 +3,13 @@
 // runs in scripts/ci-container-smoke.sh after `playwright install`, never in `npm test` (tests/no-browser-in-unit-tests).
 // The page is the site's own focus rules (cut from app/globals.css) after a base layer like the preset's: no server needed.
 import { readFileSync } from "node:fs";
-import { chromium } from "playwright";
 
 const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
 
 /** The site's focus rules, from the unlayered ring to the first rule that is not about it. */
-function siteFocusRules(globals) {
+export function siteFocusRules(globals) {
   const start = globals.indexOf(":focus-visible {");
-  const end = globals.indexOf("[cmdk-input]:focus-visible");
+  const end = globals.indexOf("::selection {", start);
   if (start < 0 || end < start) {
     throw new Error("check-focus-ring: the focus rules of app/globals.css moved; update the cut");
   }
@@ -26,6 +25,7 @@ const page = (extra) => `<style>
 <button id="b">Go</button>`;
 
 async function main() {
+  const { chromium } = await import("playwright");
   const problems = [];
   const browser = await chromium.launch();
   try {
@@ -66,4 +66,6 @@ async function main() {
   }
 }
 
-await main();
+if (import.meta.url === `file://${process.argv[1]}`) {
+  await main();
+}

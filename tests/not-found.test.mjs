@@ -37,3 +37,21 @@ test("the browser title says the page is not found, in both languages", async ()
     assert.deepEqual(await generateMetadata(), { title });
   }
 });
+
+// The server's title came from the 404, then the browser put back the site's: a page that only throws when it is drawn has
+// metadata that resolve to the layout's. They must be « not found » too.
+test("the title stays the 404's in the browser: an address that matches nothing has no metadata of its own", async () => {
+  const addresses = {
+    "app/[locale]/[...missing]/page.tsx": { missing: ["nowhere"] },
+    "app/[locale]/films/[id]/page.tsx": { id: "nowhere" },
+    "app/[locale]/open-source/[block]/page.tsx": { block: "nowhere" },
+  };
+  for (const [file, params] of Object.entries(addresses)) {
+    const { generateMetadata } = await import(`@/${file}`);
+    await assert.rejects(
+      async () => generateMetadata({ params: Promise.resolve({ locale: "fr", ...params }) }),
+      { digest: "NEXT_HTTP_ERROR_FALLBACK;404" },
+      file,
+    );
+  }
+});

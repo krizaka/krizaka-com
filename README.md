@@ -92,7 +92,7 @@ and `/docs/<product>/…` addresses answer **308** with the product's www addres
 ## Conventions
 
 - **SEO**: every page sets `alternates`/title/description via `localizedMetadata(locale, { path, en, fr })` from `lib/seo`. The bare `/` and any unprefixed path 307-redirect (via `proxy.ts`), so canonicals are always the localized self URL.
-- **Theming**: `var(--kz-*)` tokens only — dark on `:root`, light on `html.light`, persisted as `kz-theme`. **Verify every new view in both themes.** No hard-coded hex / Tailwind color literals for surfaces.
+- **Theming**: `var(--kz-*)` tokens only — dark on `:root`, light on `html.light`, the system's until the visitor picks one (`kz-theme`). **Verify every new view in both themes.** No hard-coded hex / Tailwind color literals for surfaces.
 - **Reduced motion**: honor `prefers-reduced-motion` (no entrance or idle animation).
 - **Schemas**: 2D, labels in full, a text version of what they draw (AGENTS.md §4).
 
@@ -208,8 +208,7 @@ A release train: every pull request merged on `main` boards the next release; pr
 
 The switch of the live app from `main` to `production` is `scripts/do-app-production-branch.sh` (`--dry-run` first): it
 reads the live spec, changes only that branch, applies it, and refuses while `production` does not exist — run it once,
-after the first release. The footer shows the site's own version (`vX.Y.Z`, `package.json`, read at build) and links its
-GitHub release; the versions of the packages it runs on belong to the deployment, not to the page.
+after the first release. No version is on the page: the site's and its packages' belong to the deployment.
 
 The release pull request and the release need a GitHub App token to start CI and `release: published` (GitHub ignores the
 events of `GITHUB_TOKEN`): repository variable `RELEASE_APP_ID`, secret `RELEASE_APP_PRIVATE_KEY`. Without them the
