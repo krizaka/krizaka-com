@@ -8,14 +8,13 @@ const root = new URL("../", import.meta.url).pathname;
 const messages = (l) => JSON.parse(readFileSync(`${root}messages/${l}.json`, "utf8"));
 const WHERE = { fr: "notre propre dépôt Maven", en: "our own Maven repository" };
 
-test("the home says what the privacy page says: no tracker, a cookieless first-party visit counter", () => {
+test("the home never denies the visit counter the privacy page describes", () => {
   for (const l of ["fr", "en"]) {
     const m = messages(l).site;
-    const home = m.home.principles.items.canada.body;
-    assert.doesNotMatch(home, /ni mesure d'audience|no analytics/i, `${l}: the home denies the counter`);
-    assert.match(
-      home,
-      l === "fr" ? /compte lui-même ses visites, sans cookie/ : /counts its own visits, first-party and cookieless/,
+    assert.doesNotMatch(
+      JSON.stringify(m.home),
+      /ni mesure d'audience|no analytics|aucune mesure d'audience/i,
+      `${l}: the home denies the visit counter`,
     );
   }
 });

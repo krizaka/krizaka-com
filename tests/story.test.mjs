@@ -503,11 +503,7 @@ test("the brand film slot reads « Montrer son travail » from the CDN manifest;
   assert.match(read("content/films/home-showcase.json"), /montrer-son-travail-loop\./);
   assert.match(page, /const film = brandFilm\(\);/);
   assert.match(read("lib/watch-films.ts"), /base: BRAND_FILM\.base/);
-  for (const file of [
-    "app/components/home/HomeHero.tsx",
-    "app/[locale]/story/page.tsx",
-    "app/components/home/FilmLightbox.tsx",
-  ])
+  for (const file of ["app/[locale]/page.tsx", "app/[locale]/story/page.tsx", "app/components/home/FilmLightbox.tsx"])
     assert.doesNotMatch(read(file), /FAMILY_BASE|FILM_BASE|codeFilm|fallback=/, `${file}: no other film`);
 });
 

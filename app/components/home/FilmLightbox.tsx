@@ -31,7 +31,7 @@ export default function FilmLightbox({
   trigger,
 }: Readonly<{
   film: LightboxFilm;
-  /** Another way to open it (/story: the poster card); the home's ghost button by default. */ trigger?: ReactNode;
+  /** Another way to open it (/story: the poster card); a ghost button by default. */ trigger?: ReactNode;
 }>) {
   const { t } = useI18n();
   const [still, setStill] = useState(true);

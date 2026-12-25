@@ -212,11 +212,7 @@ test("the home has no carousel and no player of its own: the storyboard feeds /s
     "lib/showcase-player.ts",
   ])
     assert.equal(existsSync(new URL(`../${gone}`, import.meta.url)), false, `${gone} is deleted`);
-  for (const f of [
-    "app/[locale]/page.tsx",
-    "app/components/home/HomeHero.tsx",
-    "app/components/home/ProductShowcase.tsx",
-  ])
+  for (const f of ["app/[locale]/page.tsx", "app/components/PageParts.tsx"])
     assert.doesNotMatch(
       read(f),
       /MediaCarousel|<video\b|autoPlay|PausableLoop|<Showcase\b/,

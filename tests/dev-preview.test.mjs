@@ -142,7 +142,7 @@ test("guard: a status literal typed in the site fails (the old lib/products.ts s
   assert.deepEqual(statusLiterals(`{ status: 'development' }`), [`status: 'development'`]);
   assert.deepEqual(statusLiterals(`status: statusOf(org.products, "folioviv")`), []);
   // every product-bearing module: lib/products.ts types none (lib/products-in-design.ts is the org-less `design` file)
-  for (const f of ["products.ts", "nav.ts", "direction.ts", "llms-sections.ts", "docs-start.ts"])
+  for (const f of ["products.ts", "nav.ts", "home.ts", "family.ts", "llms-sections.ts", "docs-start.ts"])
     assert.deepEqual(
       statusLiterals(read(`lib/${f}`)),
       [],

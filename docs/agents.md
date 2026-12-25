@@ -13,8 +13,8 @@
 
 ## 1. What this repo is
 
-- A **Next.js (App Router)** static-first site with **two views** (Oussama, 2026-10-17): the **home** (reached through the
-  mark; it presents the products) and **Open source** — plus `/story` (footer), contact and legal.
+- A **Next.js (App Router)** static-first site: the **home** (reached through the mark; it presents the products and the
+  open-source libraries), **`/services`**, **`/docs`**, the changelog, `/story`, contact and legal.
 - It is the **read side**. Component, version and architecture facts come from the published packages and the
   generated data — the site never hand-authors them.
 
@@ -29,8 +29,8 @@
   answers 308 to the same path on www, and only what is called keeps serving there (`/api/*`, auth callbacks, webhooks,
   `/.well-known/*`, `/healthz` — the mobile builds and the services' server-to-server calls), with `X-Robots-Tag: noindex`.
   This repo carries **no product page, demo, gallery, journey, recording or documentation** of the products: the home's
-  products section (`#products`) has a card per product (mark from `@krizaka/ui`, name, one neutral line, status,
-  « See the site » → `siteUrl` with « Coming soon » as what it shows today (no app version: a coming-soon page runs none), and « Source »; sign-up is closed everywhere); `/products` and `/{en,fr}/products` answer 308 to `/#products` /
+  products section (`#products`) has a row per product (mark from `@krizaka/ui`, name, the org's sentence, its state and the
+  address of its site; never its source; sign-up is closed everywhere); `/products` and `/{en,fr}/products` answer 308 to `/#products` /
   `/<locale>#products`.
 - **Departed products** (Oussama, 2026-10-29, krizaka/.github#413): the org holds Verikora, Folioviv, Sovkora and the platforms. krizaka.com names no other
   product anywhere — code, messages, docs, configs, manifests; the org's conformance rule `no-departed-product` proves it (history is
@@ -49,7 +49,7 @@
   text has no personal name and no em dash: `cleanText` (lib/changelog.ts) cleans, `releaseProblems` fails the build.
 - **Product first, Sovkora as the engine.** On a product's own site the product is the subject of the hero, the steps and the feature cards (« Verikora reads your lease »); Sovkora appears only as the engine — one discreet « Powered by Sovkora » line and the proof sections (run ids) — never as the one doing the product's job (« Sovkora reads your lease »). Each product repository tests that its hero and steps do not name Sovkora. The engine card here draws the flow both ways, from `lib/engine-uses.ts`, and claims only what runs (results, analytics; run events and webhooks are sovkora#189).
 - A product **in development** (`status: "development"`: Sovkora, Verikora, Folioviv) is built in the open: its repository is
-  public, sign-up is closed, and it says « In development ». Each card links the product's www address (« See the site »), as do the nav, sitemap and JSON-LD; the card never links a `dev.<product>.com` host (it answers 308 to www).
+  public, sign-up is closed, and it says « In development ». Each row of the home links the product's www address, as do `llms.txt` and the JSON-LD; it never links a `dev.<product>.com` host (it answers 308 to www).
   Folioviv prepares tax returns and never files them, and is not for restaurants and bars — the card words say so, no more.
 - **« Dev preview » is data, not words** ([krizaka/.github `docs/standards/dev-preview.md`](https://github.com/krizaka/.github/blob/main/docs/standards/dev-preview.md), ADR-002).
   `ProductStatus` has `devPreview`; every product has an explicit `status` (no status no longer means a badge). A product may wear
@@ -63,10 +63,10 @@
   construction »), never beta, early access, waiting list or sign-up. No store button, no invented screenshot or figure.
 - **Kridoc is a product like the others** (founder, 2026-11-14, krizaka-internal#3559: « on peut mettre kridoc comme les autres produits vu qu'on
   est passé à dev »): it is in `PRODUCTS` (`lib/products.ts`), status `development`, so in the nav, the sitemap-fed lists, `llms.txt`, the JSON-LD
-  (`owns`) and the home's rows; its name is `displayName("kridoc")` and its address `siteUrlOf("kridoc")` (www.kridoc.com), both from `@krizaka/org`.
+  (`owns`); its name is `displayName("kridoc")` and its address `siteUrlOf("kridoc")` (www.kridoc.com), both from `@krizaka/org`.
   Its line says business documents and files storage with Law 25 in mind, never hosting or databases, no price. It has **no mood photo** (the
   stills, `ShowcaseStill` and `lib/products-in-design.ts` are gone). Its mark is `KridocLogo` through `ProductMark` (`@krizaka/ui`'s `ProductLogo`
-  has no Kridoc palette). Its repository is public since 2026-11-14 (FSL-1.1-ALv2): `repoUrl` gives its « Source » and the JSON-LD node its source and licence (FSL, not Apache). No « Release notes » and no public channel yet: `krizaka/.github`'s `release-repos.json` does not list it, so the changelog has nothing of it. It is left out of `/story`'s chapters (`NOT_IN_STORY`), the changelog's chips (`RELEASE_PRODUCT_IDS`), the plates and the highlights
+  has no Kridoc palette). Its repository is public since 2026-11-14 (FSL-1.1-ALv2): `repoUrl` gives its « Source » and the JSON-LD node its source and licence (FSL, not Apache). No « Release notes » and no public channel yet: `krizaka/.github`'s `release-repos.json` does not list it, so the changelog has nothing of it. It is left out of `/story`'s chapters (`NOT_IN_STORY`), the changelog's chips (`RELEASE_PRODUCT_IDS`), the plates
   (nothing of it is drawn or cited yet) and the mobile discovery document. Its status is read from `org.products` like the others (`@krizaka/org` >= 1.5.0).
 - The site's media (Krizaka UI's home gallery, posters) live on Bunny, never in `public/` (§5.2). The CDN manifest names
   only what is still drawn: `home/kit`, `home/kit-native`, `people/**`, the products' real takes that `/story` plays in its lightbox (`lib/story-takes.ts`: a poster per product, the recording on click, in the chapter's fold), and `brand-films/**` — the
@@ -87,7 +87,7 @@
   (`.rd-plate`, `.rd-plate-caption` in `app/globals.css`, shared with the home's carousels); no taped print, no tilt.
 - **French is the default language** (Loi 96, `lib/locale-negotiation.ts`): an unprefixed URL goes to the cookie `NEXT_LOCALE` if set, else English only when the browser asks for English and never French, else French; hreflang `x-default` → `/fr`.
 
-- **Services and a short home** (founder, 2026-10-30, #487): the home's « what we know how to do » section is gone; in its slot (§ 4) one line leads to **`/services`** (« Nos services », longform): Krizaka Entreprise, the one offer for companies — custom modules, adoption of a sovereign AI, maintenance — **no price of any kind** (founder, 2026-11-03: « les gens ont besoin de nous, on les laisse venir »: no amount, no « à partir de », no tiers, no « sur devis » / « on quote » — `tests/services-page.test.mjs` refuses them in both languages; they come back only when a product opens and the founder decides on krizaka-internal#40 / #1997), a longform of `PageHero`, the three parts as a numbered list (`OfferList`, founder 2026-11-05: « a list, not three squares »; the home's « For companies » shows the same list, compact, each entry to its part), the proof as a ledger of links (`WorkLedger`, not boxes) and folded questions (`lib/services-page.ts`), one action (the contact form, topic `enterprise`, « Parlez-nous de votre projet »), words in `site.services`, a `Service` JSON-LD node under the Organization, in the bar, the footer, the sitemap and `llms.txt`. **`/open-source` is lighter**: hero, stack, packages, how it fits, contribute — no CI intro, standards, repositories table or nomenclature (GitHub is the source of the repository list).
+- **Services and a short home** (founder, 2026-10-30, #487): the home names two parts of the offer (`HOME_OFFERS`, `lib/home.ts`) and leads to **`/services`** (« Nos services », longform): Krizaka Entreprise, the one offer for companies — custom modules, adoption of a sovereign AI, maintenance — **no price of any kind** (founder, 2026-11-03: « les gens ont besoin de nous, on les laisse venir »: no amount, no « à partir de », no tiers, no « sur devis » / « on quote » — `tests/services-page.test.mjs` refuses them in both languages; they come back only when a product opens and the founder decides on krizaka-internal#40 / #1997), a longform of `PageHero`, the three parts as a numbered list (`OfferList`, founder 2026-11-05: « a list, not three squares »), the proof as a ledger of links (`WorkLedger`, not boxes) and folded questions (`lib/services-page.ts`), one action (the contact form, topic `enterprise`, « Parlez-nous de votre projet »), words in `site.services`, a `Service` JSON-LD node under the Organization, in the bar, the footer, the sitemap and `llms.txt`. **`/open-source` is lighter**: hero, stack, packages, how it fits, contribute — no CI intro, standards, repositories table or nomenclature (GitHub is the source of the repository list).
 - **The footer** (krizaka-internal#8101) is `SiteFooter` of `@krizaka/ui`, drawn once by the locale layout, in three rows: the family
   strip (`FamilyStrip.tsx`, from `lib/family.ts`: the six members that have a mark, then the blog and the four libraries, all read from
   `@krizaka/org`; the current site is plain text), this site's own pages (`FOOTER_LINKS`, `lib/footer.ts`), then one line with the
@@ -96,16 +96,15 @@
   **Socials** (founder, 2026-11-06, krizaka-internal#365): `SiteFooter.tsx` passes `org.links.social` of `@krizaka/org`, drawn on the
   last line, and the Organization JSON-LD `sameAs` reads the same list. The Instagram address is never typed here.
   The product ids are the brand ids of `@krizaka/org` 1.x themselves (no bridge); the repositories are the renamed ones.
-- **The home's order** (founder, 2026-11-13, krizaka-internal#3243, after the design intervention #2926, `docs/design/2926-home-media.md`;
-  supersedes #2450, #2714 and #2837): **the home has no carousel and mounts no `<video>` at load** (« le but de krizaka.com c'est le site de la
-  compagnie »): the hero (`HomeHero`: who we are, a lead in two or three short sentences, **one action**, and the proof figures), then
-  **the products as rows, Sovkora · Verikora · Folioviv · Kridoc** (`ProductShowcase`, § 2, `PRODUCT_ORDER` of `lib/home-sections.ts`): each row is its
-  mark, its name, the stamp of its honest status, one neutral line, what it runs on Sovkora, and its links (« See the site » = commercial www
-  address, « Source » and release notes where the repository is public); the rows are local
-  markup until `@krizaka/ui` ships `SpecimenTag size="row"` (krizaka-internal#3240), when they are swapped for it. Then Krizaka Entreprise in one line
-  (§ 3), « Where we are going » (§ 4) as **a static numbered list** (now / next / later, every station open, `Direction`; `DirectionLoop` is
-  retired), the principles (§ 5), and it stops there: no Montréal section, no closing contact panel, no FAQ. **Each section shows at most one
-  moving image, and only on demand**: today none does. **The films live on their watch pages** `/<locale>/films/<id>` (`lib/watch-films.ts`: the
+- **The home's order** (krizaka-internal#8102) is `HOME_SECTIONS` of `lib/home.ts`, and the page only maps it: the hero (for whom, the
+  state, **one action**, the contact form), the products (the org's, in its order), the open-source libraries (each with its site
+  and its source; the licence read from `@krizaka/org`), Krizaka Entreprise in two parts, four sentences on how we work, and the
+  closing, which repeats the action and the state. The words are `site.home`; no figure is counted there, no name or address is
+  typed (`tests/home-page.test.mjs`). « Ce site et Verikora tournent sur des serveurs au Canada » is held by the same tests, which
+  read the region in the two deployment files. The documentation hub, `llms.txt` and the contact form keep their own order,
+  Sovkora · Verikora · Folioviv · Kridoc (`productOrder`, `lib/home-sections.ts`).
+- **The home has no carousel and mounts no `<video>`** (founder, 2026-11-13, krizaka-internal#3243, `docs/design/2926-home-media.md`:
+  « le but de krizaka.com c'est le site de la compagnie »). **The films live on their watch pages** `/<locale>/films/<id>` (`lib/watch-films.ts`: the
   brand film, the Sovkora Files; the Sovkora trailer's page is **withheld** while its file ends on a wrong licence card: `watch.withheld`), reached
   by a text link from `/story`, where the whole film plays with its sound on the player's control; never in
   the page, never autoplayed. **The storyboard** `content/films/home-showcase.json` (rendered by `scripts/home-showcase.mjs`, uploaded under
@@ -119,11 +118,8 @@
   company folder; only the rendered cuts go to Bunny. **Sound is a control only where there is sound**: a sound control (the player's mute
   button) is shown exactly when the served video file has an audio track, and a silent clip says nothing about sound
   (`scripts/check-sound-control.mjs`: ffprobe on each served file against the page; `scripts/check-showcase-player.mjs`: the home mounts no
-  `<video>` before the visitor asks). The products are reached one way, the bar's « Products » (`/<locale>#products`).
-  `/story` is in the footer, « Contact » in the bar. **The libraries are not on the home** (2026-10-26): Krizaka UI, Motion, Java
-  and TypeScript live under Docs (`StackTiles`, from `lib/stack.ts`); the products are _operated by Krizaka_, out of every open-source list, and no
-  page here claims a licence for them. The section numbers (§ n) and the folio come from `lib/home-sections.ts` (`tests/home.test.mjs`,
-  `tests/home-order.test.mjs`, `tests/home-showcase.test.mjs`).
+  `<video>`). The libraries' full cards (`StackTiles`, from `lib/stack.ts`) are on `/story`; the products are _operated by Krizaka_,
+  out of every open-source list, and no page here claims a licence for them (`tests/home-showcase.test.mjs`).
 
 - **Docs (founder, 2026-10-30; overrides every « Open source » line above).** The bar is **Products, Services,
   Contact** (`NAV_BAR_LINKS`, krizaka-internal#8101) and does not name it; « Docs » (FR « Documentation ») is `/docs`, the old `/open-source` page renamed because it read as « une page de stats ».
@@ -256,7 +252,7 @@
   own. No animation library for new work, no permanent `requestAnimationFrame`, no canvas; docs stay almost still (a
   reading hairline), `/story` keeps its own. Missing generic primitives go to krizaka-ui, not into a copy here.
   **No block of the home moves on its own** (founder, 2026-11-13, krizaka-internal#3243): the carousels and « Where we are going »'s loop
-  are retired; the home mounts no `<video>`, no timer and no pause control (`scripts/check-showcase-player.mjs` proves it in a real browser).
+  are gone; the home mounts no `<video>`, no timer and no pause control (`scripts/check-showcase-player.mjs` proves it in a real browser).
   A moving image on a page that keeps one is `@krizaka/ui`'s (`MediaPlayer`, `PausableLoop`), never a copy here; a missing capability is a
   krizaka-ui ticket.
   **And /story's clips** (founder, 2026-11-06, krizaka-internal#2800): each chapter's clip is @krizaka/ui's `PausableLoop` over

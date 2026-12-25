@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { floorFigure } from "../lib/figure-floor.ts";
+import { weeklyTotal, weeklyTotalOfSnapshot } from "../lib/package-catalogue.ts";
 
 test("floorFigure rounds down to a clean step, strictly below the real count", () => {
   assert.equal(floorFigure(36), 30);
@@ -30,4 +31,15 @@ test("floorFigure says something above 0 for every count from 6 up (/docs read Â
     const shown = floorFigure(n);
     assert.ok(shown > 0 && shown < n, `${n} â†’ ${shown}`);
   }
+});
+
+test("the downloads are the sum of every package's last week, undefined when none reports", () => {
+  const snap = {
+    npm: { "@krizaka/ui": "3.29.0", "@krizaka/icons": "0.6.0", "@krizaka/x": "1.0.0" },
+    npmMeta: { "@krizaka/ui": { weeklyDownloads: 4968 }, "@krizaka/icons": { weeklyDownloads: 120 }, "@krizaka/x": {} },
+  };
+  assert.equal(weeklyTotalOfSnapshot(snap), 5088);
+  assert.equal(weeklyTotalOfSnapshot({ npm: { a: "1" }, npmMeta: {} }), undefined, "unknown: hidden, never 0");
+  assert.equal(weeklyTotalOfSnapshot({}), undefined);
+  assert.equal(weeklyTotalOfSnapshot(snap), weeklyTotal([{ weeklyDownloads: 4968 }, { weeklyDownloads: 120 }, {}]));
 });

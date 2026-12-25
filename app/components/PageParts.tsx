@@ -14,6 +14,20 @@ export const INLINE_LINK = LINK;
 /** A link on its own line: the same, in a 44 px target. */
 export const TEXT_LINK = `inline-flex min-h-11 min-w-11 items-center text-body-md ${LINK}`;
 
+/** The pairs of `DescriptionList` (made for a details panel) at the reading sizes, with the hairlines of the other rows. */
+export const READING_PAIRS =
+  "gap-0 divide-y divide-border-default border-y border-border-default [&>div]:py-4 [&_dd]:mt-1.5 [&_dd]:max-w-[58ch] [&_dd]:text-body-lg [&_dt]:text-body-sm";
+
+/** A title of short sentences, each one on its own line. */
+export function TwoLines({ sentences }: Readonly<{ sentences: readonly string[] }>) {
+  return sentences.map((sentence, index) => (
+    <Fragment key={sentence}>
+      {index > 0 && " "}
+      <span className="block">{sentence}</span>
+    </Fragment>
+  ));
+}
+
 /** A state, in the page's own type: the line breaks between two sentences, never inside one. */
 export function State({ sentences }: Readonly<{ sentences: readonly string[] }>) {
   return (

@@ -41,6 +41,20 @@ test("the bug of 2026-10-21 fails: landing mid-page with the heading out of view
   assert.match(lines.join("\n"), /aria-current="page"/);
 });
 
+// krizaka-internal#8102: a navigation draws the page's metadata again, and a reader who chose the dark theme on a light system
+// got a light bar over a dark page.
+test("the browser's frame keeps the theme the reader chose after a navigation", () => {
+  const [light, dark] = ["rgb(251, 251, 250)", "rgb(17, 19, 24)"];
+  assert.deepEqual(arrivalProblems(c, { ...landed, frame: dark, paper: dark }), []);
+  assert.match(arrivalProblems(c, { ...landed, frame: light, paper: dark })[0], /theme-color lost the reader's choice/);
+  const check = read("scripts/check-arrival.mjs");
+  assert.match(check, /colorScheme: "light"/);
+  assert.match(check, /localStorage\.setItem\("kz-theme", "dark"\)/);
+  // Next draws a page's metadata again after the navigation, at a moment no effect can wait for: the frame is the layout's.
+  assert.doesNotMatch(read("app/[locale]/layout.tsx"), /themeColor/, "never the page's metadata");
+  assert.doesNotMatch(read("app/components/SiteTheme.tsx"), /useEffect|document\./, "drawn, never patched");
+});
+
 test("a link to an anchor lands on its section, not at the top", () => {
   const a = { ...c, href: "/en#products" };
   assert.deepEqual(arrivalProblems(a, { scrollY: 900, targetInView: true }), []);

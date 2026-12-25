@@ -3,9 +3,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { PRODUCT_RECORDS } from "./helpers/source.mjs";
 
-// Sovkora is the engine every product's AI runs on (2026-10-16): the home and /products show it as the foundation (a
-// wide card, CardGrid `foundation`) with the other products as the cards it powers; /story's engine stage shows the
-// same card. What each product uses it for is honest: a use not wired to a real Studio says "planned".
+// Sovkora is the engine every product's AI runs on (2026-10-16): /story's engine chapter draws it, with the products it
+// powers. The home lists the products without it (krizaka-internal#8102). What each product uses it for is honest: a use not wired to a real Studio says "planned".
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const messages = { en: JSON.parse(read("messages/en.json")), fr: JSON.parse(read("messages/fr.json")) };
 const uses = [...read("lib/engine-uses.ts").matchAll(/\{ id: "(\w+)", back: \[([^\]]*)\](, planned: true)? \}/g)].map(
@@ -36,8 +35,6 @@ test("a planned use is said planned: the products not wired yet are flagged, the
       .sort(),
     ["folioviv"],
   );
-  const home = read("app/components/home/ProductShowcase.tsx");
-  assert.match(home, /use\?\.planned \? t\.site\.home\.products\.enginePlanned : t\.site\.home\.products\.engineUse/);
   for (const l of ["en", "fr"]) {
     const p = messages[l].site.home.products;
     assert.match(p.engineUse, /\{use\}/);
@@ -49,47 +46,9 @@ test("a planned use is said planned: the products not wired yet are flagged, the
   assert.match(story, /u\.planned \? ` \(\$\{e\.planned\}\)` : ""/);
 });
 
-// 2026-11-05 (founder, krizaka-internal#2450; supersedes the 2026-10-20 engine-first layout), order of 2026-11-06 (#2714): the
-// products stand in one row, Sovkora · Verikora · Folioviv, each entry a specimen tag beside its carousel; the engine's tag
-// folds what it gives and the products it powers. No frame around the products and no box in a box. /story keeps the engine's flow.
-test("the products stand in one row, the engine first — no foundation frame, no card in a card", async () => {
-  const home = read("app/components/home/ProductShowcase.tsx");
-  const { PRODUCT_ORDER, productOrder } = await import("../lib/home-sections.ts");
-  assert.deepEqual(PRODUCT_ORDER, ["sovkora", "verikora", "folioviv", "kridoc"], "Sovkora, Verikora, Folioviv, Kridoc");
-  assert.deepEqual(
-    productOrder([{ id: "folioviv" }, { id: "verikora" }, { id: "sovkora" }]).map((p) => p.id),
-    ["sovkora", "verikora", "folioviv"],
-  );
-  assert.match(home, /const SHOWN = productOrder\(PRODUCTS\);/);
-  assert.match(home, /<ol className="kz-rows"/, "one row per product (no carousel, krizaka-internal#3243)");
-  assert.doesNotMatch(
-    home,
-    /foundation=|CardGrid|GlowCard|<EngineEntry|EngineSection/,
-    "the frame and the boxes are gone",
-  );
-  const page = read("app/[locale]/page.tsx");
-  const at = (x) => page.indexOf(x);
-  assert.ok(
-    at("<HomeHero") < at("<ProductShowcase") && at("<ProductShowcase") < at("<Principles"),
-    "hero, products, then the rest",
-  );
-  assert.doesNotMatch(page, /EngineSection/);
-  assert.match(read("app/[locale]/story/page.tsx"), /<EngineFlowView t=\{t\} \/>/, "/story draws the engine's flow");
-  const css = read("app/components/home/home.css");
-  assert.doesNotMatch(css, /\.kz-foundation/, "the engine wears the products' tag, not a foundation plate");
-  assert.match(
-    read("lib/products.ts"),
-    /status: statusOf\(org\.products, id\)/,
-    "Sovkora is in development too: its tag stamps it so, like the others",
-  );
-  assert.match(home, /<Stamp tone=\{STAMP\[p\.status\]\} size="sm">/);
-});
-
-test("each product's entry links to the engine, and the engine's tag to each product, from the data", () => {
-  const home = read("app/components/home/ProductShowcase.tsx");
-  assert.match(home, /data-product=\{p\.id\}/);
-  assert.match(home, /href=\{`#product-\$\{ENGINE\}`\}/, "each product's tag links back to the engine");
-  assert.match(home, /ENGINE_USES/, "what it powers is read from lib/engine-uses.ts");
+test("/story draws the engine's flow", () => {
+  assert.match(read("app/[locale]/story/page.tsx"), /<EngineFlowView t=\{t\} \/>/);
+  assert.match(read("lib/products.ts"), /status: statusOf\(org\.products, id\)/, "Sovkora's status is the org's too");
 });
 
 // The flow is two-way (2026-10-17): products -> Sovkora (requests, documents, prompts), Sovkora -> products (results,
@@ -133,7 +92,7 @@ test("the text version of the drawing is a list of messages in both languages, w
 // The engine section uses @krizaka/ui's EngineFlow (2026-10-20, the coordinator's decisions): radial on desktop and
 // tablet, top to bottom on a phone, both ways only where it runs, planned products dim and still, photons, S-shaped
 // Bézier conduits, no settings for visitors, a node says what it uses Sovkora for with a link to its site.
-test("the home's engine card draws @krizaka/ui's EngineFlow from the data, with no settings for visitors", () => {
+test("the engine's figure draws @krizaka/ui's EngineFlow from the data, with no settings for visitors", () => {
   const view = read("app/components/home/EngineFlowView.tsx");
   assert.match(
     view,

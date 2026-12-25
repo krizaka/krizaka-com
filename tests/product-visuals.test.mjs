@@ -26,13 +26,9 @@ const css = read(CSS);
 const ids = STORY_PRODUCT_IDS();
 
 // 2026-11-01 (krizaka-internal#683): every product, the engine included, has its plate (a product moment), drawn on /story.
-// Since 2026-11-05 (krizaka-internal#2450) the home's entries show a carousel of real media instead (tests/home-showcase.test.mjs).
-test("every product has its plate, the engine included; the home's rows show no plate (krizaka-internal#3243)", () => {
+test("every product has its plate, the engine included; the home shows none (krizaka-internal#3243)", () => {
   for (const id of ids) assert.match(visuals, new RegExp(`^  ${id}: [A-Z]\\w+,$`, "m"), id);
-  const showcase = read("app/components/home/ProductShowcase.tsx");
-  assert.doesNotMatch(showcase, /<ProductVisual /);
-  assert.doesNotMatch(showcase, /<Showcase\b/, "no carousel on the home");
-  assert.doesNotMatch(showcase, /<EngineFlowView/);
+  assert.doesNotMatch(read("app/[locale]/page.tsx"), /ProductVisual|EngineFlowView/);
 });
 
 test("lazy, decorative and without layout shift", () => {
@@ -98,4 +94,17 @@ test("Folioviv's receipt: GST and QST to the cent, computed, never typed", async
   const { receipt } = await import("../lib/product-visuals.ts");
   assert.deepEqual(receipt(45), { price: 45, gst: 2.25, qst: 4.49, total: 51.74 });
   assert.deepEqual(receipt(62), { price: 62, gst: 3.1, qst: 6.18, total: 71.28 });
+});
+
+// #417: no template tell in the plates, no em dash in their words.
+test("no em dash in the plates' words, and no uppercase, tracked caps, blur or glow in their styles", () => {
+  for (const l of ["en", "fr"]) {
+    const { home, products } = JSON.parse(read(`messages/${l}.json`)).site;
+    const words = JSON.stringify([home.products, home.visuals, Object.values(products.cards).map((c) => c.line)]);
+    assert.doesNotMatch(words, /—/, `${l}: an em dash in the products' words`);
+  }
+  assert.doesNotMatch(css, /text-transform:\s*uppercase/, "uppercase");
+  assert.doesNotMatch(css, /letter-spacing:\s*0\.\d+em/, "tracked caps");
+  assert.doesNotMatch(css, /blur\(|radial-gradient|backdrop-filter/, "a blur or a glow");
+  assert.doesNotMatch(visuals, /uppercase|tracking-/, "the visuals' classes");
 });

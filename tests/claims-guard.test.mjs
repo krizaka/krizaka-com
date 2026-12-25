@@ -50,7 +50,7 @@ test("no typed repository count in the source or the messages: counts are read a
   }
 });
 
-test("the home, the docs hub and /services say one repository count: the organisation's public count, read at build", () => {
+test("the docs hub and /services say one repository count: the organisation's public count, read at build", () => {
   for (const l of ["en", "fr"]) {
     const m = JSON.parse(read(`messages/${l}.json`));
     assert.match(m.site.openSource.hub.stats, /public|publics/i, `${l}: hub stats counts public repositories`);
@@ -87,18 +87,14 @@ test("public figures and the downloads total are « more than N », read at buil
   for (const l of ["en", "fr"]) {
     const m = JSON.parse(read(`messages/${l}.json`));
     assert.match(m.site.openSource.hub.stats, /^(?:more than|plus de)/, `${l}: hub stats say « more than »`);
-    for (const p of [m.site.home.hero.proofs, m.site.services.proof]) {
-      assert.ok(p.more && p.groups.published && p.groups.used, `${l}: « more than » and the two group labels`);
-    }
+    const p = m.site.services.proof;
+    assert.ok(p.more && p.groups.published && p.groups.used, `${l}: « more than » and the two group labels`);
     assert.doesNotMatch(
       JSON.stringify(m),
       /\b1[0-9]{2}[  ,]?[0-9]{3}\b.{0,40}(?:downloads|téléchargements)/i,
       `${l}: no typed downloads figure`,
     );
   }
-  const hero = read("app/components/home/HomeHero.tsx");
-  for (const k of ["repositories", "npm", "downloads"])
-    assert.match(hero, new RegExp(`floorFigure\\(figures\\.${k}`), k);
   assert.match(read("app/[locale]/services/page.tsx"), /floorFigure\(npmWeeklyDownloads\(\) \?\? 0\)/);
 });
 
@@ -117,4 +113,77 @@ test("no product count in words, and no « everything is open source » line (kr
   for (const f of CODE_AND_CONTENT)
     for (const [i, line] of read(f).split("\n").entries())
       for (const [re, what] of bad) assert.doesNotMatch(line, re, `${f}:${i + 1} says ${what}`);
+});
+
+test("licence words are true to the repositories: the products are never said to be Apache-2.0", () => {
+  for (const l of ["en", "fr"]) {
+    const text = read(`messages/${l}.json`);
+    assert.doesNotMatch(
+      text,
+      /(Verikora|Folioviv)[^"]{0,120}(Apache License 2\.0|licence Apache 2\.0)[^"]{0,20}:/,
+      `${l}: a product named under Apache 2.0`,
+    );
+    assert.doesNotMatch(
+      text,
+      /(dépôts et (les )?paquets sont publics, sous licence Apache|repositories and packages are public, under the Apache)/,
+      `${l}: « everything is Apache-2.0 »`,
+    );
+  }
+});
+
+test("Folioviv is for studios, salons and the self-employed, one short human line, never « compliant » (until a lawyer validates)", () => {
+  const LINE = {
+    en: /Your appointments, invoices and taxes, sorted/,
+    fr: /Vos rendez-vous, vos factures et vos taxes, réglés/,
+  };
+  for (const lang of ["en", "fr"]) {
+    const m = JSON.parse(read(`messages/${lang}.json`));
+    const text = JSON.stringify(m);
+    const folioviv = [...text.matchAll(/"folioviv":\{[^{}]*\}|"folioviv":"[^"]*"/g)].map(([said]) => said).join(" ");
+    assert.doesNotMatch(folioviv, /conforme|conformité|compliant|compliance|complies/i, lang);
+    assert.doesNotMatch(folioviv, /bakeries|boulangeries/i, `${lang}: no on-site consumption businesses`);
+    // The card speaks to the customer's day, in one short line: no law as a headline, never an « OS » (Oussama, 2026-10-22).
+    const { line } = m.site.products.cards.folioviv;
+    assert.ok(line.length <= 60, `${lang}: one short line`);
+    assert.doesNotMatch(line, /Loi 25|Loi 96|\bOS\b/, lang);
+    assert.match(text, LINE[lang]);
+  }
+});
+
+test("the accessibility claim is WCAG 2.1 AA, what the guard checks, never 2.2", () => {
+  for (const l of ["en", "fr"]) {
+    const all = read(`messages/${l}.json`);
+    assert.doesNotMatch(all, /WCAG 2\.2(?![.\d])/, `${l}: WCAG 2.2 is claimed`);
+    assert.match(JSON.parse(all).site.openSource.hub.quality, /WCAG 2\.1 AA/, `${l}: /docs carries the line`);
+  }
+  assert.match(read("app/[locale]/docs/page.tsx"), /h\.quality/, "/docs renders the line");
+});
+
+// krizaka-internal#4112: the site makes no compliance claim. Any legal page that must quote the word goes in ALLOWED, with its reason.
+test("no message says compliance, conformité or conforme", () => {
+  const ALLOWED = []; // [{ path: "site.legal.x", reason: "…" }]: none today
+  const bad = /complian|conformit|conforme/i;
+  const allowed = (path) => ALLOWED.some((a) => a.path === path);
+  const found = (node, path) => {
+    if (typeof node === "string") return bad.test(node) && !allowed(path) ? [`${path}: ${node}`] : [];
+    return Object.entries(node ?? {}).flatMap(([k, v]) => [
+      ...(bad.test(k) && !allowed(`${path}.${k}`) ? [`${path}.${k} (key)`] : []),
+      ...found(v, `${path}.${k}`),
+    ]);
+  };
+  for (const lang of ["en", "fr"])
+    assert.deepEqual(found(JSON.parse(read(`messages/${lang}.json`)), lang), [], `${lang} messages claim compliance`);
+});
+
+// krizaka-internal#3705: Law 25 s. 11 asks to keep the information behind a decision at least one year, so the site
+// never promises that Verikora's documents are erased after the check.
+test("no word on the products promises that documents are « effacés après » / « deleted after » the check", () => {
+  const promise =
+    /effacés? (?:après|une fois|dès)|supprimés? (?:après|une fois|dès) (?:la |leur )?v[ée]rification|(?:deleted|erased) (?:after|once|right after) (?:the |being )?(?:check|checked|verif)/i;
+  for (const l of ["en", "fr"]) {
+    const { home, products, story, services } = JSON.parse(read(`messages/${l}.json`)).site;
+    // The films' transcripts are the lines of made-up stories, not a promise on a product.
+    const said = JSON.stringify({ ...home, films: undefined, products, story, services });
+    assert.doesNotMatch(said, promise, `${l}: no erasure promise on Verikora's documents`);
+  }
 });
