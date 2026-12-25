@@ -107,6 +107,29 @@ test("upload sends versioned files, records them, and skips what is already ther
   assert.equal(again.calls.filter((c) => c.method === "PUT").length, 0, "idempotent by hash");
 });
 
+test("an upload for Kridoc's home lands under its site", async () => {
+  const dir = fixture();
+  const manifestFile = join(dir, "cdn-manifest.json");
+  const { calls, fetchImpl } = recorder();
+  await main(["upload", join(dir, "tour"), "--to", "products/kridoc/home"], {
+    env,
+    fetchImpl,
+    log: () => {},
+    manifestFile,
+    openManifestPr: async () => "https://github.com/krizaka/krizaka-com/pull/1",
+  });
+  assert.deepEqual(
+    calls.filter((c) => c.method === "PUT").map((c) => c.url),
+    ["jpg", "mp4"].map(
+      (ext) => `https://storage.bunnycdn.com/kz-zone/sites/kridoc/home/alex-bid.${hashOf(ext)}.${ext}`,
+    ),
+  );
+  assert.deepEqual(JSON.parse(readFileSync(manifestFile, "utf8")).files, {
+    "products/kridoc/home/alex-bid.jpg": hashOf("jpg"),
+    "products/kridoc/home/alex-bid.mp4": hashOf("mp4"),
+  });
+});
+
 test("a dry run sends nothing and writes nothing", async () => {
   const dir = fixture();
   const manifestFile = join(dir, "cdn-manifest.json");
@@ -166,8 +189,12 @@ test("the committed manifest names every media the site draws", () => {
   );
   assert.deepEqual(gone, []);
   // Only the products krizaka.com presents keep media here; the departed products' folders are gone (krizaka/.github#413).
+  const unknownProduct = /^(products|people)\/(?!(sovkora|verikora|folioviv|kridoc|ui)\/)[a-z]+\//;
+  assert.ok(!unknownProduct.test("products/kridoc/home/add-en.mp4"), "Kridoc is a product of this manifest");
+  assert.ok(unknownProduct.test("products/nosuch/home/a.mp4"), "an unknown product is refused");
+  assert.ok(unknownProduct.test("products/kridocx/home/a.mp4"), "a name that only starts like a product too");
   assert.deepEqual(
-    Object.keys(files).filter((path) => /^(products|people)\/(?!sovkora|verikora|folioviv|ui)[a-z]+\//.test(path)),
+    Object.keys(files).filter((path) => unknownProduct.test(path)),
     [],
   );
 });
