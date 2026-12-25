@@ -50,7 +50,9 @@ test("the browser's frame keeps the theme the reader chose after a navigation", 
   const check = read("scripts/check-arrival.mjs");
   assert.match(check, /colorScheme: "light"/);
   assert.match(check, /localStorage\.setItem\("kz-theme", "dark"\)/);
-  assert.match(read("app/components/SiteTheme.tsx"), /\}, \[mode, pathname\]\);/, "set again on every page");
+  // Next draws a page's metadata again after the navigation, at a moment no effect can wait for: the frame is the layout's.
+  assert.doesNotMatch(read("app/[locale]/layout.tsx"), /themeColor/, "never the page's metadata");
+  assert.doesNotMatch(read("app/components/SiteTheme.tsx"), /useEffect|document\./, "drawn, never patched");
 });
 
 test("a link to an anchor lands on its section, not at the top", () => {

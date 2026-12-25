@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider, ThemeScript } from "@krizaka/ui/theme";
-import { ThemeSync } from "../components/SiteTheme";
+import { ThemeColor } from "../components/SiteTheme";
 import { I18nProvider } from "../components/I18nProvider";
 import SiteBar from "../components/SiteBar";
 import SiteFooter from "../components/SiteFooter";
@@ -121,11 +121,6 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  // The paper of the product register (`--kz-surface-0` of @krizaka/ui), one per theme of the system; ThemeSync follows the button.
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
-    { media: "(prefers-color-scheme: dark)", color: "#111318" },
-  ],
 };
 
 /* ─── ROOT LAYOUT ─── */
@@ -166,7 +161,7 @@ export default async function RootLayout({
       </head>
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider defaultMode="system">
-          <ThemeSync />
+          <ThemeColor />
           <I18nProvider locale={validatedLocale} messages={getDictionary(validatedLocale)}>
             <RouteArrival />
             {/* The one bar of the site, sticky over every page; its skip link leads to the wrapper of the page. */}

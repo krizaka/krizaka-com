@@ -1,24 +1,28 @@
 "use client";
 
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
 import { useTheme } from "@krizaka/ui/theme";
 
-/** Keeps the browser's own frame on the theme shown. The layout gives one `theme-color` per theme of the system: with no choice
- *  made the browser picks the right one; a choice made with the button leaves only the chosen theme's colour. A navigation draws
- *  the page's metadata again, so the choice is set again on every page. Renders nothing. */
-export function ThemeSync() {
+/* The paper of the product register (`--kz-surface-0` of @krizaka/ui, held by tests/register.test.mjs). */
+const PAPERS = [
+  { scheme: "light", color: "#fbfbfa" },
+  { scheme: "dark", color: "#111318" },
+] as const;
+type Scheme = (typeof PAPERS)[number]["scheme"];
+type Mode = ReturnType<typeof useTheme>["mode"];
+
+/** When the browser reads a scheme's colour: with the system, or always and never once the reader chose with the button. */
+export function mediaOf(scheme: Scheme, mode: Mode): string {
+  if (mode === "system") {
+    return `(prefers-color-scheme: ${scheme})`;
+  }
+  return mode === scheme ? "all" : "not all";
+}
+
+/** The browser's own frame (`theme-color`) on the theme shown. Drawn by the layout, not by Next's metadata: Next draws a page's
+ *  metadata again after a navigation, and the reader's choice was lost. React lifts the two tags into the head. */
+export function ThemeColor() {
   const { mode } = useTheme();
-  const pathname = usePathname();
-  useEffect(() => {
-    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
-      const scheme = (meta.dataset.scheme ??= meta.media.includes("dark") ? "dark" : "light");
-      if (mode === "system") {
-        meta.media = `(prefers-color-scheme: ${scheme})`;
-      } else {
-        meta.media = mode === scheme ? "all" : "not all";
-      }
-    }
-  }, [mode, pathname]);
-  return null;
+  return PAPERS.map(({ scheme, color }) => (
+    <meta key={scheme} name="theme-color" content={color} media={mediaOf(scheme, mode)} />
+  ));
 }

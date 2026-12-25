@@ -1,7 +1,7 @@
 /* Arriving on a page from the footer (pure judgement, tested in tests/check-arrival.test.mjs; the browser part is
    scripts/check-arrival.mjs). A visitor who clicks a footer link must land at the top of the page, see its heading, have
    the screen reader moved to it, and see the footer link of that page marked as the current one. The browser's own frame
-   (`theme-color`) keeps the theme the reader chose: the navigation draws the page's metadata again. */
+   (`theme-color`) keeps the theme the reader chose. */
 
 export const VIEWPORTS = [
   { name: "desktop", width: 1440, height: 900 },

@@ -29,12 +29,20 @@ test("the theme follows the system", () => {
   assert.ok(hasJsx(LAYOUT, "ThemeScript", { defaultMode: "system" }), "before the first paint");
   assert.ok(hasJsx(LAYOUT, "ThemeProvider", { defaultMode: "system" }), "and after it");
   // The browser's own frame: one colour per theme of the system, the paper of the product register.
-  const layout = read(LAYOUT);
+  const frame = read("app/components/SiteTheme.tsx");
   const css = read("node_modules/@krizaka/ui/dist/blocks.css");
   assert.match(css, new RegExp(`--kz-surface-0:\\s*light-dark\\(${PAPER.light},\\s*${PAPER.dark}\\)`));
   for (const [theme, color] of Object.entries(PAPER))
-    assert.match(layout, new RegExp(`media: "\\(prefers-color-scheme: ${theme}\\)", color: "${color}"`), theme);
-  assert.ok(hasJsx(LAYOUT, "ThemeSync"), "the button moves the browser's frame too");
+    assert.match(frame, new RegExp(`scheme: "${theme}", color: "${color}"`), theme);
+  assert.ok(hasJsx(LAYOUT, "ThemeColor"), "the button moves the browser's frame too");
+});
+
+test("the browser's frame follows the system, then the reader's choice", async () => {
+  const { mediaOf } = await import("@/app/components/SiteTheme");
+  assert.equal(mediaOf("light", "system"), "(prefers-color-scheme: light)");
+  assert.equal(mediaOf("dark", "system"), "(prefers-color-scheme: dark)");
+  assert.deepEqual([mediaOf("light", "dark"), mediaOf("dark", "dark")], ["not all", "all"]);
+  assert.deepEqual([mediaOf("light", "light"), mediaOf("dark", "light")], ["all", "not all"]);
 });
 
 test("the two faces are the ones of the register", () => {
