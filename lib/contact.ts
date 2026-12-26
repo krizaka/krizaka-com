@@ -10,9 +10,10 @@ import { displayName } from "@krizaka/org";
 import { z } from "zod";
 import { stripTrailingSlashes } from "./trim.ts";
 import {
-  legacyPreset,
+  kindOf,
+  presetOfTopic,
+  isFormerChoice,
   productOf,
-  CONTACT_KINDS,
   type ContactKind,
   type ContactPreset,
   type ContactProduct,
@@ -47,26 +48,12 @@ export function contactSourceFromPath(pathname: string): string {
 /** What a source implies — nothing when the page is about Krizaka as a whole (home, story…). */
 export function presetForSource(source: string | null): ContactPreset {
   const product = productOf(source) ?? (source && BLOCKS_SOURCES.has(source) ? "blocks" : null);
-  if (source === DEMO_SOURCE) return { kind: "demo", product: "verikora" };
+  if (source === CAMPAIGN_SOURCE) return { kind: "other", product: "verikora" };
   return { kind: source === "services" ? "business" : null, product };
 }
 
-/** The campaign's source: its visitors ask for a Verikora demo and say who they are. */
-const DEMO_SOURCE = "volee";
-
-/** Who asks, for a request from the campaign (optional elsewhere: never asked). */
-export const CONTACT_SEGMENTS = ["owner", "tenant", "shop", "smb"] as const;
-export type ContactSegment = (typeof CONTACT_SEGMENTS)[number];
-
-/** Whether a source's form asks the one more field (the segment). */
-export const asksSegment = (source: string | null): boolean => source === DEMO_SOURCE;
-
-const SEGMENT_LABEL: Record<ContactSegment, string> = {
-  owner: "Owner",
-  tenant: "Tenant",
-  shop: "Shop",
-  smb: "SME",
-};
+/** The campaign's source: its visitors write about Verikora. */
+const CAMPAIGN_SOURCE = "volee";
 
 /** The pages about the stack's libraries. */
 const BLOCKS_SOURCES: ReadonlySet<string> = new Set(["open-source", "docs-ui", "docs-java"]);
@@ -93,8 +80,6 @@ export interface ContactMessage {
   /** The product it is about, by commercial id; null when it is about Krizaka. */
   product: ContactProduct | null;
   timeline: ContactTimeline | null;
-  /** Who asks (owner, tenant, shop, SME); set for a request from the campaign, else null. */
-  segment: ContactSegment | null;
   message: string;
   locale: "fr" | "en";
   /** The page the visitor came from (`?source=`), when known. */
@@ -128,20 +113,18 @@ export function validateContact(body: unknown): ContactValidation | { ok: "spam"
   const email = str(b.email);
   const company = str(b.company);
   const message = str(b.message);
-  // A page loaded before the kinds existed still posts a `topic`: it becomes a kind (« other » for a product topic) and a product.
-  const old = legacyPreset(b.topic);
-  const kind = CONTACT_KINDS.find((k) => k === b.kind) ?? (old ? (old.kind ?? "other") : null);
-  const product = productOf(b.product) ?? old?.product ?? null;
+  // An old page still posts a `topic`: a kind, or a product (then the kind is « other »).
+  const topic = presetOfTopic(b.topic);
+  const kind = kindOf(b.kind) ?? topic.kind ?? (topic.product && "other");
+  const product = productOf(b.product) ?? topic.product;
   if (!isValidContactField("name", name)) return { ok: false, field: "name" };
   if (!isValidContactField("email", email)) return { ok: false, field: "email" };
   if (!isValidContactField("company", company)) return { ok: false, field: "company" };
   if (!kind) return { ok: false, field: "kind" };
-  if (str(b.product) && !productOf(b.product)) return { ok: false, field: "product" };
+  if (str(b.product) && !productOf(b.product) && !isFormerChoice(b.product)) return { ok: false, field: "product" };
   const timeline = CONTACT_TIMELINES.includes(b.timeline as ContactTimeline) ? (b.timeline as ContactTimeline) : null;
   if (b.timeline !== undefined && b.timeline !== null && b.timeline !== "" && !timeline)
     return { ok: false, field: "timeline" };
-  const segment = CONTACT_SEGMENTS.find((x) => x === b.segment) ?? null;
-  if (asksSegment(cleanSource(b.source)) && !segment) return { ok: false, field: "segment" };
   if (!isValidContactField("message", message)) return { ok: false, field: "message" };
   return {
     ok: true,
@@ -152,7 +135,6 @@ export function validateContact(body: unknown): ContactValidation | { ok: "spam"
       kind,
       product,
       timeline,
-      segment,
       message,
       locale: CONTACT_LOCALES.find((l) => l === b.locale) ?? "en",
       source: cleanSource(b.source),
@@ -165,17 +147,16 @@ const PRODUCT_LABEL: Record<ContactProduct, string> = {
   folioviv: displayName("folioviv"),
   sovkora: displayName("sovkora"),
   kridoc: displayName("kridoc"),
-  agents: "Krizaka Agents",
   blocks: "Building blocks",
 };
 
-/** The subject of the team's e-mail: `[support · Verikora] Ada (Acme)`, the tag first so the inbox sorts by kind and product. */
+/** The subject of the team's e-mail: `[business · Verikora] Ada (Acme)`, the tag first so the inbox sorts by kind and product. */
 export function contactSubject(m: ContactMessage): string {
   const company = m.company ? ` (${m.company})` : "";
   return `[${contactTag(m)}] ${m.name}${company}`;
 }
 
-/** `support · Verikora`, or the kind alone when the message is not about a product. */
+/** `business · Verikora`, or the kind alone when the message is not about a product. */
 const contactTag = (m: ContactMessage): string => (m.product ? `${m.kind} · ${PRODUCT_LABEL[m.product]}` : m.kind);
 
 const TIMELINE_LABEL: Record<ContactTimeline, string> = {
@@ -227,9 +208,6 @@ export function postMailgun(form: FormData, env: NodeJS.ProcessEnv = process.env
 function contactSignature(m: ContactMessage): string {
   const author = m.company ? `${m.name} <${m.email}>, ${m.company}` : `${m.name} <${m.email}>`;
   const parts = [author, contactTag(m)];
-  if (m.segment) {
-    parts.push(SEGMENT_LABEL[m.segment]);
-  }
   if (m.timeline) {
     parts.push(TIMELINE_LABEL[m.timeline]);
   }
@@ -247,7 +225,6 @@ const contactFields = (m: ContactMessage): [string, string][] => [
   ["Company", m.company || "—"],
   ["Kind", m.kind],
   ["Product", m.product ? PRODUCT_LABEL[m.product] : "—"],
-  ["Segment", m.segment ? SEGMENT_LABEL[m.segment] : "—"],
   ["Timeline", m.timeline ? TIMELINE_LABEL[m.timeline] : "—"],
   ["Language", m.locale],
   ["Source", m.source ?? "—"],

@@ -6,7 +6,7 @@ const message = (over = {}) => ({
   name: "Ada",
   email: "ada@example.com",
   company: "",
-  kind: "support",
+  kind: "other",
   product: "verikora",
   timeline: null,
   message: "Hello, a real question here.",
@@ -38,7 +38,7 @@ async function delivered(m, extra = {}) {
 }
 
 test("the subject names the kind and the product, so the inbox sorts itself", () => {
-  assert.equal(contactSubject(message()), "[support · Verikora] Ada");
+  assert.equal(contactSubject(message()), "[other · Verikora] Ada");
   assert.equal(
     contactSubject(message({ kind: "business", product: "folioviv", company: "Acme" })),
     "[business · Folioviv] Ada (Acme)",
@@ -49,8 +49,8 @@ test("the subject names the kind and the product, so the inbox sorts itself", ()
 
 test("the team's e-mail carries the kind and the product in its subject and its body", async () => {
   const form = await delivered(message());
-  assert.equal(form.get("subject"), "[support · Verikora] Ada");
-  assert.match(String(form.get("text")), /^Kind: support$/m);
+  assert.equal(form.get("subject"), "[other · Verikora] Ada");
+  assert.match(String(form.get("text")), /^Kind: other$/m);
   assert.match(String(form.get("text")), /^Product: Verikora$/m);
   assert.match(String(form.get("text")), /^Source: verikora-footer$/m);
 });

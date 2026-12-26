@@ -6,7 +6,7 @@ const message = {
   name: "Ada",
   email: "ada@example.com",
   company: "Analytical",
-  kind: "support",
+  kind: "other",
   product: null,
   timeline: "now",
   message: "A real question.",

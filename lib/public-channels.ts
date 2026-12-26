@@ -1,7 +1,6 @@
-/* Where a public conversation happens on GitHub — the contact page's « Or talk in public » and /open-source's contribute
-   section share it: a discussion (a question, an idea) or an issue (a bug), on the repository of every product
+/* Where a public conversation happens on GitHub, for the contribute section of /docs: a discussion (a question, an idea) or an issue (a bug), on the repository of every product
    (lib/products.ts) and of every open-source piece (lib/stack.ts). Derived, never a hand list: a new product appears
-   by itself. Structure only: the words are messages (contact.channels, site.contactPage).
+   by itself. Structure only: the words are messages (contact.channels).
 
    A Discussions link exists only where the repository has Discussions on (a snapshot read from GitHub at build,
    lib/github-channels.json); elsewhere the question is an issue labelled `question` — never a dead page. */

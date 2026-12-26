@@ -35,8 +35,8 @@ test("pre-selects the product (and kind) the page is about, and nothing for Kriz
 
 test("builds the link: kind as topic, the product by its commercial id, the source", () => {
   assert.equal(
-    contactHref("verikora-footer", "support", "verikora"),
-    "/contact?topic=support&product=verikora&source=verikora-footer",
+    contactHref("verikora-footer", "business", "verikora"),
+    "/contact?topic=business&product=verikora&source=verikora-footer",
   );
   assert.equal(contactHref("services", "business"), "/contact?topic=business&source=services");
   assert.equal(contactHref("home", undefined, "verikora"), "/contact?product=verikora&source=home");
@@ -48,7 +48,7 @@ test("keeps a clean slug as source and drops anything else", () => {
   const base = {
     name: "Ada Lovelace",
     email: "ada@example.com",
-    kind: "support",
+    kind: "other",
     message: "Hello there, a real message.",
   };
   const ok = validateContact({ ...base, source: "verikora" });
@@ -57,11 +57,11 @@ test("keeps a clean slug as source and drops anything else", () => {
   assert.equal(bad.ok === true && bad.value.source, null);
 });
 
-// Réunion 6 (2026-11-05, krizaka-internal#2629) and the founder's rule of 2026-11-06 (no public address: « Support » is a
-// kind of the form): `?topic=` takes a kind, `?product=` a product by its commercial id; the old code-name ids and topics still work.
+// Réunion 6 (2026-11-05, krizaka-internal#2629): `?topic=` takes a kind, `?product=` a product by its commercial id; the old
+// code-name ids and topics still work, and « support » is now « other » (krizaka-internal#8106).
 test("takes the kind and the product from the link, and still understands the old ones", () => {
   const q = (topic, product = null, source = null) => presetFromQuery({ topic, product, source });
-  assert.deepEqual(q("support", "verikora"), { kind: "support", product: "verikora" });
+  assert.deepEqual(q("support", "verikora"), { kind: "other", product: "verikora" });
   assert.deepEqual(q("business"), { kind: "business", product: null });
   assert.deepEqual(q("other", "kridoc"), { kind: "other", product: "kridoc" });
   // Old links: a product in `topic`, by commercial name or code name, or an old topic.
@@ -77,11 +77,11 @@ test("takes the kind and the product from the link, and still understands the ol
   assert.deepEqual(q("enterprise"), { kind: "business", product: null });
   assert.deepEqual(q("partnership"), { kind: "business", product: null });
   // `product=` takes the old ids too; an explicit value beats the source; garbage is ignored.
-  assert.deepEqual(q("support", "yomizaka"), { kind: "support", product: "verikora" });
-  assert.deepEqual(q("support", "nope"), { kind: "support", product: null });
+  assert.deepEqual(q("support", "yomizaka"), { kind: "other", product: "verikora" });
+  assert.deepEqual(q("support", "nope"), { kind: "other", product: null });
   assert.deepEqual(q("nope"), { kind: null, product: null });
   assert.deepEqual(q(null, null, "verikora-com"), { kind: null, product: "verikora" });
-  assert.deepEqual(q("support", null, "verikora-com"), { kind: "support", product: "verikora" });
+  assert.deepEqual(q("support", null, "verikora-com"), { kind: "other", product: "verikora" });
   assert.deepEqual(q(null, "folioviv", "verikora-com"), { kind: null, product: "folioviv" });
   assert.deepEqual(q(null, null, "services"), { kind: "business", product: null });
   assert.deepEqual(presetFromQuery({ topic: null, product: null, source: null }), { kind: null, product: null });
@@ -100,7 +100,7 @@ test("a message from an old client (a legacy topic in the body) is still accepte
   assert.deepEqual(validateContact({ ...base, kind: "sales" }), { ok: false, field: "kind" });
   assert.deepEqual(validateContact({ ...base, kind: "support", product: "nope" }), { ok: false, field: "product" });
   const ok = validateContact({ ...base, kind: "support", product: "yomizaka" });
-  assert.deepEqual(ok.ok === true && [ok.value.kind, ok.value.product], ["support", "verikora"]);
+  assert.deepEqual(ok.ok === true && [ok.value.kind, ok.value.product], ["other", "verikora"]);
   const none = validateContact({ ...base, kind: "business", product: "" });
   assert.deepEqual(none.ok === true && [none.value.kind, none.value.product], ["business", null]);
 });

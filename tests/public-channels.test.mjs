@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { PRODUCT_RECORDS, records, templates } from "./helpers/source.mjs";
 
-// « Or talk in public » (contact, /open-source): one entry per product of lib/products.ts and per open-source piece of
+// The questions in public (/docs): one entry per product of lib/products.ts and per open-source piece of
 // lib/stack.ts, derived — never a hand list. A Discussions link only where the repository has Discussions on (a
 // snapshot read from GitHub at build: scripts/gen-github-channels.mjs); elsewhere the question goes to an issue.
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
@@ -105,20 +105,22 @@ test("the snapshot parser keeps only booleans", () => {
   assert.deepEqual(s.repos, { a: { discussions: true, issues: true }, b: { discussions: false, issues: true } });
 });
 
-test("both pages use the derived list; the words are messages in both languages; no hand list remains", () => {
+test("the page uses the derived list; its words are messages in both languages; no hand list remains", () => {
   const src = read("lib/public-channels.ts");
   assert.doesNotMatch(src, /PUBLIC_REPOSITORIES/);
   assert.match(read("lib/github-channels.ts"), /PRODUCTS/);
   assert.match(read("lib/github-channels.ts"), /STACK/);
   assert.doesNotMatch(read("lib/github-channels.ts"), /MOTION_LAB/, "Krizaka Lab is in the stack list");
   assert.match(read("package.json"), /gen-github-channels\.mjs/, "read at build, like the other GitHub data");
-  for (const f of ["app/[locale]/contact/ContactClient.tsx", "app/[locale]/docs/page.tsx"])
-    assert.doesNotMatch(read(f), /PUBLIC_REPOSITORIES/, f);
+  assert.doesNotMatch(read("app/[locale]/docs/page.tsx"), /PUBLIC_REPOSITORIES/);
   for (const l of ["en", "fr"]) {
-    const m = JSON.parse(read(`messages/${l}.json`)).site.contactPage;
-    for (const k of ["groupProducts", "groupStack", "viaIssue", "discussionsAria", "issuesAria"])
-      assert.ok(m[k], `${l}: ${k}`);
-    assert.equal(m.publicProducts, undefined);
+    const { channels } = JSON.parse(read(`messages/${l}.json`)).contact;
+    assert.deepEqual(
+      channels.map((channel) => channel.kind),
+      ["discussions", "issues"],
+      l,
+    );
+    for (const channel of channels) assert.ok(channel.cta, `${l}: ${channel.kind}`);
   }
   assert.match(read(".gitignore"), /github-channels\.json/);
 });

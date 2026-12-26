@@ -5,6 +5,10 @@ import { validateContact, isValidContactField } from "../lib/contact.ts";
 const ok = { name: "Ada", email: "ada@example.com", kind: "other", message: "Hello there, friend." };
 
 test("valid message passes", () => assert.equal(validateContact(ok).ok, true));
+test("a filled hidden field is refused", () => {
+  assert.deepEqual(validateContact({ ...ok, website: "https://spam.example" }), { ok: "spam" });
+  assert.equal(validateContact({ ...ok, website: "  " }).ok, true, "an empty one is a person's");
+});
 test("field rules are shared with the client", () => {
   assert.equal(isValidContactField("name", " A "), false);
   assert.equal(isValidContactField("email", "a@b"), false);

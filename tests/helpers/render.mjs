@@ -47,15 +47,18 @@ const { createElement } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
 const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime.js");
 const { ThemeProvider } = await import("@krizaka/ui/theme");
-const { PathnameContext } = await import("next/dist/shared/lib/hooks-client-context.shared-runtime.js");
+const { PathnameContext, SearchParamsContext } =
+  await import("next/dist/shared/lib/hooks-client-context.shared-runtime.js");
 
 /** The language `next/root-params` answers. */
 export const setRouteLocale = (locale) => {
   globalThis.routeLocale = locale;
 };
 
-/** The HTML of a component of the site's frame (default export of `file`) at `path`, in the language of that path. */
-export async function renderAt(file, path, props = {}) {
+/** The HTML of a component of the site's frame (default export of `file`) at `address` (a path, and a query if there is one), in
+    the language of that path. */
+export async function renderAt(file, address, props = {}) {
+  const [path, query] = address.split("?");
   const { getDictionary } = await import("@/lib/i18n");
   const { I18nProvider } = await import("@/app/components/I18nProvider");
   const { default: Component } = await import(`@/${file}`);
@@ -65,7 +68,9 @@ export async function renderAt(file, path, props = {}) {
   const element =
     Component.constructor.name === "AsyncFunction" ? await Component(props) : createElement(Component, props);
   const page = createElement(I18nProvider, { locale, messages: getDictionary(locale) }, element);
-  const routed = createElement(PathnameContext.Provider, { value: path }, createElement(ThemeProvider, null, page));
+  const themed = createElement(ThemeProvider, null, page);
+  const asked = createElement(SearchParamsContext.Provider, { value: new URLSearchParams(query) }, themed);
+  const routed = createElement(PathnameContext.Provider, { value: path }, asked);
   return renderToStaticMarkup(
     createElement(AppRouterContext.Provider, { value: { push() {}, prefetch() {} } }, routed),
   );
