@@ -38,14 +38,11 @@ test("the products in design are gone, with their still", () => {
   for (const l of ["en", "fr"]) assert.equal(messages[l].site.home.products.inDesign, undefined, l);
 });
 
-test("Kridoc's one line says business documents and files storage and Law 25, never hosting, databases or a price", () => {
+test("Kridoc's words say business documents, never hosting, databases or a price", () => {
   for (const l of ["en", "fr"]) {
-    const line = messages[l].site.products.cards.kridoc.line;
-    assert.match(line, /Law 25|Loi 25/, l);
+    const line = messages[l].site.structuredData.family.kridoc;
     assert.match(line, /documents/, l);
-    assert.match(line, /files|fichiers/, l);
-    const all = JSON.stringify([line, messages[l].site.structuredData.family.kridoc]);
-    assert.doesNotMatch(all, /hosting|hébergement|database|base de donn|\$|€|prix|price|gratuit|free/i, l);
+    assert.doesNotMatch(line, /hosting|hébergement|database|base de donn|\$|€|prix|price|gratuit|free/i, l);
   }
 });
 
@@ -63,13 +60,7 @@ test("every surface PRODUCTS feeds carries Kridoc: llms.txt, JSON-LD", () => {
   for (const l of ["en", "fr"]) assert.ok(messages[l].site.structuredData.family.kridoc, l);
 });
 
-test("Kridoc has its own mark wherever /story and the contact form draw one", () => {
-  assert.match(read("app/components/ProductMark.tsx"), /id === "kridoc" \? \(\s*<KridocLogo/);
-});
-
-test("left out on purpose: /story has no chapter, the changelog no chip, the mobile discovery no entry", () => {
-  const story = read("lib/story.ts");
-  assert.match(story, /NOT_IN_STORY[^=]*= new Set\(\["kridoc"\]\)/);
+test("left out on purpose: the changelog has no chip, the mobile discovery no entry", () => {
   assert.match(read("lib/product-hosts.ts"), /RELEASE_PRODUCT_IDS = \["sovkora", "verikora", "folioviv"\]/);
   assert.doesNotMatch(read("lib/services.signed.json"), /kridoc/i, "the signed discovery document carries no Kridoc");
 });

@@ -35,7 +35,7 @@
       "match": "home/showcase/",
       "owner": "marketing",
       "origin": "design",
-      "pages": ["lib/home-showcase.ts", "content/films/home-showcase.json"]
+      "pages": ["content/films/home-showcase.json"]
     },
     {
       "match": "home/kit/",
@@ -47,7 +47,7 @@
       "match": "brand-films/montrer-son-travail/",
       "owner": "marketing",
       "origin": "design",
-      "pages": ["lib/brand-film.ts"]
+      "pages": ["TO VALIDATE: no source of krizaka.com names it"]
     },
     {
       "match": "brand-films/reels/",
@@ -89,19 +89,19 @@
       "match": "products/sovkora/home/",
       "owner": "sovkora",
       "origin": "test",
-      "pages": ["lib/story-takes.ts"]
+      "pages": ["TO VALIDATE: no source of krizaka.com names it"]
     },
     {
       "match": "products/verikora/tour/",
       "owner": "verikora",
       "origin": "test",
-      "pages": ["lib/story-takes.ts"]
+      "pages": ["TO VALIDATE: no source of krizaka.com names it"]
     },
     {
       "match": "products/folioviv/tour/",
       "owner": "folioviv",
       "origin": "test",
-      "pages": ["lib/story-takes.ts"]
+      "pages": ["TO VALIDATE: no source of krizaka.com names it"]
     },
     {
       "match": "products/sovkora/",

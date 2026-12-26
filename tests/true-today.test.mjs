@@ -27,15 +27,10 @@ test("Kridoc has one stage: read from @krizaka/org, never typed in the « later 
   }
 });
 
-test("the Java artefacts are said to be in our own Maven repository, never on Maven Central, on the docs and the story", () => {
+test("the Java artefacts are said to be in our own Maven repository, never on Maven Central, on the docs", () => {
   for (const l of ["fr", "en"]) {
     const s = messages(l).site;
-    for (const text of [
-      s.home.stack.java.line,
-      s.openSource.packages.caption,
-      s.openSource.packages.lead,
-      s.openSource.lead,
-    ]) {
+    for (const text of [s.openSource.packages.caption, s.openSource.packages.lead, s.openSource.lead]) {
       assert.ok(text.includes(WHERE[l]), `${l}: ${text}`);
       assert.doesNotMatch(text, /Maven Central/);
     }

@@ -48,7 +48,6 @@ test("the browser title says the page is not found, in both languages", async ()
 test("the title stays the 404's in the browser: an address that matches nothing has no metadata of its own", async () => {
   const addresses = {
     "app/[locale]/[...missing]/page.tsx": { missing: ["nowhere"] },
-    "app/[locale]/films/[id]/page.tsx": { id: "nowhere" },
     "app/[locale]/open-source/[block]/page.tsx": { block: "nowhere" },
   };
   for (const [file, params] of Object.entries(addresses)) {

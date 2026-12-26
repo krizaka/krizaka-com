@@ -46,15 +46,9 @@ records them.
 
 | Media | Where it is served from |
 | :--- | :--- |
-| The brand film « Montrer son travail » (the home's « Watch the film », /story and its watch page `/films/montrer-son-travail`; `lib/brand-film.ts`), its poster, the 9:16 cut once rendered | `org/v1/films/montrer-son-travail/` |
-| The earlier brand film « La famille Krizaka » (retired 2026-11-01; `/films/family` answers 308 with the new film) | `org/v1/films/family/` |
-| The earlier brand film « Le monde de Krizaka : le relais » (retired from every slot; to prune from the CDN) | `site/brand-films/relay/` |
-| The earlier brand film « Le monde de Krizaka : la tournée », its 9:16 cuts and captions (no longer drawn) | `site/brand-films/epic/` |
 | The images and clips of the blog post on what image and video generation costs | `site/blog/what-image-and-video-generation-costs/` |
-| The Sovkora trailer and the Sovkora Files (made-up stories, generated faces): a loop in Sovkora's carousel and the whole film on `/films/<id>`, added with `scripts/showcase-add.mjs` | `sites/sovkora/films/` |
-| The home's carousels (krizaka-internal#2450): the shots of the founder's reels widened to 16:9 by Runway Aleph 2.0 (not Sovkora: said in each carousel's text version), the clips Sovkora generated for the blog, the brand film's loop, clips of the company media library; storyboard `content/films/home-showcase.json`, runs and credits in `home-showcase.log.json` | `sites/www/home/showcase/` |
 
-New Sovkora renders (the next brand film, product visuals) are added here by `sovkora[bot]` in the pull request that
+New Sovkora renders are added here by `sovkora[bot]` in the pull request that
 records them.
 
 ## Stack
@@ -69,7 +63,7 @@ one schema component for every product (`app/components/diagrams/`, no diagram l
 | Path | Role |
 |---|---|
 | `app/[locale]/` | All routes; `[locale]` is `en` (default) or `fr` (Québec). `layout.tsx` wires fonts, theme, i18n, the sitewide JSON-LD graph and base metadata. |
-| `app/components/` | UI. Big ones: `SiteBar`, `PageParts` (the parts the pages share), `home/OpenStack` (the libraries' cards on `/story`), `diagrams/` (the module map of Krizaka Java), `docs/`. |
+| `app/components/` | UI. Big ones: `SiteBar`, `PageParts` (the parts the pages share), `diagrams/` (the module map of Krizaka Java), `docs/`. |
 | `app/robots.ts` · `app/sitemap.ts` · `app/manifest.ts` | SEO route handlers. |
 | `app/data/architecture.json` | **Generated** module graphs + repository maps (read-only): Krizaka Java's building blocks and the open-source repository lists. |
 | `proxy.ts` | Edge middleware (Next 16 name): no-locale URL → `/en` by default, `/fr` when the `NEXT_LOCALE` cookie says so; a `/fr` or `/en` page sets that cookie. |
@@ -77,7 +71,7 @@ one schema component for every product (`app/components/diagrams/`, no diagram l
 | `lib/seo.ts` | `localizedMetadata()` + `buildAlternates()` — per-page title/description/canonical/hreflang. |
 | `lib/structured-data.ts` | JSON-LD `@graph` builders (Organization · WebSite, Breadcrumb, FAQ, TechArticle). |
 | `lib/home.ts` · `lib/family.ts` | The home's sections in order; the family (products, libraries) read from `@krizaka/org`, for the home and the footer. |
-| `lib/products.ts` | The products (name, status, site, source) — `/story`, the docs hub, the changelog, `llms.txt` and the JSON-LD. |
+| `lib/products.ts` | The products (name, status, site, source) — the docs hub, the changelog, `llms.txt` and the JSON-LD. |
 | `lib/site.ts` | External identity (SITE_URL, GitHub, version) — single source. |
 | `lib/i18n.ts` | Binds [`@krizaka/i18n`](https://www.npmjs.com/package/@krizaka/i18n) to `messages/en.json` + `messages/fr.json` (`getDictionary`, `asLocale`, `format`). |
 
@@ -176,7 +170,6 @@ Every variable of the site is named by its bounded context (krizaka/.github#46) 
 
 | Variable | Production | Secret | Default | What it does |
 | :--- | :---: | :---: | :--- | :--- |
-| `AI_VIDEO_API_KEY` *(scripts)* | — | ✓ |  | Key of the company's video generation provider — renders the home's carousels (`scripts/home-showcase.mjs`). Never on the host. |
 <!-- /env -->
 
 The e-mail goes out via `POST {MAIL_API_URL}/v3/{MAIL_DOMAIN}/messages` (`lib/contact.ts`)
@@ -213,27 +206,6 @@ after the first release. No version is on the page: the site's and its packages'
 The release pull request and the release need a GitHub App token to start CI and `release: published` (GitHub ignores the
 events of `GITHUB_TOKEN`): repository variable `RELEASE_APP_ID`, secret `RELEASE_APP_PRIVATE_KEY`. Without them the
 release job dispatches `production.yml` itself.
-
-## Add a film to a carousel
-
-One command, from a source file read where it lives (nothing from it is committed):
-
-```bash
-node scripts/showcase-add.mjs sovkora my-film /path/to/film.mp4 --teaser 44-53 --poster /path/to/poster.jpg --after trailer --closes <issue> --body-file <file>
-node scripts/showcase-add.mjs <carousel> <id> <source.mp4> --dry-run     # prints what it would do, writes nothing
-```
-
-It renders a 1280x720 H.264 cut and a lighter phone cut, a poster and (with `--teaser`) the whole film's web cut with its sound,
-uploads them with `scripts/cdn-assets.mjs` under `products/<product>/films/` (credentials through `secret.sh`, never printed),
-records them in `lib/cdn-manifest.json`, adds the film to `content/films/home-showcase.json` (`films`, and the carousel's `order`) and
-writes empty `caption` / `alt` stubs (with `watchLabel` and `transcript` for a film with a watch page) in `messages/en.json` and
-`messages/fr.json` that `npm run lint` refuses until they are written. No whole film plays inside a carousel: over 12 s it needs
-`--teaser <start>-<end>` (at most 10 s), the carousel plays that loop and the film plays whole on `/<locale>/films/<id>`. The order
-of a carousel is only its `order` array. Needs `ffmpeg`, `ffprobe` and `cwebp`. Test: `tests/showcase-add.test.mjs`.
-
-A film whose whole is not ready to publish keeps its loop and has `watch.withheld` with the reason in the storyboard: no
-watch page, no sitemap entry, no action from its slide. The Sovkora trailer is withheld until its licence card is corrected.
-`--replace` keeps the hold; the pull request that brings the corrected file removes the field.
 
 ## Develop
 

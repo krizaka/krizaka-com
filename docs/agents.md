@@ -3,7 +3,7 @@
 # 🥷 KRIZAKA — Site Governance (agent-neutral)
 
 > Governance contract for **`krizaka-com`**, the public Next.js site of the company Krizaka: a lightweight
-> showcase — Krizaka UI, Krizaka Java, the story, open source, and one page that points to each product's own site.
+> showcase — Krizaka UI, Krizaka Java, open source, and one page that points to each product's own site.
 > This file is the single source of truth for how the site is built and themed.
 > The product engine has its **own** contract at `products/sovkora/AGENTS.md` (the Sovkora
 > workspace, [`krizaka/sovkora`](https://github.com/krizaka/sovkora), one repository per component) —
@@ -14,7 +14,7 @@
 ## 1. What this repo is
 
 - A **Next.js (App Router)** static-first site: the **home** (reached through the mark; it presents the products and the
-  open-source libraries), **`/services`**, **`/about`**, **`/docs`**, the changelog, `/story`, contact and legal.
+  open-source libraries), **`/services`**, **`/about`**, **`/docs`**, the changelog, contact and legal.
 - It is the **read side**. Component, version and architecture facts come from the published packages and the
   generated data — the site never hand-authors them.
 
@@ -65,26 +65,11 @@
   est passé à dev »): it is in `PRODUCTS` (`lib/products.ts`), status `development`, so in the nav, the sitemap-fed lists, `llms.txt`, the JSON-LD
   (`owns`); its name is `displayName("kridoc")` and its address `siteUrlOf("kridoc")` (www.kridoc.com), both from `@krizaka/org`.
   Its line says business documents and files storage with Law 25 in mind, never hosting or databases, no price. It has **no mood photo** (the
-  stills, `ShowcaseStill` and `lib/products-in-design.ts` are gone). Its mark is `KridocLogo` through `ProductMark` (`@krizaka/ui`'s `ProductLogo`
-  has no Kridoc palette). Its repository is public since 2026-11-14 (FSL-1.1-ALv2): `repoUrl` gives its « Source » and the JSON-LD node its source and licence (FSL, not Apache). No « Release notes » and no public channel yet: `krizaka/.github`'s `release-repos.json` does not list it, so the changelog has nothing of it. It is left out of `/story`'s chapters (`NOT_IN_STORY`), the changelog's chips (`RELEASE_PRODUCT_IDS`), the plates
-  (nothing of it is drawn or cited yet) and the mobile discovery document. Its status is read from `org.products` like the others (`@krizaka/org` >= 1.5.0).
-- The site's media (Krizaka UI's home gallery, posters) live on Bunny, never in `public/` (§5.2). The CDN manifest names
-  only what is still drawn: `home/kit`, `home/kit-native`, `people/**`, the products' real takes that `/story` plays in its lightbox (`lib/story-takes.ts`: a poster per product, the recording on click, in the chapter's fold), and `brand-films/**` — the
-  brand film « Montrer son travail » (`lib/brand-film.ts`, made with Sovkora, approved 2026-11-01: the home's « Watch the
-  film », `/story` and its watch page `/films/montrer-son-travail`; no speech, so its text version is the list of its
-  shots; its 9:16 cut plays upright on a phone once uploaded) and the loops of each bird, loaded by ui.krizaka.com and the
-  products' sites by their hashed URL. A new film replaces it: upload, then `cdn-assets prune`. **/story is Krizaka's
-  story, the company's: it never links to the founder's blog** (krizaka-internal#138, `tests/story.test.mjs`).
-- **/story lets a feeling show, not an explanation** (founder, 2026-11-06, krizaka-internal#2800: « on vend une émotion, on
-  laisse voir une émotion »). The face of a chapter is its head (`SectionHeading`: « § n » in the margin, a lower-case note,
-  the title), a line or two, its bird and **one clip of the home's carousels** (`lib/story-clips.ts`, `ClipFigure`): the brand
-  film's loop for who we are, Sovkora's snowy lane for the engine, a magnifier at a rainy window for Verikora, a father on the canal for
-  Folioviv, the pigeon for the open stack, a hand that signs for what comes next. A clip is a live slide of its carousel (in the
-  storyboard's `order`, so it passed `check-showcase-media.mjs`); a retired one or a file the manifest does not know fails the
-  build, and its caption and alt are the carousel's own messages. The name and how we work have no clip, on purpose (their
-  shots are retired, or none shows the work): no clip is forced. The diagrams (the engine's flow), the figures, the products'
-  takes and the status board sit one step deeper, in the chapter's fold (`.kz-tpl-faq`). The figures are the site's plates
-  (`.rd-plate`, `.rd-plate-caption` in `app/globals.css`, shared with the home's carousels); no taped print, no tilt.
+  stills, `ShowcaseStill` and `lib/products-in-design.ts` are gone). Its repository is public since 2026-11-14 (FSL-1.1-ALv2): `repoUrl` gives its « Source » and the JSON-LD node its source and licence (FSL, not Apache). No « Release notes » and no public channel yet: `krizaka/.github`'s `release-repos.json` does not list it, so the changelog has nothing of it. It is left out of the changelog's chips (`RELEASE_PRODUCT_IDS`) and the mobile discovery document. Its status is read from `org.products` like the others (`@krizaka/org` >= 1.5.0).
+- The site's media live on Bunny, never in `public/` (§5.2), and `lib/cdn-manifest.json` names them. **This site draws no film any
+  more** (krizaka-internal#8104): `/story` answers 308 to `/about`, `/films/<id>` and the captions answer 404. **The files of the films stay**
+  on the CDN and in the manifest, since `cdn-assets prune` deletes what the manifest does not name, and other sites load some of them by
+  their hashed address (`tests/story-retired.test.mjs`). `content/films/` stays too: the assets' registry reads each shot's origin there.
 - **French is the default language** (Loi 96, `lib/locale-negotiation.ts`): an unprefixed URL goes to the cookie `NEXT_LOCALE` if set, else English only when the browser asks for English and never French, else French; hreflang `x-default` → `/fr`.
 
 - **Services and a short home** (founder, 2026-10-30, #487): the home names two parts of the offer (`HOME_OFFERS`, `lib/home.ts`) and leads to **`/services`** (« Nos services », longform): Krizaka Entreprise, the one offer for companies — custom modules, adoption of a sovereign AI, maintenance — **no price of any kind** (founder, 2026-11-03: « les gens ont besoin de nous, on les laisse venir »: no amount, no « à partir de », no tiers, no « sur devis » / « on quote » — `tests/services-page.test.mjs` refuses them in both languages; they come back only when a product opens and the founder decides on krizaka-internal#40 / #1997), a longform of `PageHero`, the three parts as a numbered list (`OfferList`, founder 2026-11-05: « a list, not three squares »), the proof as a ledger of links (`WorkLedger`, not boxes) and folded questions (`lib/services-page.ts`), one action (the contact form, topic `enterprise`, « Parlez-nous de votre projet »), words in `site.services`, a `Service` JSON-LD node under the Organization, in the bar, the footer, the sitemap and `llms.txt`. **`/open-source` is lighter**: hero, stack, packages, how it fits, contribute — no CI intro, standards, repositories table or nomenclature (GitHub is the source of the repository list).
@@ -106,24 +91,11 @@
 - **`/about`, « À propos »** (krizaka-internal#8103), answers « who are you » in one minute: `ABOUT_SECTIONS` of `lib/about.ts` is its
   order, the legal name, the NEQ and the place are `@krizaka/org`'s (`COMPANY_FACTS`), « État des produits » is the home's two
   sentences, held to the org's statuses by `tests/about-page.test.mjs`. The words are `site.about`; no person is named. The long
-  story is on the blog, linked in the reader's language. The bar, the footer's own row and the 404 link the page, not `/story`.
+  story is on the blog, linked in the reader's language. The bar, the footer's own row and the 404 link the page,
+  and `/story` leads to it.
 - **The home has no carousel and mounts no `<video>`** (founder, 2026-11-13, krizaka-internal#3243, `docs/design/2926-home-media.md`:
-  « le but de krizaka.com c'est le site de la compagnie »). **The films live on their watch pages** `/<locale>/films/<id>` (`lib/watch-films.ts`: the
-  brand film, the Sovkora Files; the Sovkora trailer's page is **withheld** while its file ends on a wrong licence card: `watch.withheld`), reached
-  by a text link from `/story`, where the whole film plays with its sound on the player's control; never in
-  the page, never autoplayed. **The storyboard** `content/films/home-showcase.json` (rendered by `scripts/home-showcase.mjs`, uploaded under
-  `home/showcase/<carousel>/` with `cdn-assets`, read by `lib/home-showcase.ts`) no longer feeds a carousel: it feeds `/story`'s clips
-  (`lib/story-clips.ts`) and the watch pages; a slide in an `order` must have its files (`scripts/check-showcase-media.mjs` reads the real
-  files), and a slide the founder takes out is `retired` with its reason. The media library's clips (`library`) play nowhere until the founder's
-  annex B. **Adding a film** is one command, `node scripts/showcase-add.mjs <carousel> <id> <source.mp4> [--teaser <start>-<end>] [--poster …]
-[--after <id> | --no-order] [--replace] --closes <issue> --body-file <file> [--dry-run]` (`tests/showcase-add.test.mjs`): it renders the cuts, uploads them under
-  `products/<product>/films/`, adds the film to `films` and stubs its words empty so the lint refuses the PR until they are written. **The Sovkora
-  Files are made-up stories with generated faces** and their words say so; they are never titled as customers. The source films stay in the
-  company folder; only the rendered cuts go to Bunny. **Sound is a control only where there is sound**: a sound control (the player's mute
-  button) is shown exactly when the served video file has an audio track, and a silent clip says nothing about sound
-  (`scripts/check-sound-control.mjs`: ffprobe on each served file against the page; `scripts/check-showcase-player.mjs`: the home mounts no
-  `<video>`). The libraries' full cards (`StackTiles`, from `lib/stack.ts`) are on `/story`; the products are _operated by Krizaka_,
-  out of every open-source list, and no page here claims a licence for them (`tests/home-showcase.test.mjs`).
+  « le but de krizaka.com c'est le site de la compagnie »). The products are _operated by Krizaka_, out of every open-source list, and no page
+  here claims a licence for them.
 
 - **Docs (founder, 2026-10-30; overrides every « Open source » line above).** The bar is **Products, Services,
   About, Contact** (`NAV_BAR_LINKS`, krizaka-internal#8101) and does not name it; « Docs » (FR « Documentation ») is `/docs`, the old `/open-source` page renamed because it read as « une page de stats ».
@@ -254,15 +226,10 @@
   the pointer, no `magnetic`, no `shimmer`; the keyboard focus is a 2 px `--kz-ring` ring. Only an arrow leans where it leads. The site only
   adds what is its own, in `app/globals.css` (« SITE MOTION ») and `org-hero.css`: no second conductor, no counter of its
   own. No animation library for new work, no permanent `requestAnimationFrame`, no canvas; docs stay almost still (a
-  reading hairline), `/story` keeps its own. Missing generic primitives go to krizaka-ui, not into a copy here.
-  **No block of the home moves on its own** (founder, 2026-11-13, krizaka-internal#3243): the carousels and « Where we are going »'s loop
-  are gone; the home mounts no `<video>`, no timer and no pause control (`scripts/check-showcase-player.mjs` proves it in a real browser).
-  A moving image on a page that keeps one is `@krizaka/ui`'s (`MediaPlayer`, `PausableLoop`), never a copy here; a missing capability is a
-  krizaka-ui ticket.
-  **And /story's clips** (founder, 2026-11-06, krizaka-internal#2800): each chapter's clip is @krizaka/ui's `PausableLoop` over
-  its poster (the poster reserves the 16:9 frame and carries the alt) — muted, looped, `playsinline`, mounted after the
-  page's load, paused off screen and by its visible pause; under `prefers-reduced-motion` (or Save-Data) no clip is mounted
-  and the poster stays. No other block of the site moves on its own.
+  reading hairline). Missing generic primitives go to krizaka-ui, not into a copy here.
+  **Nothing on this site moves on its own** (founder, 2026-11-13, krizaka-internal#3243): no `<video>`, no timer, no carousel and no
+  pause control. A page that needs a moving image takes `@krizaka/ui`'s (`MediaPlayer`, `PausableLoop`), never a copy here; a
+  missing capability is a krizaka-ui ticket.
 - **Every action is the @krizaka/ui `Button`** — through `ButtonLink` (`app/components/ButtonLink.tsx`, the router
   adapter) for links: `primary` for the one action a block is about, `secondary` for the others, `ghost` for quiet chips;
   **one shape, the Button's default** (an 8 px radius, the radius of a field; never `shape="cut"` — the chamfer is retired,
@@ -303,7 +270,7 @@
     go one step up — it never lifts and no light follows the pointer (`PointerLight` is a deprecated no-op).
   - `MascotQuote` — a rule told by a bird (`inline` in an unfolded card or a detail page, `callout` in a section, at
     most one per section). The bird carries a promise, never decoration: the falcon watches (security), the owl reads
-    and knows every face (documents, identity), the duck builds (code) — and is Sovkora's bird everywhere on this site (decision 2026-10-30; the open-source subject of /story wears the pigeon, which delivers) —, the flamingo answers or gets paid, the pigeon
+    and knows every face (documents, identity), the duck builds (code) — and is Sovkora's bird everywhere on this site (decision 2026-10-30) —, the flamingo answers or gets paid, the pigeon
     delivers. On one page no two subjects wear the same bird in the same mood and hue.
   - `DecisionList` — chose (✓) · refused (✕) · because (→) · what it costs (!). `CodeBlock` / `CodeTabs` — file name,
     highlighted code on the tokens, copy (Maven · Gradle). `TocLayout` + `Toc` — a reading page's sticky contents.

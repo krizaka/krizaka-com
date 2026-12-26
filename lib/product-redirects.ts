@@ -34,10 +34,12 @@ const ENGLISH_ONLY = [
   { type: "header", key: "accept-language", value: String.raw`^(?!.*\bfr).*\ben` },
 ] as Redirect["has"];
 
-/** An address without a locale goes to its final page in ONE hop: the locale proxy would add a second one (`/` → `/fr`). */
-const homeSection = (source: string, section: string): Redirect[] => [
-  { source, destination: `/en${section}`, statusCode: 308, has: ENGLISH_ONLY },
-  { source, destination: `/fr${section}`, statusCode: 308 },
+/** An address that moved on this site, in ONE hop: without a locale it answers in the visitor's language (the locale proxy would
+    add a second hop, `/` → `/fr`), with one it keeps it. `to` follows the locale: `#products`, `/about`. */
+const moved = (source: string, to: string): Redirect[] => [
+  { source, destination: `/en${to}`, statusCode: 308, has: ENGLISH_ONLY },
+  { source, destination: `/fr${to}`, statusCode: 308 },
+  { source: `/:locale(fr|en)${source}`, destination: `/:locale${to}`, statusCode: 308 },
 ];
 
 /** Optional locale prefix of every source. */
@@ -76,16 +78,16 @@ const docsRedirects = (id: string): Redirect[] => {
 export function productRedirects(): Redirect[] {
   return [
     // The products' page merged into the home: /products → the home's products section (same language).
-    ...homeSection("/products", "#products"),
-    { source: "/:locale(fr|en)/products", destination: "/:locale#products", statusCode: 308 },
+    ...moved("/products", "#products"),
+    // « Notre histoire » is « À propos » (krizaka-internal#8104). This address only: what was under it answers 404.
+    ...moved("/story", "/about"),
     // The product pages, their demos, galleries, journeys and use cases.
     ...(Object.entries(PRODUCT_SITES) as [string, string][]).map(([id, site]) => to(`/products/${id}/:path*`, site)),
     ...RETIRED_PRODUCT_IDS.map(([old, id]) => to(`/products/${old}/:path*`, PRODUCT_SITES[id])),
     // The products' documentation (Krizaka UI and Krizaka Java stay here), at the commercial id and at the retired one.
     ...[...Object.keys(PRODUCT_SITES), ...RETIRED_PRODUCT_IDS.map(([old]) => old)].flatMap((id) => docsRedirects(id)),
     // Any other old product page (a product that left, krizaka/.github#413) → the products section, never a dead site.
-    ...homeSection("/products/:path*", "#products"),
-    { source: "/:locale(fr|en)/products/:path*", destination: "/:locale#products", statusCode: 308 },
+    ...moved("/products/:path*", "#products"),
     // The blog's old krizaka.com address, never a 404: its own site, in the same language.
     { source: "/fr/blog", destination: BLOG_HOME.fr, statusCode: 308 },
     { source: "/fr/blog/:path+", destination: `${BLOG_HOME.fr}:path+/`, statusCode: 308 },
@@ -103,7 +105,7 @@ export function productRedirects(): Redirect[] {
     product: whatever is under /docs/ and is not Krizaka UI, Krizaka Java or a presented product lands there. */
 export function lastResortRedirects(): Redirect[] {
   return [
-    ...homeSection("/docs/:path+", "#products"),
+    ...moved("/docs/:path+", "#products").filter((rule) => rule.source === "/docs/:path+"),
     // …except the hub's own share image, /<locale>/docs/opengraph-image (krizaka-internal#2833).
     { source: "/:locale(fr|en)/docs/:path((?!opengraph-image).+)", destination: "/:locale#products", statusCode: 308 },
   ];

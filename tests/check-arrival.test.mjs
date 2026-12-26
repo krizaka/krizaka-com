@@ -66,10 +66,10 @@ test("a click that never arrives is a failure, not a pass", () => {
 });
 
 test("one footer landmark per page; two or none fail", () => {
-  assert.deepEqual(footerProblems("/en/story", { contentinfo: 1, footer: 1 }), []);
-  assert.match(footerProblems("/en/story", { contentinfo: 2, footer: 2 }).join("\n"), /2 contentinfo/);
-  assert.match(footerProblems("/en/story", { contentinfo: 0, footer: 1 })[0], /0 contentinfo/);
-  for (const page of ["/en/about", "/fr/about", "/en/story", "/fr/story"]) assert.ok(PAGES.includes(page), page);
+  assert.deepEqual(footerProblems("/en/about", { contentinfo: 1, footer: 1 }), []);
+  assert.match(footerProblems("/en/about", { contentinfo: 2, footer: 2 }).join("\n"), /2 contentinfo/);
+  assert.match(footerProblems("/en/about", { contentinfo: 0, footer: 1 })[0], /0 contentinfo/);
+  for (const page of ["/en/about", "/fr/about"]) assert.ok(PAGES.includes(page), page);
   assert.equal(VIEWPORTS.length, 2);
 });
 
@@ -100,22 +100,6 @@ test("the locale layout mounts RouteArrival: scroll to 0 and focus on the h1, wh
   assert.match(arrival, /heading\.focus\(\{ preventScroll: true \}\)/);
   assert.match(arrival, /globalThis\.location\.hash/);
   assert.match(arrival, /withoutLocale\(before\) === withoutLocale\(pathname\)/);
-});
-
-// One footer, one contentinfo (rule « one SiteFooter, no double footer »): /story closes with its one primary action,
-// then the layout's SiteFooter — no second call-to-action band and no footer of its own.
-test("/story ends on one primary action, then the SiteFooter of the layout", () => {
-  const page = read("app/[locale]/story/page.tsx");
-  const next = page.slice(page.indexOf('id="next"'));
-  assert.equal(next.match(/<ButtonLink/g).length, 1, "the closing chapter has one action");
-  assert.match(next, /<ButtonLink href=\{contactHref\("story"\)\} variant="primary"/);
-  assert.doesNotMatch(page, /<SiteFooter|<footer|FamilyFooter/);
-  for (const l of ["en", "fr"])
-    assert.equal(
-      JSON.parse(read(`messages/${l}.json`)).site.story.next.ctaProducts,
-      undefined,
-      `${l}: no orphan message`,
-    );
 });
 
 test("no page renders a footer of its own, whatever its folder", () => {

@@ -1,7 +1,6 @@
-/* The browser loop every check of the rendered site shares (check-overflow, check-motion,
-   check-home-stack): Playwright's Chromium, one context per case — the theme persisted before the first paint
-   (`kz-theme`) — the page loaded, then the check's own visit. The rule of each check
-   stays in its own lib (overflow-lib, motion-lib, home-stack-lib), tested on its own. */
+/* The browser loop the checks of the rendered site share (check-overflow): Playwright's Chromium, one context per case — the
+   theme persisted before the first paint (`kz-theme`) — the page loaded, then the check's own visit. The rule of each check
+   stays in its own lib (overflow-lib), tested on its own. */
 
 /** Every page × width × theme to load: the cases of a check, from its lib's paths, widths and themes. */
 export function pageCases(paths, widths, themes) {

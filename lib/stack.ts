@@ -1,7 +1,6 @@
 /* The stack Krizaka open-sources — the pieces every product is built on, each on its own site, built from its own
-   repository (ui.krizaka.com, lab.krizaka.com, java.krizaka.com, ts.krizaka.com). ONE list, read by /open-source and /story (the home no longer
-   carries the libraries). Structure only: the words are messages,
-   and the versions and counts shown beside them are read at build (lib/registry-versions.ts), never typed here. */
+   repository (ui.krizaka.com, lab.krizaka.com, java.krizaka.com, ts.krizaka.com). ONE list, read by the documentation hub and
+   llms.txt. Structure only: the words are messages, and the versions and counts shown beside them are read at build (lib/registry-versions.ts), never typed here. */
 
 import { GITHUB_ORG_URL, KRIZAKA_UI_REPO_URL } from "./site.ts";
 
@@ -20,13 +19,9 @@ export interface StackPart {
   coordinate?: string;
   /** `released` once published; `development` while it is being built in the open (a lab). */
   status: "released" | "development";
-  /** The first action: its documentation (`docs`, the site) or its lab (`lab`, a scene of the site at `actionPath`). */
-  action: "docs" | "lab";
-  actionPath?: string;
 }
 
-/* The lab's site, served over HTTPS since krizaka-lab#55 — one value here, and every card's host follows: no host is
-   ever typed in a component. */
+/* The lab's site, served over HTTPS since krizaka-lab#55 — one value here: no host is typed in a component. */
 const LAB_SITE = "https://lab.krizaka.com";
 
 /** Krizaka Lab (krizaka/krizaka-lab) is the motion lab: experimental generative visuals played from its site. Not
@@ -40,7 +35,6 @@ export const STACK: StackPart[] = [
     registry: "npm",
     coordinate: "@krizaka/ui",
     status: "released",
-    action: "docs",
   },
   {
     id: "motion",
@@ -49,8 +43,6 @@ export const STACK: StackPart[] = [
     repoUrl: `${GITHUB_ORG_URL}/krizaka-lab`,
     registry: "none",
     status: "development",
-    action: "lab",
-    actionPath: "/sovkora",
   },
   {
     id: "java",
@@ -60,7 +52,6 @@ export const STACK: StackPart[] = [
     registry: "maven",
     coordinate: "com.krizaka:krizaka-bom",
     status: "released",
-    action: "docs",
   },
   {
     id: "ts",
@@ -69,15 +60,5 @@ export const STACK: StackPart[] = [
     repoUrl: `${GITHUB_ORG_URL}/krizaka-ts`,
     registry: "npm",
     status: "released",
-    action: "docs",
   },
 ];
-
-/** The licence of everything the stack publishes. */
-export const STACK_LICENCE = "Apache-2.0";
-
-/** Where the first action goes: the site, or a scene of it. */
-export const stackActionUrl = (part: StackPart) => `${part.url}${part.actionPath ?? ""}`;
-
-/** `ui.krizaka.com` — an address as it reads in a sentence. */
-export const hostOf = (url: string) => new URL(url).host;

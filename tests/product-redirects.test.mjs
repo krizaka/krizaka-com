@@ -128,7 +128,7 @@ test("what stays on krizaka.com is never redirected", () => {
   for (const path of [
     "/",
     "/en",
-    "/story",
+    "/about",
     "/open-source",
     "/en/open-source/ui",
     "/contact",

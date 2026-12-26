@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { layoutIsStill, mediaChosen, STILL_FRAMES } from "../scripts/page-settle.mjs";
+import { layoutIsStill, STILL_FRAMES } from "../scripts/page-settle.mjs";
 
 // The browser checks of the rendered site waited with fixed sleeps (waitForTimeout 400 to 2500 ms): too short on a slow
 // runner, wasted on a fast one, and refused by sonarjs/no-fixed-wait-in-tests (krizaka-internal#6554). They now wait on
-// what they need: the fonts loaded and the layout still, and every video past its source selection.
+// what they need: the fonts loaded and the layout still.
 
 /** A fake window whose layout the test moves between frames. */
 function fakeWindow({ fonts = "loaded", width = 1280, height = 4000, scrollY = 0 } = {}) {
@@ -44,11 +44,4 @@ test("a page whose fonts still load is never settled, however still", () => {
 
 test("the run is long enough to see a layout shift and short enough for every page × width × theme", () => {
   assert.ok(STILL_FRAMES >= 10 && STILL_FRAMES <= 30, `${STILL_FRAMES} frames`);
-});
-
-test("every video past its source selection is chosen; one still empty is not; no video at all is", () => {
-  const doc = (...states) => ({ querySelectorAll: () => states.map((networkState) => ({ networkState })) });
-  assert.equal(mediaChosen(doc()), true);
-  assert.equal(mediaChosen(doc(1, 2, 3)), true); // idle, loading, no source: each ran its selection
-  assert.equal(mediaChosen(doc(1, 0)), false); // NETWORK_EMPTY: not yet
 });

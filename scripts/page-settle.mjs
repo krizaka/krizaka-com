@@ -1,7 +1,6 @@
 /* What the browser checks of the rendered site wait on before they read a page, instead of a fixed sleep
    (sonarjs/no-fixed-wait-in-tests, krizaka-internal#6554): the fonts loaded and the layout still (the document's size
-   and the scroll position the same over a run of animation frames), and, for the checks of media, every video past its
-   source selection. Tested by tests/page-settle.test.mjs. */
+   and the scroll position the same over a run of animation frames). Tested by tests/page-settle.test.mjs. */
 
 /** Animation frames in a row with the same layout before a page counts as settled (~250 ms at 60 Hz). */
 export const STILL_FRAMES = 15;
@@ -22,21 +21,10 @@ export function layoutIsStill(frames, win = globalThis) {
   return win.document.fonts.status === "loaded" && seen.count >= frames;
 }
 
-/** Runs in the page: true once every video ran its source selection (`networkState` is no longer NETWORK_EMPTY, 0). */
-export function mediaChosen(doc = document) {
-  return [...doc.querySelectorAll("video")].every((video) => video.networkState !== 0);
-}
-
 /** Waits until the page has settled (`layoutIsStill`), checked on every animation frame. */
 export async function settled(page, { frames = STILL_FRAMES } = {}) {
   await page.evaluate(() => {
     delete globalThis.__kzSettle;
   });
   await page.waitForFunction(layoutIsStill, frames, { polling: "raf", timeout: SETTLE_TIMEOUT_MS });
-}
-
-/** Waits until the page has settled and every video it mounted chose its source. */
-export async function mediaSettled(page) {
-  await settled(page);
-  await page.waitForFunction(mediaChosen, undefined, { polling: "raf", timeout: SETTLE_TIMEOUT_MS });
 }

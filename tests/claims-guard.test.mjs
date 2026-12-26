@@ -142,10 +142,8 @@ test("Folioviv is for studios, salons and the self-employed, one short human lin
     const folioviv = [...text.matchAll(/"folioviv":\{[^{}]*\}|"folioviv":"[^"]*"/g)].map(([said]) => said).join(" ");
     assert.doesNotMatch(folioviv, /conforme|conformité|compliant|compliance|complies/i, lang);
     assert.doesNotMatch(folioviv, /bakeries|boulangeries/i, `${lang}: no on-site consumption businesses`);
-    // The card speaks to the customer's day, in one short line: no law as a headline, never an « OS » (Oussama, 2026-10-22).
-    const { line } = m.site.products.cards.folioviv;
-    assert.ok(line.length <= 60, `${lang}: one short line`);
-    assert.doesNotMatch(line, /Loi 25|Loi 96|\bOS\b/, lang);
+    // It speaks to the customer's day: no law as a headline, never an « OS » (Oussama, 2026-10-22).
+    assert.doesNotMatch(folioviv, /Loi 25|Loi 96|\bOS\b/, lang);
     assert.match(text, LINE[lang]);
   }
 });
@@ -181,9 +179,8 @@ test("no word on the products promises that documents are « effacés après » 
   const promise =
     /effacés? (?:après|une fois|dès)|supprimés? (?:après|une fois|dès) (?:la |leur )?v[ée]rification|(?:deleted|erased) (?:after|once|right after) (?:the |being )?(?:check|checked|verif)/i;
   for (const l of ["en", "fr"]) {
-    const { home, products, story, services } = JSON.parse(read(`messages/${l}.json`)).site;
-    // The films' transcripts are the lines of made-up stories, not a promise on a product.
-    const said = JSON.stringify({ ...home, films: undefined, products, story, services });
+    const { home, about, products, services } = JSON.parse(read(`messages/${l}.json`)).site;
+    const said = JSON.stringify({ home, about, products, services });
     assert.doesNotMatch(said, promise, `${l}: no erasure promise on Verikora's documents`);
   }
 });

@@ -17,6 +17,10 @@ EXPECT=308 check http://localhost:3000/en/products
 # The products live on their own sites: their old addresses answer 308 (lib/product-redirects.ts).
 EXPECT=308 check http://localhost:3000/en/products/verikora
 EXPECT=308 check http://localhost:3000/docs/sovkora/cli
+# The story is « À propos »; its captions and the films' pages are gone, with nothing in their place (krizaka-internal#8104).
+EXPECT=308 check http://localhost:3000/en/story
+EXPECT=404 check http://localhost:3000/en/story/captions/verikora
+EXPECT=404 check http://localhost:3000/en/films/montrer-son-travail
 EXPECT=200 check http://localhost:3000/sitemap.xml
 EXPECT=200 check http://localhost:3000/llms.txt
 EXPECT=307 check http://localhost:3000/
@@ -35,20 +39,10 @@ node_modules/.bin/playwright install --with-deps chromium
 node scripts/check-overflow.mjs --base http://localhost:3000
 # The docs hub is the notebook's sommaire, not cards: every row and link, no box, no overflow at 375–1470 px (#2799).
 node --experimental-strip-types scripts/check-docs-hub.mjs --base http://localhost:3000
-# The files still drawn (the watch pages, /story's clips), on the real files: 200 and type, a clean 16:9, no pillarbox, no
-# black end card (needs ffmpeg).
-if command -v ffprobe >/dev/null; then KRIZAKA_CHECK_MEDIA=1 node --experimental-strip-types --test tests/home-showcase-media.test.mjs; fi
-# The home has no carousel and mounts no <video> at load (krizaka-internal#3243): a real browser, fr and en, 360 and 1440 px.
-node scripts/check-showcase-player.mjs --base http://localhost:3000
-# A sound control exactly when the served video file has an audio track (ffprobe on each file the watch pages and /story mount).
-if command -v ffprobe >/dev/null; then node --experimental-strip-types scripts/check-sound-control.mjs --base http://localhost:3000; fi
 # Accessibility: axe-core WCAG 2.1 AA (contrast, names, labels, landmarks) on every sitemap page, dark and light, phone and
 # desktop; a11y-baseline.json is the ratchet (a new violation fails, the count only goes down).
 node scripts/check-a11y.mjs --base http://localhost:3000
-# The engine flow's dots travel and the engine breathes (reduced motion OFF; at rest when ON): check-overflow runs
-# under reduced motion and could not see a frozen figure.
-node scripts/check-motion.mjs --base http://localhost:3000
-# A footer link lands at the top of its page, heading focused; one footer landmark per page (/story peer review).
+# A footer link lands at the top of its page, heading focused; one footer landmark per page.
 node scripts/check-arrival.mjs --base http://localhost:3000
 # « Le cadre » in a real browser: no ring on a heading focused by script, the ring for the keyboard on a control
 node scripts/check-focus-ring.mjs

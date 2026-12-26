@@ -1,4 +1,4 @@
-/* The Krizaka products, as /story, the documentation hub, the changelog, llms.txt and the JSON-LD show them: the name, the
+/* The Krizaka products, as the documentation hub, the changelog, llms.txt and the JSON-LD show them: the name, the
    status, the product's site (its commercial www domain, lib/product-hosts.ts) and its source. The home reads the org's
    family instead (lib/family.ts). This site carries no product demo,
    recording or documentation (next.config.ts redirects the old addresses). Structure only: the words are messages.

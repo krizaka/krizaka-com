@@ -54,8 +54,7 @@ test("the phone's panel has the links and the preferences of the bar", () => {
 });
 
 test("every link to the products leads to the home's section, never to /products", () => {
-  for (const file of ["lib/nav.ts", "lib/footer.ts", "app/[locale]/story/page.tsx"])
-    assert.doesNotMatch(read(file), /["']\/products["']/, file);
+  for (const file of ["lib/nav.ts", "lib/footer.ts"]) assert.doesNotMatch(read(file), /["']\/products["']/, file);
   const sitemap = read("app/sitemap.ts");
   assert.doesNotMatch(sitemap, /"\/products"/);
   assert.doesNotMatch(read("lib/page-templates.ts"), /"\/products"/);

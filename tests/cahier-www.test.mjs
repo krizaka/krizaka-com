@@ -15,10 +15,8 @@ test("the site's own styles carry no template tell", () => {
     "app/globals.css",
     "app/[locale]/page.tsx",
     "app/components/PageParts.tsx",
-    "app/[locale]/story/story.css",
     "app/[locale]/docs/open-source.css",
     "app/[locale]/contact/ContactClient.tsx",
-    "app/components/ProductStatus.tsx",
   ];
   for (const f of files) {
     const src = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
