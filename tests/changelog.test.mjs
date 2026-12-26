@@ -128,6 +128,19 @@ test("tags: breaking and security words win over the level", () => {
   assert.equal(tagOf("Faster lists", "feature"), "feature");
 });
 
+test("a highlight stops at the end of its first sentence, never inside a quotation", () => {
+  const textOf = (note) => parseReleaseBody(`- feat: ${note}`)[0].text;
+  assert.equal(
+    textOf("The bar has a « ? » link at every width. Without it, nothing changes."),
+    "The bar has a « ? » link at every width.",
+  );
+  assert.equal(
+    textOf("The page answers « Who are we? » at once. The rest follows."),
+    "The page answers « Who are we? » at once.",
+  );
+  assert.equal(textOf("The shop page reads whole on a phone. A name wraps."), "The shop page reads whole on a phone.");
+});
+
 test("release bodies: conventional titles tagged, housekeeping dropped, PR from the URL", () => {
   const body = [
     "## What's Changed",

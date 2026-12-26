@@ -82,9 +82,21 @@ export function tagOf(text: string, fallback: ChangeTag): ChangeTag {
   return fallback;
 }
 
+/** The fewest characters a highlight holds: a shorter first sentence takes the next one with it. */
+const SENTENCE_MIN = 21;
+/** Whether every quotation opened in a text is closed: in « ? », the mark ends no sentence. */
+const quotesClosed = (s: string) => s.split("«").length === s.split("»").length;
+
+/** The first sentence of a text, or undefined when none ends in it. */
+function firstSentence(s: string): string | undefined {
+  return [...s.matchAll(/[.!?](?=\s|$)/g)]
+    .map(({ index }) => s.slice(0, index + 1))
+    .find((start) => start.length >= SENTENCE_MIN && quotesClosed(start));
+}
+
 /** A highlight, not the whole note: the first sentence when it is short enough, else the text cut at a word. */
 const clip = (s: string, max = 220) => {
-  const first = /^(.{20,}?[.!?])(\s|$)/.exec(s)?.[1];
+  const first = firstSentence(s);
   if (first && first.length <= max) return first;
   return s.length <= max ? s : `${dropLastWord(s.slice(0, max))}…`;
 };
