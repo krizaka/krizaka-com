@@ -6,6 +6,7 @@ import { I18nProvider } from "../components/I18nProvider";
 import SiteBar from "../components/SiteBar";
 import SiteFooter from "../components/SiteFooter";
 import RouteArrival from "../components/RouteArrival";
+import RoutePageTransition from "../components/RoutePageTransition";
 import { JsonLd } from "../components/JsonLd";
 import { buildSiteGraph } from "@/lib/structured-data";
 import { asLocale, getDictionary } from "@/lib/i18n";
@@ -125,7 +126,7 @@ export default async function RootLayout({
             {/* The one bar of the site, sticky over every page; its skip link leads to the wrapper of the page. */}
             <SiteBar />
             <div id="contenu" tabIndex={-1}>
-              {children}
+              <RoutePageTransition>{children}</RoutePageTransition>
             </div>
             {/* The one footer of the site: here, outside every page's main element, so it is the page's single contentinfo landmark. */}
             <SiteFooter />
