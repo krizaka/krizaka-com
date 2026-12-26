@@ -1,7 +1,11 @@
 /* A product's status, read from the org data (`org.products` of @krizaka/org): the site never types one. Pure, so the
    tests and the build scripts share it (scripts/dev-preview-lib.mjs `readProductStatuses` reads the same data). */
 
-import type { ProductStatus } from "@krizaka/org";
+import type { MemberKind, ProductStatus } from "@krizaka/org";
+
+const PRODUCT: MemberKind = "product";
+/** Whether a member of the family is a product. Krizaka Agents stands in the same group, but it is a method: no brand, no status. */
+export const isProduct = ({ kind }: { kind: MemberKind }) => kind === PRODUCT;
 
 /** The status the org data gives a product; a product the org does not carry is an error, never a default. */
 export function statusOf(products: readonly { id: string; status: ProductStatus }[], id: string): ProductStatus {

@@ -6,7 +6,7 @@
 
 import { displayName, org, type ProductStatus } from "@krizaka/org";
 import { siteUrlOf, type ProductId } from "./product-hosts.ts";
-import { siteLiveOf, statusOf } from "./product-status.ts";
+import { isProduct, siteLiveOf, statusOf } from "./product-status.ts";
 
 export type { ProductId } from "./product-hosts.ts";
 
@@ -30,7 +30,7 @@ export interface Product {
 }
 
 export const PRODUCTS: Product[] = org.members
-  .filter((m) => m.group === "products" && m.visibility === "public")
+  .filter((m) => isProduct(m) && m.visibility === "public")
   .map((m) => {
     const id = m.id as ProductId;
     return {
