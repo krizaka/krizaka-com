@@ -644,6 +644,13 @@ test("the manifest holds the 48 recordings of Kridoc's home", () => {
   assert.deepEqual(names.sort(), expected.sort());
 });
 
+test("the manifest holds the three pictures Sovkora's home was missing", () => {
+  const { files } = readManifest();
+  for (const name of ["gallery/lamp", "mobile/studio-result-light", "mobile/studio-result-dark"]) {
+    assert.match(files[`products/sovkora/${name}.jpg`] ?? "", /^[0-9a-f]{10}$/, name);
+  }
+});
+
 test("the registry is rebuilt in its own process, never imported while the upload's top-level await is pending", () => {
   const calls = [];
   const file = writeSiteRegistry((cmd, args) => calls.push([cmd, args]));
