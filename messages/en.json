@@ -150,6 +150,7 @@
       "companyColumn": "Krizaka"
     },
     "contactForm": {
+      "needsScript": "This form needs JavaScript to send your message. Turn it on in your browser, then reload the page.",
       "captchaLabel": "Human check",
       "stepTopic": "What is your message about?",
       "stepProduct": "Which product? (optional)",
@@ -211,14 +212,16 @@
         "invalid": "Please check the highlighted field.",
         "rate_limited": "Too many messages sent. Please try again in a few minutes.",
         "captcha_failed": "Please confirm you are not a robot, then send again.",
+        "code_short": "Enter the 6 digits of the code.",
         "code_invalid": "That code is not right. Check it and try again ({left} left).",
         "code_expired": "This code has expired. Send your message again to get a new one.",
         "code_locked": "Too many wrong codes. Send your message again to get a new one.",
         "code_unknown": "This code is no longer valid. Send your message again to get a new one.",
+        "delivery_failed": "Sending failed and this code is already used. Go back to the form and send your message again: your text is kept.",
         "code_mail_failed": "We could not send the code to this address. Check it, then send again.",
         "other": "Sending failed. Please try again later."
       },
-      "privacy": "Your details are used only to reply to you (Law 25 / GDPR)."
+      "privacy": "Your details are used only to reply to you (Law 25)."
     },
     "about": {
       "eyebrow": "About",
@@ -682,7 +685,7 @@
       "nextTitle": "What happens next.",
       "steps": [
         "A member of the team reads your message and replies to you.",
-        "A 30-minute call goes through your context and constraints.",
+        "For a project, a 30-minute call goes through your context and constraints.",
         "A written proposal gives the scope, the architecture and the timeline."
       ],
       "librariesTitle": "The libraries, in public.",

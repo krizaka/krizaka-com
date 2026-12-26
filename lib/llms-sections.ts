@@ -117,7 +117,7 @@ const FULL = `# Krizaka (full)
 
 {{STACK}}
 
-- Contact: the form at {{SITE_URL}}/en/contact (support, business or other, per product)
+- Contact: the form at {{SITE_URL}}/en/contact (business, privacy or something else, per product)
 
 ## Products
 

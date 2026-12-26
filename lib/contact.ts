@@ -91,11 +91,17 @@ export type ContactValidation = { ok: true; value: ContactMessage } | { ok: fals
 // @fixed: The message size limit is a technical constraint shared by the API and form.
 export const CONTACT_MESSAGE_MAX = 5000;
 
+/** One line of text: a line break in it would write a false line in the team's e-mail. */
+const oneLine = z
+  .string()
+  .trim()
+  .regex(/^\P{Cc}*$/u);
+
 /** The one validation schema of the contact form: the server (validateContact) and the form's fields read it. */
 export const ContactFormSchema = z.object({
-  name: z.string().trim().min(2).max(120),
+  name: oneLine.min(2).max(120),
   email: z.string().trim().max(200).pipe(z.email()),
-  company: z.string().trim().max(160),
+  company: oneLine.max(160),
   message: z.string().trim().min(10).max(CONTACT_MESSAGE_MAX),
 });
 export type ContactField = keyof typeof ContactFormSchema.shape;

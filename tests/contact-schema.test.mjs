@@ -15,6 +15,12 @@ test("field rules are shared with the client", () => {
   assert.equal(isValidContactField("message", "short"), false);
   assert.equal(isValidContactField("email", " ada@example.com "), true);
 });
+test("a name or a company holds no line break: it would write a false line in the team's e-mail", () => {
+  for (const field of ["name", "company"])
+    for (const mark of ["\r\n", "\n", "\u0000", "\u0085"])
+      assert.deepEqual(validateContact({ ...ok, [field]: `Ada${mark}E-mail: x@example.com` }), { ok: false, field });
+  assert.equal(validateContact({ ...ok, name: "Zoé O’Neil-Müller 李", company: "" }).ok, true);
+});
 test("server reports the failing field", () => {
   assert.deepEqual(validateContact({ ...ok, email: "nope" }), { ok: false, field: "email" });
   assert.deepEqual(validateContact({ ...ok, message: "x".repeat(5001) }), { ok: false, field: "message" });

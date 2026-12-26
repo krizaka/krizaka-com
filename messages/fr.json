@@ -150,6 +150,7 @@
       "companyColumn": "Krizaka"
     },
     "contactForm": {
+      "needsScript": "Ce formulaire a besoin de JavaScript pour envoyer votre message. Activez-le dans votre navigateur, puis rechargez la page.",
       "captchaLabel": "Vérification humaine",
       "stepTopic": "De quoi s'agit-il ?",
       "stepProduct": "Quel produit ? (facultatif)",
@@ -211,10 +212,12 @@
         "invalid": "Vérifiez le champ indiqué.",
         "rate_limited": "Trop de messages envoyés. Réessayez dans quelques minutes.",
         "captcha_failed": "Confirmez que vous n'êtes pas un robot, puis renvoyez.",
+        "code_short": "Saisissez les 6 chiffres du code.",
         "code_invalid": "Ce code n'est pas le bon. Vérifiez-le et réessayez ({left} restant(s)).",
         "code_expired": "Ce code a expiré. Renvoyez votre message pour en recevoir un nouveau.",
         "code_locked": "Trop de codes erronés. Renvoyez votre message pour en recevoir un nouveau.",
         "code_unknown": "Ce code n'est plus valable. Renvoyez votre message pour en recevoir un nouveau.",
+        "delivery_failed": "L'envoi a échoué et ce code a déjà servi. Revenez au formulaire et renvoyez votre message : votre texte est gardé.",
         "code_mail_failed": "Nous n'avons pas pu envoyer le code à cette adresse. Vérifiez-la, puis renvoyez.",
         "other": "L'envoi a échoué. Réessayez plus tard."
       },
@@ -682,7 +685,7 @@
       "nextTitle": "La suite.",
       "steps": [
         "Un membre de l'équipe lit votre message et vous répond.",
-        "Un appel de 30 minutes fait le tour de votre contexte et de vos contraintes.",
+        "Pour un projet, un appel de 30 minutes fait le tour de votre contexte et de vos contraintes.",
         "Une proposition écrite donne le périmètre, l'architecture et l'échéancier."
       ],
       "librariesTitle": "Les bibliothèques, en public.",

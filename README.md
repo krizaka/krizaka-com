@@ -107,7 +107,7 @@ views (docs) use classes.
 
 ## Contact form
 
-`/contact` holds the contact form, which posts to `app/api/contact`; the home and the services page lead there. The form carries a **kind** (support, business, other) and a **product**, named in the e-mail's subject (`[support · Verikora] …`); no Krizaka address is published anywhere. Configure at least one delivery channel through environment variables — `.env.local` in
+`/contact` holds the contact form, which posts to `app/api/contact`; the home and the services page lead there. The form carries a **kind** (business, privacy, other) and a **product**, named in the e-mail's subject (`[business · Verikora] …`); no Krizaka address is published anywhere. Configure at least one delivery channel through environment variables — `.env.local` in
 development (copy `.env.example`), the hosting environment in production (DigitalOcean App Platform: the app's secrets — `deploy/digitalocean/app.yaml`). Without one the endpoint answers `503` instead of pretending:
 
 Every variable of the site is named by its bounded context (krizaka/.github#46) and declared once in

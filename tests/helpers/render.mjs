@@ -57,8 +57,15 @@ export const setRouteLocale = (locale) => {
 
 /** The HTML of a component of the site's frame (default export of `file`) at `address` (a path, and a query if there is one), in
     the language of that path. */
-export async function renderAt(file, address, props = {}) {
+export function renderAt(file, address, props = {}) {
   const [path, query] = address.split("?");
+  return render(file, path, new URLSearchParams(query), props);
+}
+
+/** The same HTML as the build writes it: nobody has asked for the page yet, so what reads the query gives way to its fallback. */
+export const renderStatic = (file, path, props = {}) => render(file, path, null, props);
+
+async function render(file, path, query, props) {
   const { getDictionary } = await import("@/lib/i18n");
   const { I18nProvider } = await import("@/app/components/I18nProvider");
   const { default: Component } = await import(`@/${file}`);
@@ -69,7 +76,7 @@ export async function renderAt(file, address, props = {}) {
     Component.constructor.name === "AsyncFunction" ? await Component(props) : createElement(Component, props);
   const page = createElement(I18nProvider, { locale, messages: getDictionary(locale) }, element);
   const themed = createElement(ThemeProvider, null, page);
-  const asked = createElement(SearchParamsContext.Provider, { value: new URLSearchParams(query) }, themed);
+  const asked = createElement(SearchParamsContext.Provider, { value: query }, themed);
   const routed = createElement(PathnameContext.Provider, { value: path }, asked);
   return renderToStaticMarkup(
     createElement(AppRouterContext.Provider, { value: { push() {}, prefetch() {} } }, routed),
