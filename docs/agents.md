@@ -14,7 +14,7 @@
 ## 1. What this repo is
 
 - A **Next.js (App Router)** static-first site: the **home** (reached through the mark; it presents the products and the
-  open-source libraries), **`/services`**, **`/docs`**, the changelog, `/story`, contact and legal.
+  open-source libraries), **`/services`**, **`/about`**, **`/docs`**, the changelog, `/story`, contact and legal.
 - It is the **read side**. Component, version and architecture facts come from the published packages and the
   generated data — the site never hand-authors them.
 
@@ -103,6 +103,10 @@
   typed (`tests/home-page.test.mjs`). « Ce site et Verikora tournent sur des serveurs au Canada » is held by the same tests, which
   read the region in the two deployment files. The documentation hub, `llms.txt` and the contact form keep their own order,
   Sovkora · Verikora · Folioviv · Kridoc (`productOrder`, `lib/home-sections.ts`).
+- **`/about`, « À propos »** (krizaka-internal#8103), answers « who are you » in one minute: `ABOUT_SECTIONS` of `lib/about.ts` is its
+  order, the legal name, the NEQ and the place are `@krizaka/org`'s (`COMPANY_FACTS`), « État des produits » is the home's two
+  sentences, held to the org's statuses by `tests/about-page.test.mjs`. The words are `site.about`; no person is named. The long
+  story is on the blog, linked in the reader's language. The bar, the footer's own row and the 404 link the page, not `/story`.
 - **The home has no carousel and mounts no `<video>`** (founder, 2026-11-13, krizaka-internal#3243, `docs/design/2926-home-media.md`:
   « le but de krizaka.com c'est le site de la compagnie »). **The films live on their watch pages** `/<locale>/films/<id>` (`lib/watch-films.ts`: the
   brand film, the Sovkora Files; the Sovkora trailer's page is **withheld** while its file ends on a wrong licence card: `watch.withheld`), reached
@@ -122,7 +126,7 @@
   out of every open-source list, and no page here claims a licence for them (`tests/home-showcase.test.mjs`).
 
 - **Docs (founder, 2026-10-30; overrides every « Open source » line above).** The bar is **Products, Services,
-  Contact** (`NAV_BAR_LINKS`, krizaka-internal#8101) and does not name it; « Docs » (FR « Documentation ») is `/docs`, the old `/open-source` page renamed because it read as « une page de stats ».
+  About, Contact** (`NAV_BAR_LINKS`, krizaka-internal#8101) and does not name it; « Docs » (FR « Documentation ») is `/docs`, the old `/open-source` page renamed because it read as « une page de stats ».
   It is **a documentation hub people can follow** (docs-hub template): « where do I start? » by who you are
   (`lib/docs-start.ts`: build an interface → ui.krizaka.com, a Java service → java.krizaka.com, our products, contribute),
   2-3 first pages each, the Krizaka UI quick start, **one quiet line of figures** (never the hero), how it fits, then the

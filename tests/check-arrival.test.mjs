@@ -10,7 +10,7 @@ const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf
 // the page ». Root cause: the footer's links were unprefixed (/story), answered by a 307 from proxy.ts, and Next.js skips
 // its scroll-to-top for a navigation that went through a redirect. check-arrival.mjs clicks every footer link in a real
 // browser; the judgement is pure and tested here.
-const c = { vp: "desktop", from: "/en", label: "Our story", href: "/en/story" };
+const c = { vp: "desktop", from: "/en", label: "About", href: "/en/about" };
 const landed = {
   scrollY: 0,
   h1: "One studio.",
@@ -69,22 +69,23 @@ test("one footer landmark per page; two or none fail", () => {
   assert.deepEqual(footerProblems("/en/story", { contentinfo: 1, footer: 1 }), []);
   assert.match(footerProblems("/en/story", { contentinfo: 2, footer: 2 }).join("\n"), /2 contentinfo/);
   assert.match(footerProblems("/en/story", { contentinfo: 0, footer: 1 })[0], /0 contentinfo/);
-  assert.ok(PAGES.includes("/en/story") && PAGES.includes("/fr/story") && VIEWPORTS.length === 2);
+  for (const page of ["/en/about", "/fr/about", "/en/story", "/fr/story"]) assert.ok(PAGES.includes(page), page);
+  assert.equal(VIEWPORTS.length, 2);
 });
 
 test("the footer's internal links carry the locale, and its own page is aria-current", async () => {
   // Rendered: an unprefixed link would go through proxy.ts's 307.
   for (const locale of ["fr", "en"]) {
-    const internal = linksOf(await renderAt("app/components/SiteFooter.tsx", `/${locale}/story`)).filter((l) =>
+    const internal = linksOf(await renderAt("app/components/SiteFooter.tsx", `/${locale}/about`)).filter((l) =>
       l.href.startsWith("/"),
     );
     assert.deepEqual(
       internal.map((l) => l.href),
-      ["services", "story", "changelog", "contact", "privacy", "terms"].map((page) => `/${locale}/${page}`),
+      ["services", "about", "changelog", "contact", "privacy", "terms"].map((page) => `/${locale}/${page}`),
     );
     assert.deepEqual(
       internal.filter((l) => l.current === "page").map((l) => l.href),
-      [`/${locale}/story`],
+      [`/${locale}/about`],
     );
   }
   const [privacy] = linksOf(await renderAt("app/components/SiteFooter.tsx", "/fr/privacy")).filter((l) => l.current);

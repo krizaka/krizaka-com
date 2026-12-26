@@ -17,8 +17,11 @@ const stack = records("lib/stack.ts", "STACK")
   .filter((p) => p.url)
   .map(({ id, name, url }) => ({ id, name, url: url === "LAB_SITE" ? motionSite : url }));
 
-test("the bar has the site's own pages, no film, no documentation, no repository", async () => {
-  const words = { fr: ["Produits", "Services", "Contact"], en: ["Products", "Services", "Contact"] };
+test("the bar is Products, Services, About and Contact", async () => {
+  const words = {
+    fr: ["Produits", "Services", "À propos", "Contact"],
+    en: ["Products", "Services", "About", "Contact"],
+  };
   for (const locale of ["fr", "en"]) {
     const html = await renderAt("app/components/SiteBar.tsx", `/${locale}/services`);
     const [skip, brand, ...rest] = linksOf(html);
@@ -30,10 +33,15 @@ test("the bar has the site's own pages, no film, no documentation, no repository
       [
         [`/${locale}#products`, words[locale][0], undefined],
         [`/${locale}/services`, words[locale][1], "page"],
-        [`/${locale}/contact`, words[locale][2], undefined],
+        [`/${locale}/about`, words[locale][2], undefined],
+        [`/${locale}/contact`, words[locale][3], undefined],
       ],
     );
     assert.doesNotMatch(html, /films|\/docs|github\.com|\/story/, "no film, no documentation, no repository, no story");
+    const footer = await renderAt("app/components/SiteFooter.tsx", `/${locale}/about`);
+    const about = linksOf(footer).filter((l) => l.href === `/${locale}/about`);
+    assert.deepEqual(about, [{ href: `/${locale}/about`, text: words[locale][2], current: "page" }], "the footer too");
+    assert.doesNotMatch(footer, /\/story|Notre histoire|Our story/, "« Notre histoire » is gone");
     // The accessible name of the home link starts with the word it shows.
     assert.match(messages(locale).site.menu.homeAria, /^Krizaka/, locale);
   }

@@ -1,0 +1,146 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { family, org } from "@krizaka/org";
+
+import { read } from "./helpers/source.mjs";
+import { linksOf, renderAt, textOf } from "./helpers/render.mjs";
+
+const { ABOUT_SECTIONS, COMPANY_FACTS, PRODUCTS_STATE } = await import("@/lib/about");
+const { getDictionary } = await import("@/lib/i18n");
+
+// « À propos » (krizaka-internal#8103): who publishes the site, where the name comes from, what is next. A test reads the page
+// as a visitor gets it, in both languages; the titles of the board are typed here, the facts are the org's.
+const PAGE = "app/[locale]/about/page.tsx";
+const LOCALES = ["fr", "en"];
+const about = (locale) => renderAt(PAGE, `/${locale}/about`, { params: Promise.resolve({ locale }) });
+const wordsOf = (locale) => getDictionary(locale).site.about;
+const messagesOf = (locale) => JSON.parse(read(`messages/${locale}.json`)).site.about;
+const linesOf = (node) => (typeof node === "string" ? [node] : Object.values(node).flatMap(linesOf));
+const keysOf = (node, path = "") =>
+  typeof node === "string" ? [path] : Object.entries(node).flatMap(([key, value]) => keysOf(value, `${path}.${key}`));
+
+/** The page cut at its headings: the first screen, then one piece per section title. */
+const partsOf = (html) => html.split(/(?=<h[12]\b)/).slice(1);
+const headingOf = (part) => textOf(part.split(/<\/h[12]>/, 1)[0]);
+const partOf = (html, title) => partsOf(html).find((part) => headingOf(part) === title);
+/** The pairs of a `DescriptionList`, as a reader hears them. */
+const pairsOf = (part) =>
+  Object.fromEntries(
+    part
+      .split("<dt")
+      .slice(1)
+      .map((piece) => {
+        const [term, details] = piece.split("</dt>");
+        return [textOf(`<dt${term}`), textOf(details.split("</dd>", 1)[0])];
+      }),
+  );
+
+test("the page has its seven sections in the order of the board", async () => {
+  assert.deepEqual([...ABOUT_SECTIONS], ["hero", "company", "question", "name", "work", "next", "closing"]);
+  const titles = {
+    fr: [
+      "À propos de Krizaka.",
+      "L’entreprise.",
+      "Tout est parti d’une question.",
+      "D’où vient le nom.",
+      "Nous travaillons avec des agents.",
+      "La suite.",
+      "Dites-nous ce que vous voulez construire.",
+    ],
+    en: [
+      "About Krizaka.",
+      "The company.",
+      "We started from one question.",
+      "Where the name comes from.",
+      "We work with agents.",
+      "What comes next.",
+      "Tell us what you want to build.",
+    ],
+  };
+  for (const locale of LOCALES) assert.deepEqual(partsOf(await about(locale)).map(headingOf), titles[locale], locale);
+});
+
+test("the company's facts come from the org", async () => {
+  assert.deepEqual(COMPANY_FACTS, {
+    legalName: org.company.legalName,
+    neq: org.company.neq,
+    place: `${org.company.city} (${org.company.region})`,
+  });
+  for (const locale of LOCALES) {
+    const { company } = wordsOf(locale);
+    const pairs = pairsOf(partOf(await about(locale), company.title));
+    for (const [fact, value] of Object.entries(COMPANY_FACTS))
+      assert.equal(pairs[company[fact]], value, `${locale}: ${fact}`);
+    const typed = JSON.stringify(messagesOf(locale));
+    for (const value of [org.company.legalName, org.company.neq, org.company.city])
+      assert.ok(!typed.includes(value), `${locale}: « ${value} » is typed in a message`);
+  }
+  assert.ok(!read("lib/about.ts").includes(org.company.neq));
+});
+
+test("the state of the products is the org's", async () => {
+  assert.ok(org.products.length > 0);
+  for (const product of org.products) assert.equal(product.status, PRODUCTS_STATE, `${product.name} moved on`);
+  for (const locale of LOCALES) {
+    const { site } = getDictionary(locale);
+    const pairs = pairsOf(partOf(await about(locale), site.about.company.title));
+    assert.equal(
+      pairs[site.about.company.state],
+      site.home.state.join(" "),
+      `${locale}: the two sentences of the home`,
+    );
+  }
+});
+
+test("the page says no person's name, in both languages", async () => {
+  assert.deepEqual(keysOf(messagesOf("en")), keysOf(messagesOf("fr")), "the same lines in both languages");
+  for (const locale of LOCALES) {
+    for (const line of linesOf(messagesOf(locale))) assert.ok(line.trim(), locale);
+    const said = textOf(await about(locale));
+    assert.doesNotMatch(said, /\b(?:Oussama|Abid)\b/i, locale);
+    assert.doesNotMatch(said, /[—–!]/, `${locale}: a long dash or an exclamation`);
+    assert.doesNotMatch(said, /\{\w+\}/, `${locale}: every placeholder is filled`);
+  }
+});
+
+test("the Arabic word says its language and its direction", async () => {
+  for (const locale of LOCALES) {
+    const html = await about(locale);
+    assert.equal(html.match(/كراسة/g)?.length, 1, `${locale}: once, in its sentence`);
+    assert.match(html, /korassa, <span lang="ar" dir="rtl">كراسة<\/span>,/, locale);
+    assert.doesNotMatch(html, /&lt;b&gt;/, `${locale}: no mark-up is read aloud`);
+  }
+});
+
+test("the links follow the reader's language", async () => {
+  const siteOf = (id) => family.find((member) => member.id === id).urls.site;
+  for (const locale of LOCALES) {
+    const { site } = getDictionary(locale);
+    const { company, work, blog } = site.about;
+    assert.deepEqual(
+      linksOf(await about(locale)).map(({ href, text }) => [href, text]),
+      [
+        [`/${locale}/privacy`, company.lawLink],
+        [siteOf("agents"), work.link],
+        [`${siteOf("blog")}/${locale}`, blog.link],
+        [`/${locale}/contact?source=about`, site.home.hero.action],
+      ],
+      locale,
+    );
+  }
+});
+
+test("the page is in the sitemap and in llms.txt", async () => {
+  const { default: sitemap } = await import("@/app/sitemap");
+  const urls = sitemap().map((entry) => entry.url);
+  for (const locale of LOCALES)
+    assert.equal(urls.filter((url) => url === `https://www.krizaka.com/${locale}/about`).length, 1, locale);
+  const { LLMS_TEMPLATES } = await import("@/lib/llms-sections");
+  assert.match(LLMS_TEMPLATES["llms.txt"], /- About .*: \{\{SITE_URL\}\}\/en\/about$/m);
+});
+
+test("the page is static and draws no figure", async () => {
+  assert.doesNotMatch(read(PAGE), /"use client"|useEffect|setInterval/);
+  for (const locale of LOCALES)
+    assert.doesNotMatch(await about(locale), /<(?:img|figure|video|audio|canvas|script|iframe)\b/, locale);
+});

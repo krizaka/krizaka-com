@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs",
     ...BUILDING_BLOCKS.filter((b) => b.forum === "ui").map((b) => `/open-source/${b.id}`),
     "/services",
+    "/about",
     "/story",
     "/changelog",
     "/contact",

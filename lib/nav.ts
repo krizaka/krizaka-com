@@ -6,7 +6,7 @@ export type { ProductStatus } from "./products.ts";
 
 /** The words of a link are messages: site.nav.company.<id>.label. */
 export interface NavLink {
-  id: "products" | "services" | "contact";
+  id: "products" | "services" | "about" | "contact";
   href: string;
 }
 
@@ -14,10 +14,11 @@ export const NAV_BAR_LINKS: readonly NavLink[] = [
   // The products are a section of the home, no page of their own (/products answers 308 there, lib/product-redirects.ts).
   { id: "products", href: "/#products" },
   { id: "services", href: "/services" },
+  { id: "about", href: "/about" },
   { id: "contact", href: "/contact" },
 ];
 
-/** An internal href with the locale in front (`/story` → `/fr/story`, `/#products` → `/fr#products`); an absolute address unchanged. */
+/** An internal href with the locale in front (`/about` → `/fr/about`, `/#products` → `/fr#products`); an absolute address unchanged. */
 export function localized(href: string, locale: string): string {
   if (/^[a-z][a-z0-9+.-]*:/i.test(href)) {
     return href;

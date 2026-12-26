@@ -12,6 +12,8 @@ export const VIEWPORTS = [
 export const PAGES = [
   "/en",
   "/fr",
+  "/en/about",
+  "/fr/about",
   "/en/story",
   "/fr/story",
   "/en/docs",

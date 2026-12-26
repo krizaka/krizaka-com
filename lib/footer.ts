@@ -3,7 +3,7 @@
 
 export const FOOTER_LINKS = [
   { id: "services", href: "/services" },
-  { id: "story", href: "/story" },
+  { id: "about", href: "/about" },
   { id: "changelog", href: "/changelog" },
   { id: "contact", href: "/contact" },
 ] as const;

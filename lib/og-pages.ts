@@ -22,6 +22,11 @@ const PAGES = {
     title: site.services.title,
     path: "/services",
   }),
+  about: ({ site }: TranslationDictionary): Words => ({
+    section: site.about.eyebrow,
+    title: site.about.title,
+    path: "/about",
+  }),
   story: ({ site }: TranslationDictionary): Words => ({
     section: site.story.intro.eyebrow,
     title: site.story.intro.title,

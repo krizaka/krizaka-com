@@ -60,8 +60,8 @@ test("the check finds the bar the site draws", async () => {
   assert.match(html, new RegExp(`<header[^>]*class="[^"]*\\b${selector}\\b`));
 });
 
-test("the pages of the report (docs, services) are in the measured set", () => {
-  for (const p of ["/en/docs", "/fr/docs", "/en/services", "/fr/services"]) {
+test("the pages of the report (docs, services) and « À propos » are in the measured set", () => {
+  for (const p of ["/en/docs", "/fr/docs", "/en/services", "/fr/services", "/en/about", "/fr/about"]) {
     assert.ok(PATHS.includes(p), p);
   }
 });

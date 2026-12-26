@@ -18,6 +18,8 @@ export const PATHS = [
   "/fr/docs",
   "/en/services",
   "/fr/services",
+  "/en/about",
+  "/fr/about",
   "/en/story",
   "/en/contact",
   ...["en", "fr"].flatMap((locale) => FILM_IDS.map((id) => `/${locale}/films/${id}`)),

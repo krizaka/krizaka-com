@@ -27,6 +27,7 @@ export const PAGE_TEMPLATES = {
   "/docs": "docs-hub",
   "/open-source/[block]": "longform",
   "/services": "longform",
+  "/about": "longform",
   "/changelog": "changelog",
   "/contact": "contact",
   "/privacy": "legal",
