@@ -471,7 +471,6 @@
       "contact": "Contact"
     },
     "legal": {
-      "back": "Back to home",
       "updated": "Last updated: November 5, 2026",
       "toc": "On this page",
       "privacy": {
@@ -1084,8 +1083,7 @@
     },
     "changelog": {
       "metaTitle": "Changelog: what shipped at Krizaka",
-      "metaDescription": "What changed, version by version: Krizaka UI, Krizaka Java and the products: new, fixed, security and breaking, with the pull request behind each line.",
-      "back": "Home",
+      "metaDescription": "What changed, version by version, in Krizaka UI, Krizaka Java and our products: new, fixed, security and breaking changes.",
       "eyebrow": "Changelog",
       "title": "What shipped",
       "lead": "The highlights of every Krizaka release, newest first, read from the releases themselves, not written for the page.",

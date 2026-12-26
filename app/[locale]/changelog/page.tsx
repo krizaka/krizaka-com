@@ -8,6 +8,7 @@ import { FILTER_IDS } from "@/lib/changelog-filter";
 import { PLATFORM, RELEASES } from "@/lib/changelog-data";
 import { GITHUB_ORG_URL } from "@/lib/site";
 import ChangelogView from "@/app/components/ChangelogView";
+import { ended } from "@/app/components/ReadingPage";
 import "./changelog.css";
 
 interface Props {
@@ -72,11 +73,9 @@ export default async function ChangelogRoute({ params }: Readonly<Props>) {
   }));
 
   return (
-    <main style={{ background: "var(--kz-surface-0)", minHeight: "100dvh" }}>
+    <main className="kz-site-main">
       <ChangelogView
-        back={{ href: "/", label: c.back }}
-        eyebrow={c.eyebrow}
-        title={c.title}
+        title={ended(c.title)}
         lead={
           <>
             {c.lead}

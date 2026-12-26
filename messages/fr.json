@@ -471,7 +471,6 @@
       "contact": "Contact"
     },
     "legal": {
-      "back": "Retour à l'accueil",
       "updated": "Dernière mise à jour : 5 novembre 2026",
       "toc": "Sur cette page",
       "privacy": {
@@ -1084,8 +1083,7 @@
     },
     "changelog": {
       "metaTitle": "Journal des changements : ce que Krizaka a livré",
-      "metaDescription": "Ce qui a changé, version par version : Krizaka UI, Krizaka Java et les produits : nouveautés, corrections, sécurité et ruptures, avec la pull request derrière chaque ligne.",
-      "back": "Accueil",
+      "metaDescription": "Ce qui a changé, version par version, dans Krizaka UI, Krizaka Java et nos produits : nouveautés, corrections, sécurité et ruptures.",
       "eyebrow": "Journal des changements",
       "title": "Ce qui a été livré",
       "lead": "L'essentiel de chaque version de Krizaka, la plus récente d'abord, lu dans les versions elles-mêmes, pas écrit pour la page.",

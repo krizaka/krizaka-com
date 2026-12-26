@@ -96,6 +96,18 @@ export const ownPrs = <T extends { pr?: { number: number; url: string } }>(chang
     c.pr ? { ...c, pr: { ...c.pr, url: `https://github.com/krizaka/${repo}/pull/${c.pr.number}` } } : c,
   );
 
+/** The products whose repository a page may link: the libraries. Our products' code is linked from no page (krizaka-internal#8107). */
+const LINKED_PRODUCTS: ReadonlySet<string> = new Set(["ui", "java"]);
+const withoutPrs = (changes: readonly ChangeItem[]): ChangeItem[] => changes.map(({ tag, text }) => ({ tag, text }));
+
+/** A release as the site shows it: a library's keeps its page and its pull requests, a product's names no address. */
+export function publicLinks(release: Release): Release {
+  if (LINKED_PRODUCTS.has(release.product)) {
+    return release;
+  }
+  return { ...release, url: undefined, changes: withoutPrs(release.changes), fr: release.fr && withoutPrs(release.fr) };
+}
+
 const URL_END = new Set([")", "]", ">", '"', "'", "`"]);
 
 /** The length of the address at the start of `rest`: up to the first space, closing bracket or quote. */

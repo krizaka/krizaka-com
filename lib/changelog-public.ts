@@ -39,6 +39,10 @@ const shown = (c: Pick<ChangeItem, "tag" | "text">, rule: PublicRule, servable: 
 const visible = (changes: readonly ChangeItem[], rule: PublicRule, servable: Servable) =>
   changes.filter((c) => shown(c, rule, servable));
 
+/** The trailer a release reads when the note of a pull request is left empty: `Release-note-fr:`, `Chain: <id>`. Never a line. */
+const TRAILER = /^(?:Release-note(?:-fr)?|Chain):/;
+const written = (changes: readonly ChangeItem[]) => changes.filter(({ text }) => !TRAILER.test(text));
+
 /** A release with its internal lines (and the lines it could not serve) out, or null when none is left. The French lines
  *  follow the English ones when the release wrote both in parallel (same count); otherwise each French line is judged on
  *  its own. A French line the page could not serve is dropped in both cases. */
@@ -47,19 +51,18 @@ export function publicRelease<R extends Pick<Release, "changes" | "fr">>(
   rule: PublicRule,
   servable: Servable = anyLine,
 ): R | null {
-  const keep = release.changes.map((c) => shown(c, rule, servable));
-  const changes = release.changes.filter((_, i) => keep[i]);
+  const english = written(release.changes);
+  const keep = english.map((c) => shown(c, rule, servable));
+  const changes = english.filter((_, i) => keep[i]);
   if (changes.length === 0) {
     return null;
   }
-  const fr = release.fr;
-  if (!fr) {
-    return { ...release, changes };
+  const fr = written(release.fr ?? []);
+  if (fr.length === 0) {
+    return { ...release, changes, fr: undefined };
   }
   const french =
-    fr.length === release.changes.length
-      ? fr.filter((c, i) => keep[i] && servable(c.text))
-      : visible(fr, rule, servable);
+    fr.length === english.length ? fr.filter((c, i) => keep[i] && servable(c.text)) : visible(fr, rule, servable);
   return { ...release, changes, fr: french };
 }
 

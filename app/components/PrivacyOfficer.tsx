@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@krizaka/ui/button";
 import { useI18n } from "./I18nProvider";
+import { INLINE_LINK } from "./PageParts";
 import { useContactHref } from "./useContactHref";
 import { privacyOfficerAddress } from "@/lib/privacy-officer";
 
@@ -23,14 +24,18 @@ export default function PrivacyOfficer() {
     }
   }, [address]);
 
-  const form = <Link href={formHref}>{words.form}</Link>;
+  const form = (
+    <Link href={formHref} className={INLINE_LINK}>
+      {words.form}
+    </Link>
+  );
 
   return (
     <p>
       {address ? (
         <>
           <span>{words.revealed} : </span>
-          <a ref={linkRef} href={`mailto:${address}`}>
+          <a ref={linkRef} href={`mailto:${address}`} className={INLINE_LINK}>
             {address}
           </a>
         </>
