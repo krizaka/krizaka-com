@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { read } from "./helpers/source.mjs";
-import { linksOf, renderAt, textOf } from "./helpers/render.mjs";
+import { linksOf, renderAt, textOf, withoutScripts } from "./helpers/render.mjs";
 
 const { OFFERS, QUESTIONS, PROOF, SERVICES_SECTIONS } = await import("@/lib/services-page");
 const { CONTACT_KINDS, presetForSource, validateContact } = await import("@/lib/contact");
@@ -17,9 +17,8 @@ const LOCALES = ["fr", "en"];
 const services = (locale) => renderAt(PAGE, `/${locale}/services`, { params: Promise.resolve({ locale }) });
 const wordsOf = (locale) => getDictionary(locale).site.services;
 const messagesOf = (locale) => JSON.parse(read(`messages/${locale}.json`)).site.services;
-const mainOf = (html) => html.replace(/<script\b[\s\S]*?<\/script>/g, "");
 const partsOf = (html) =>
-  mainOf(html)
+  withoutScripts(html)
     .split(/(?=<h[12]\b)/)
     .slice(1);
 const headingOf = (part) => textOf(part.split(/<\/h[12]>/, 1)[0]);
@@ -111,7 +110,7 @@ test("no line describes a product's hosting", async () => {
 test("the page counts nothing", async () => {
   for (const locale of LOCALES) {
     // The licence « Apache-2.0 » is a name, not a count.
-    assert.doesNotMatch(textOf(mainOf(await services(locale))).replaceAll("Apache-2.0", ""), /\d/, locale);
+    assert.doesNotMatch(textOf(withoutScripts(await services(locale))).replaceAll("Apache-2.0", ""), /\d/, locale);
     assert.doesNotMatch(JSON.stringify(messagesOf(locale)), /\d/, `${locale}: no figure in a message`);
   }
   assert.doesNotMatch(read(PAGE), /registry-versions|org-stats|figure-floor/, "no count is read at build");

@@ -78,7 +78,7 @@ test("no line promises a delay or sends a failed message elsewhere", async () =>
 test("public questions go to the four libraries only", async () => {
   assert.equal(LIBRARIES.length, 4);
   for (const locale of LOCALES) {
-    const links = linksOf(await contact(locale)).filter((link) => link.href.includes("github.com"));
+    const links = linksOf(await contact(locale)).filter(({ href }) => URL.parse(href)?.hostname === "github.com");
     assert.deepEqual(
       links.map((link) => link.href),
       LIBRARIES.map((library) => `${library.urls.repo}/issues`),

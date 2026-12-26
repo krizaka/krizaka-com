@@ -10,6 +10,6 @@ export const OFFERS = ["modules", "maintenance"] as const;
 export const QUESTIONS = ["scope", "code", "stack", "start"] as const;
 
 /** The libraries a company's module is built with. */
-const BUILT_WITH: readonly string[] = ["ui", "java", "ts"];
+const BUILT_WITH: ReadonlySet<string> = new Set(["ui", "java", "ts"]);
 /** What the offer stands on: those libraries, then the blog. No product, and no repository. */
-export const PROOF = [...LIBRARIES.filter((member) => BUILT_WITH.includes(member.id)), ...(BLOG ? [BLOG] : [])];
+export const PROOF = [...LIBRARIES.filter((member) => BUILT_WITH.has(member.id)), ...(BLOG ? [BLOG] : [])];

@@ -79,6 +79,13 @@ export async function renderAt(file, address, props = {}) {
 /** What follows `end` in a piece of HTML; the whole piece without it. */
 const after = (piece, end) => (piece.includes(end) ? piece.slice(piece.indexOf(end) + end.length) : piece);
 
+/** An HTML fragment without its scripts: what a reader sees. */
+export const withoutScripts = (html) =>
+  html
+    .split("<script")
+    .map((piece) => after(piece, "</script>"))
+    .join("");
+
 /** The words of an HTML fragment, without its drawings. */
 export const textOf = (html) => {
   const words = html.split("<svg").map((piece) => after(piece, "</svg>"));
