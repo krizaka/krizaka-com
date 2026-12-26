@@ -7985,6 +7985,15 @@
       ]
     },
     {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/gallery/lamp.b436e183ba.jpg",
+      "owner": "sovkora",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "TO VALIDATE: no source of krizaka.com names it"
+      ]
+    },
+    {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/gallery/mini-bagels.ec4b9988eb.webp",
       "owner": "sovkora",
       "origin": "test",
@@ -8880,6 +8889,24 @@
       "owner": "sovkora",
       "origin": "test",
       "kind": "video",
+      "pages": [
+        "TO VALIDATE: no source of krizaka.com names it"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/mobile/studio-result-dark.a79ac7f310.jpg",
+      "owner": "sovkora",
+      "origin": "test",
+      "kind": "image",
+      "pages": [
+        "TO VALIDATE: no source of krizaka.com names it"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/mobile/studio-result-light.e3f12a23bc.jpg",
+      "owner": "sovkora",
+      "origin": "test",
+      "kind": "image",
       "pages": [
         "TO VALIDATE: no source of krizaka.com names it"
       ]
