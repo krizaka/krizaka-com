@@ -50,7 +50,7 @@ test("no typed repository count in the source or the messages: counts are read a
   }
 });
 
-test("the docs hub and /services say one repository count: the organisation's public count, read at build", () => {
+test("the docs hub says one repository count: the organisation's public count, read at build", () => {
   for (const l of ["en", "fr"]) {
     const m = JSON.parse(read(`messages/${l}.json`));
     assert.match(m.site.openSource.hub.stats, /public|publics/i, `${l}: hub stats counts public repositories`);
@@ -80,22 +80,19 @@ test("no Maven Central count, no « every repository » licence claim (founder, 
       for (const [re, what] of bad) assert.doesNotMatch(line, re, `${f}:${i + 1} shows ${what}`);
 });
 
-test("public figures and the downloads total are « more than N », read at build, rounded down, never typed, in two groups", async () => {
+test("public figures are « more than N », read at build, rounded down, never typed", async () => {
   const { floorFigure } = await import("../lib/figure-floor.ts");
   for (const real of [36, 47, 40, 7, 100, 999, 170578])
     assert.ok(floorFigure(real) < real, `${real}: never rounded up`);
   for (const l of ["en", "fr"]) {
     const m = JSON.parse(read(`messages/${l}.json`));
     assert.match(m.site.openSource.hub.stats, /^(?:more than|plus de)/, `${l}: hub stats say « more than »`);
-    const p = m.site.services.proof;
-    assert.ok(p.more && p.groups.published && p.groups.used, `${l}: « more than » and the two group labels`);
     assert.doesNotMatch(
       JSON.stringify(m),
       /\b1[0-9]{2}[  ,]?[0-9]{3}\b.{0,40}(?:downloads|téléchargements)/i,
       `${l}: no typed downloads figure`,
     );
   }
-  assert.match(read("app/[locale]/services/page.tsx"), /floorFigure\(npmWeeklyDownloads\(\) \?\? 0\)/);
 });
 
 /* krizaka-internal#2807: every page's social preview said « seven products built on them — all open source » and llms.txt

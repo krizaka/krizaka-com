@@ -1200,103 +1200,51 @@
     },
     "services": {
       "eyebrow": "Krizaka Entreprise",
+      "metaTitle": "Krizaka Entreprise : modules sur mesure et maintenance",
       "title": "Le logiciel de votre entreprise, bâti sur ce qui tourne déjà.",
-      "lead": "Des modules sur mesure, une IA souveraine adoptée à vos conditions, et la maintenance qui garde le tout en marche. Construits par l'équipe qui bâtit nos produits, sur les mêmes briques ouvertes.",
-      "cta": "Parlez-nous de votre projet",
-      "facts": {
-        "repo": "Le code dans un dépôt que vous lisez",
-        "place": "Équipe à Montréal"
-      },
-      "offersLabel": "Les trois volets de Krizaka Entreprise",
+      "lead": "Des modules sur mesure, et la maintenance qui garde le tout en marche.",
+      "offersTitle": "Les deux volets de Krizaka Entreprise.",
+      "offersLabel": "Les deux volets de Krizaka Entreprise",
       "offers": {
         "modules": {
           "name": "Modules sur mesure",
-          "unit": "Sur nos briques ouvertes",
+          "hook": "Un logiciel bâti pour votre cas, sur nos briques ouvertes.",
           "features": [
             "Un module conçu pour votre cas, sur Krizaka UI et Krizaka Java",
             "Des tests à chaque changement, dans un dépôt que vous suivez",
             "Une documentation lisible par votre équipe"
-          ],
-          "hook": "Un logiciel bâti pour votre cas, sur nos briques ouvertes."
-        },
-        "ai": {
-          "name": "Adopter une IA souveraine",
-          "unit": "Sovkora, chez vous ou au Canada",
-          "features": [
-            "Sovkora installé sur vos serveurs ou hébergé au Canada",
-            "Les modèles que vous choisissez, sans dépendre d'un seul fournisseur",
-            "Chaque exécution tracée et relisible"
-          ],
-          "hook": "Une IA qui tourne où vous le décidez, chaque exécution relisible."
+          ]
         },
         "maintenance": {
           "name": "Maintenance et soutien",
-          "unit": "Après la mise en production",
+          "hook": "L'équipe qui l'a bâti le garde en marche.",
           "features": [
             "Mises à jour des dépendances et correctifs de sécurité",
             "Réponses de l'équipe qui a construit le module",
             "Un contrat écrit : ce qui est couvert, et ce qui ne l'est pas"
-          ],
-          "hook": "L'équipe qui l'a bâti le garde en marche."
+          ]
         }
       },
+      "coverLabel": "Ce que cela couvre",
       "proof": {
-        "groups": {
-          "published": "Ce que nous publions",
-          "used": "Ce qui est utilisé"
-        },
-        "more": "plus de",
-        "eyebrow": "Sur quoi cela repose",
-        "title": "De vrais ouvrages, publics et mesurés.",
-        "lead": "Tout ce qui suit est public et lu au moment de la publication du site. Nos produits sont en développement, et ils sont indiqués comme tels.",
-        "figuresLabel": "Ce que nous publions, en chiffres",
-        "figures": {
-          "npm": "paquets npm publiés",
-          "downloads": "téléchargements npm par semaine",
-          "repositories": "dépôts publics"
-        },
-        "cta": "Ouvrir"
+        "title": "Sur quoi cela repose.",
+        "lead": "Tout ce qui suit est public. Nos produits sont en développement, et ils sont indiqués comme tels.",
+        "label": "Sur quoi cela repose"
       },
-      "proofCards": {
-        "ui": {
-          "title": "Krizaka UI",
-          "line": "Le système de design sous chaque produit Krizaka, sur npm, documenté sur son propre site."
-        },
-        "java": {
-          "title": "Krizaka Java",
-          "line": "Des briques Spring Boot sur GitHub Packages, versionnées ensemble."
-        },
-        "motion": {
-          "title": "Krizaka Lab",
-          "line": "Notre laboratoire de mouvement : des essais joués sur son propre site, en développement."
-        },
-        "ts": {
-          "title": "Krizaka TypeScript",
-          "line": "Des briques TypeScript pour le serveur, sur npm, chaque paquet documenté sur son site."
-        },
-        "sovkora": {
-          "title": "Sovkora",
-          "line": "Le moteur d'IA derrière nos produits, avec son code source sur GitHub."
-        },
-        "blog": {
-          "title": "Le blogue",
-          "line": "Comment nous construisons, en mots simples."
-        }
+      "blog": {
+        "title": "Le blogue",
+        "line": "Comment nous construisons, en mots simples."
       },
       "faq": {
-        "title": "Questions fréquentes",
+        "title": "Questions fréquentes.",
         "items": {
           "scope": {
             "q": "Comment un projet est-il cadré ?",
-            "a": "On en parle ensemble. Dites-nous ce que vous voulez bâtir ou adopter ; nous cadrons le périmètre avec vous avant de commencer, et rien ne commence sans votre accord."
+            "a": "On en parle ensemble. Dites-nous ce que vous voulez bâtir ; nous cadrons le périmètre avec vous avant de commencer, et rien ne commence sans votre accord."
           },
           "code": {
             "q": "À qui appartient le code ?",
             "a": "Le code écrit pour vous est livré dans un dépôt que vous contrôlez. Les briques ouvertes sur lesquelles il repose restent sous leur licence {license}."
-          },
-          "data": {
-            "q": "Où vont nos données avec l'IA ?",
-            "a": "Là où vous le décidez : sur vos serveurs ou chez un hébergeur au Canada. Sovkora trace chaque exécution pour que vous puissiez la relire."
           },
           "stack": {
             "q": "Faut-il déjà utiliser vos produits ?",
@@ -1304,13 +1252,10 @@
           },
           "start": {
             "q": "Comment commencer ?",
-            "a": "Écrivez-nous en quelques lignes ce que vous voulez construire ou adopter. Nous répondons sous deux jours ouvrables."
+            "a": "Écrivez-nous en quelques lignes ce que vous voulez construire."
           }
         }
-      },
-      "contactTitle": "Dites-nous ce que vous voulez construire ou adopter.",
-      "contactBody": "Un message suffit pour commencer. Nous répondons sous deux jours ouvrables.",
-      "coverLabel": "Ce que cela couvre"
+      }
     }
   }
 }

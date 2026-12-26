@@ -46,7 +46,7 @@ export default async function NotFound() {
         lead={t.text}
       >
         <nav aria-label={t.label}>
-          <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-0 p-0">
+          <ul className="m-0 flex list-[''] flex-wrap gap-x-6 gap-y-0 p-0">
             {ways.map((way) => (
               <li key={way.href}>
                 <Link href={localized(way.href, locale)} className={TEXT_LINK}>

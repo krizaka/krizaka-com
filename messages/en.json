@@ -1200,103 +1200,51 @@
     },
     "services": {
       "eyebrow": "Krizaka Entreprise",
+      "metaTitle": "Krizaka Entreprise: custom modules and maintenance",
       "title": "Your company's software, built on what already runs.",
-      "lead": "Custom modules, a sovereign AI adopted on your terms, and the maintenance that keeps it all running. Built by the team that builds our products, on the same open building blocks.",
-      "cta": "Tell us about your project",
-      "facts": {
-        "repo": "The code in a repository you can read",
-        "place": "Team in Montréal"
-      },
-      "offersLabel": "The three parts of Krizaka Entreprise",
+      "lead": "Custom modules, and the maintenance that keeps it all running.",
+      "offersTitle": "The two parts of Krizaka Entreprise.",
+      "offersLabel": "The two parts of Krizaka Entreprise",
       "offers": {
         "modules": {
           "name": "Custom modules",
-          "unit": "On our open building blocks",
+          "hook": "Software built for your case, on our open blocks.",
           "features": [
             "A module designed for your case, on Krizaka UI and Krizaka Java",
             "Tests with every change, in a repository you follow",
             "Documentation your team can read"
-          ],
-          "hook": "Software built for your case, on our open blocks."
-        },
-        "ai": {
-          "name": "Adopt a sovereign AI",
-          "unit": "Sovkora, on your servers or in Canada",
-          "features": [
-            "Sovkora installed on your servers or hosted in Canada",
-            "The models you choose, without depending on one vendor",
-            "Every run traced and reviewable"
-          ],
-          "hook": "An AI that runs where you decide, every run traceable."
+          ]
         },
         "maintenance": {
           "name": "Maintenance and support",
-          "unit": "Once in production",
+          "hook": "The team that built it keeps it running.",
           "features": [
             "Dependency updates and security fixes",
             "Answers from the team that built the module",
             "A written contract: what is covered, and what is not"
-          ],
-          "hook": "The team that built it keeps it running."
+          ]
         }
       },
+      "coverLabel": "What it covers",
       "proof": {
-        "groups": {
-          "published": "What we publish",
-          "used": "What gets used"
-        },
-        "more": "more than",
-        "eyebrow": "What it stands on",
-        "title": "Real work, public and measured.",
-        "lead": "Everything below is public and read when the site is published. Our products are in development, and they say so.",
-        "figuresLabel": "What we publish, in figures",
-        "figures": {
-          "npm": "npm packages published",
-          "downloads": "npm downloads a week",
-          "repositories": "public repositories"
-        },
-        "cta": "Open"
+        "title": "What it stands on.",
+        "lead": "Everything below is public. Our products are in development, and they say so.",
+        "label": "What it stands on"
       },
-      "proofCards": {
-        "ui": {
-          "title": "Krizaka UI",
-          "line": "The design system under every Krizaka product, on npm, documented on its own site."
-        },
-        "java": {
-          "title": "Krizaka Java",
-          "line": "Spring Boot building blocks on GitHub Packages, versioned together."
-        },
-        "motion": {
-          "title": "Krizaka Lab",
-          "line": "Our motion lab: experiments played on its own site, in development."
-        },
-        "ts": {
-          "title": "Krizaka TypeScript",
-          "line": "Backend building blocks on npm, each package documented on its own site."
-        },
-        "sovkora": {
-          "title": "Sovkora",
-          "line": "The AI engine behind our products, with its source code on GitHub."
-        },
-        "blog": {
-          "title": "The blog",
-          "line": "How we build, in plain words."
-        }
+      "blog": {
+        "title": "The blog",
+        "line": "How we build, in plain words."
       },
       "faq": {
-        "title": "Frequent questions",
+        "title": "Frequently asked questions.",
         "items": {
           "scope": {
             "q": "How is a project framed?",
-            "a": "We talk it through together. Tell us what you want to build or adopt; we frame the scope with you before anything starts, and nothing starts without your agreement."
+            "a": "We talk it through together. Tell us what you want to build; we frame the scope with you before anything starts, and nothing starts without your agreement."
           },
           "code": {
             "q": "Who owns the code?",
             "a": "The code written for you is delivered in a repository you control. The open building blocks it stands on stay under their {license} licence."
-          },
-          "data": {
-            "q": "Where does our data go with the AI?",
-            "a": "Where you decide: on your servers or with a host in Canada. Sovkora traces every run so you can review it."
           },
           "stack": {
             "q": "Do we need to use your products already?",
@@ -1304,13 +1252,10 @@
           },
           "start": {
             "q": "How do we start?",
-            "a": "Write us a few lines about what you want to build or adopt. We answer within two business days."
+            "a": "Write us a few lines about what you want to build."
           }
         }
-      },
-      "contactTitle": "Tell us what you want to build or adopt.",
-      "contactBody": "One message is enough to start. We answer within two business days.",
-      "coverLabel": "What it covers"
+      }
     }
   }
 }

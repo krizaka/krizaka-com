@@ -22,8 +22,10 @@ export const MARKED = family.filter(hasMark);
 export const PRODUCTS = MARKED.filter((member) => member.group === "products");
 /** The four public libraries. Krizaka Lab is open source too, but it holds experiments, not a library: it is not listed. */
 export const LIBRARIES = family.filter((member) => member.kind === Kind.Library);
+/** Where the company's long story is told, chapter by chapter. Its address in a language is `BLOG_HOME` (lib/site.ts). */
+export const BLOG = family.find((member) => member.kind === Kind.Blog);
 /** The sites that wear the Krizaka mark: the blog, then the libraries. */
-export const UNDER_THE_KRIZAKA_MARK = [...family.filter((member) => member.kind === Kind.Blog), ...LIBRARIES];
+export const UNDER_THE_KRIZAKA_MARK = [...(BLOG ? [BLOG] : []), ...LIBRARIES];
 
 /** A member's name; the blog's is a common noun, « Blogue » in French: the library's label, the org does not translate it yet. */
 export const nameOf = (member: Member, locale: Locale): string =>
