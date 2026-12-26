@@ -1,6 +1,6 @@
 /* The stack Krizaka open-sources — the pieces every product is built on, each on its own site, built from its own
-   repository (ui.krizaka.com, lab.krizaka.com, java.krizaka.com, ts.krizaka.com). ONE list, read by the documentation hub and
-   llms.txt. Structure only: the words are messages, and the versions and counts shown beside them are read at build (lib/registry-versions.ts), never typed here. */
+   repository (ui.krizaka.com, lab.krizaka.com, java.krizaka.com, ts.krizaka.com). ONE list, read by llms.txt.
+   Structure only: the words are in content/llms-about.json. */
 
 import { GITHUB_ORG_URL, KRIZAKA_UI_REPO_URL } from "./site.ts";
 

@@ -7,17 +7,7 @@ import { pageCases } from "./site-pages.mjs";
 export const WIDTHS = [360, 390, 768, 1024, 1440];
 export const THEMES = ["dark", "light"];
 /** The pages that carry the site's richest blocks. */
-export const PATHS = [
-  "/en",
-  "/fr",
-  "/en/docs",
-  "/fr/docs",
-  "/en/services",
-  "/fr/services",
-  "/en/about",
-  "/fr/about",
-  "/en/contact",
-];
+export const PATHS = ["/en", "/fr", "/en/services", "/fr/services", "/en/about", "/fr/about", "/en/contact"];
 
 /** Every page × width × theme to load. */
 export const cases = (paths = PATHS, widths = WIDTHS, themes = THEMES) => pageCases(paths, widths, themes);

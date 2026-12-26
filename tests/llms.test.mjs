@@ -2,7 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { LLMS_TEMPLATES, productLines, renderLlmsText, stackLines } from "../lib/llms-sections.ts";
+import { summary } from "../lib/npm-catalogue.ts";
+import { isOperatedPackage } from "../lib/package-catalogue.ts";
 import { PRODUCTS } from "../lib/products.ts";
+import retiredIds from "../lib/retired-product-ids.json" with { type: "json" };
 import { STACK } from "../lib/stack.ts";
 
 /* llms.txt and llms-full.txt said « ships seven products », Folioviv « in development » once it was paused, and pointed to
@@ -93,4 +96,30 @@ test("lists every product of the home", () => {
     for (const name of [...PRODUCTS.map((p) => p.name), "Krizaka Agents", "Krizaka Rust", "Krizaka Lab"])
       assert.ok(text.includes(`- ${name}`), `${f}: ${name}`);
   }
+});
+
+test("a description is summarised to its first clause, in whole words", () => {
+  assert.equal(
+    summary("The Krizaka front-end platform's components: the primitives (button, card)"),
+    "The Krizaka front-end platform's components",
+  );
+  assert.equal(summary("Mobile push without an SDK: the Expo Push Service relays"), "Mobile push without an SDK");
+  assert.equal(summary("Sovkora shared contracts: TypeScript types."), "Sovkora shared contracts");
+  assert.equal(summary("v1.2 of the thing"), "v1.2 of the thing");
+});
+
+// A package published before the renames still names its repository by the retired id: the same product.
+test("llms.txt lists the open-source packages: an operated product's own packages are left out", () => {
+  const [retired] = Object.keys(retiredIds);
+  const meta = {
+    "@krizaka/ui": { repository: "https://github.com/krizaka/krizaka-ui" },
+    "@krizaka/product-kit": { repository: "https://github.com/krizaka/sovkora-ui-kit" },
+    "@krizaka/old-product-kit": { repository: `https://github.com/krizaka/${retired}-ui-kit` },
+    "@krizaka/no-repository": {},
+  };
+  assert.deepEqual(
+    Object.keys(meta).filter((name) => isOperatedPackage(meta, name, ["sovkora"])),
+    ["@krizaka/product-kit", "@krizaka/old-product-kit"],
+  );
+  assert.match(read("lib/llms.ts"), /!isOperatedPackage\(data\.npmMeta, name, PRODUCT_IDS\)/);
 });

@@ -53,7 +53,7 @@ const nextConfig: NextConfig = {
       ...productRedirects(),
       // Krizaka Java's documentation is java.krizaka.com (lib/java-redirects.ts).
       ...javaRedirects(),
-      // Krizaka UI's documentation is ui.krizaka.com, built from krizaka-ui (lib/ui-redirects.ts); /open-source goes to /docs.
+      // Krizaka UI's documentation is ui.krizaka.com, built from krizaka-ui (lib/ui-redirects.ts).
       ...uiRedirects(),
       // Last: any other old /docs/… address (a product that left) → the products section (lib/product-redirects.ts).
       ...lastResortRedirects(),

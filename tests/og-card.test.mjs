@@ -12,7 +12,7 @@ const routeOf = (page) =>
 
 test("every page with words in lib/og-pages.ts has its own image route, which draws its own card", () => {
   const ids = [...pages.matchAll(/^ {2}(\w+): \(\{ site \}/gm)].map((m) => m[1]);
-  assert.deepEqual(ids, ["home", "docs", "services", "about", "changelog", "contact", "privacy", "terms"]);
+  assert.deepEqual(ids, ["home", "services", "about", "changelog", "contact", "privacy", "terms"]);
   for (const id of ids) {
     assert.ok(existsSync(new URL(`../${routeOf(id)}`, import.meta.url)), `${id}: ${routeOf(id)}`);
     assert.match(read(routeOf(id)), new RegExp(`pageShareImage\\("${id}"\\)`), id);
@@ -26,7 +26,6 @@ test("every page of the sitemap has an image of its own: a route of its own", ()
     const id = path === "" ? "home" : path.slice(1);
     assert.ok(existsSync(new URL(`../${routeOf(id)}`, import.meta.url)), `${path || "/"} has no opengraph-image`);
   }
-  assert.ok(existsSync(new URL("../app/[locale]/open-source/[block]/opengraph-image.tsx", import.meta.url)));
 });
 
 test("the card is the Cahier: the tokens' paper and ink, the fonts' faces, no gradient, no glow, no typed colour", () => {
@@ -46,8 +45,7 @@ test("the card is the Cahier: the tokens' paper and ink, the fonts' faces, no gr
 test("every page sets its own share title and an og:url that is its canonical", () => {
   const seo = read("lib/seo.ts");
   assert.match(seo, /\.\.\.shareMetadata\(locale, opts\.path, copy\.og \?\? copy\)/, "localizedMetadata always shares");
-  for (const f of ["changelog", "open-source/[block]"])
-    assert.match(read(`app/[locale]/${f}/page.tsx`), /shareMetadata\(/, f);
+  for (const f of ["changelog"]) assert.match(read(`app/[locale]/${f}/page.tsx`), /shareMetadata\(/, f);
   // The legal pages share one metadata builder (the copies failed the duplicate-code ratchet of #665).
   assert.match(read("app/components/LegalPage.tsx"), /shareMetadata\(locale, `\/\$\{page\}`/, "legalMetadata shares");
   for (const page of ["privacy", "terms"])

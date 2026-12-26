@@ -84,7 +84,6 @@ const INDEX = `# Krizaka
 ## Key pages
 
 - Home — who Krizaka works for, its products and its open-source libraries, one entry each with its site: {{SITE_URL}}/en#products
-- Docs — where to start with the open-source stack and the products: {{SITE_URL}}/en/docs
 - Our services (Krizaka Entreprise: custom modules and maintenance): {{SITE_URL}}/en/services
 - About — who Krizaka is, where the name comes from, what comes next: {{SITE_URL}}/en/about
 - Changelog — what shipped, release by release: {{SITE_URL}}/en/changelog
@@ -137,7 +136,7 @@ product's own site. Languages: English and French (Québec).
 
 {{NPM_PACKAGES}}
 
-Maven coordinates (com.krizaka) and the open-source repositories: {{SITE_URL}}/en/docs
+The open-source libraries, each with its site and its source: {{SITE_URL}}/en#libraries
 `;
 
 /** The two files' texts, with their placeholders: the words are here, the facts come from the data (renderLlmsText). */

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createFetcher, logLine, missingFigures, retryAfterMs, withFallback } from "../scripts/registry-fetch-lib.mjs";
-import { figureVerdict, npmVersions } from "../scripts/gen-registry-versions.mjs";
+import { figureVerdict, githubUrl, npmVersions, pomMeta } from "../scripts/gen-registry-versions.mjs";
 
 const res = (status, body, headers = {}) => ({
   ok: status >= 200 && status < 300,
@@ -122,4 +122,11 @@ test("a log line built from a registry answer cannot forge another line (Sonar S
   );
   assert.equal(logLine("tab\there\u001b[31m"), "tab here [31m");
   assert.equal(logLine("x".repeat(500)).length, 300);
+});
+
+test("the registries' generator reads a POM's own description, its com.krizaka parent and the repository of an npm package", () => {
+  const pom =
+    "<project><parent><groupId>com.krizaka</groupId><artifactId>krizaka-users</artifactId><description>parent's</description></parent><artifactId>x</artifactId><description>  Its own\n line </description><dependencies><dependency><description>no</description></dependency></dependencies></project>";
+  assert.deepEqual(pomMeta(pom), { description: "Its own line", parent: "krizaka-users" });
+  assert.equal(githubUrl("git+https://github.com/krizaka/krizaka-ui.git"), "https://github.com/krizaka/krizaka-ui");
 });

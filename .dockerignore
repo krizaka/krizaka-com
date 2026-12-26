@@ -19,7 +19,6 @@ next-env.d.ts
 CREDENTIALS*
 PLAN_DEPLOIEMENT.md
 # Generated at build (scripts/gen-*.mjs)
-lib/org-stats.json
 lib/registry-versions.json
 Dockerfile
 .dockerignore

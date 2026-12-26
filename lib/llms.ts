@@ -13,7 +13,7 @@ import { SITE_URL } from "./site";
 import { STACK } from "./stack";
 
 /** The @krizaka packages as the registry says at build (version + first clause of the description), one per line: the open-source
-    ones, as /open-source lists them (an operated product's own packages are not). */
+    ones (an operated product's own packages are not). */
 function npmPackages(): string {
   const data = snapshot as {
     npm?: Record<string, string>;
@@ -27,7 +27,7 @@ function npmPackages(): string {
       const aside = about ? ` — ${summary(about)}` : "";
       return `- ${name}@${version}${aside}: https://www.npmjs.com/package/${name}`;
     });
-  return lines.length ? lines.join("\n") : `- ${SITE_URL}/en/docs`;
+  return lines.length ? lines.join("\n") : `- ${SITE_URL}/en#libraries`;
 }
 
 /** One file, built from the home's own lists (lib/llms-sections.ts), in English: llms.txt is read by machines. */

@@ -55,10 +55,10 @@ export function uiRedirects(): Redirect[] {
       { source: `${prefix}/docs/ui/:path+`, destination: `${target}/`, statusCode: 308 },
     );
   }
-  // The old open-source page is the documentation hub (/docs, 2026-10-30): same language.
+  // The page of the UI block on krizaka.com (krizaka-internal#8108): its site is the page.
   rules.push(
-    { source: "/fr/open-source", destination: "/fr/docs", statusCode: 308 },
-    { source: "/:locale(en)?/open-source", destination: "/en/docs", statusCode: 308 },
+    { source: "/fr/open-source/ui", destination: `${UI_SITE}/fr/`, statusCode: 308 },
+    { source: "/:locale(en)?/open-source/ui", destination: `${UI_SITE}/`, statusCode: 308 },
   );
   return rules;
 }

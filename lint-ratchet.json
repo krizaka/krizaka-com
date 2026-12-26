@@ -24,9 +24,9 @@
     "routeStateSelection": 0,
     "cognitiveComplexity": 0,
     "sonar": 2,
-    "codeRules": 339,
-    "code/curly": 293,
-    "code/max-depth": 40,
+    "codeRules": 299,
+    "code/curly": 260,
+    "code/max-depth": 33,
     "sonarjs/no-os-command-from-path": 2,
     "code/no-console": 6
   }

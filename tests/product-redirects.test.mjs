@@ -129,13 +129,10 @@ test("what stays on krizaka.com is never redirected", () => {
     "/",
     "/en",
     "/about",
-    "/open-source",
     "/en/open-source/ui",
     "/contact",
     "/privacy",
     "/terms",
-    "/docs",
-    "/en/docs",
     "/en/docs/ui",
     "/en/docs/ui/button",
   ]) {
@@ -165,13 +162,9 @@ test("an old documentation address no rule claims goes to the products section, 
     assert.match(rule?.destination, /^\/(fr|en|:locale)#products$/, path);
     assert.equal(rule?.statusCode, 308, path);
   }
-  // The docs hub's own share image (krizaka-internal#2833) is a page of this site, not an old address.
+  // The hub's share image left with the hub (krizaka-internal#8108): an old address like the others.
   for (const path of ["/en/docs/opengraph-image", "/fr/docs/opengraph-image"])
-    assert.equal(
-      last.find((r) => r.matches(path)),
-      undefined,
-      path,
-    );
+    assert.equal(last.find((r) => r.matches(path))?.destination, "/:locale#products", path);
   for (const path of ["/docs", "/en/docs", "/fr/docs"])
     assert.equal(
       last.find((r) => r.matches(path)),

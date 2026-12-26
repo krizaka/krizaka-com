@@ -2,16 +2,15 @@
 /* The weekly drift check (.github/workflows/drift.yml): what krizaka.com claims against its true sources.
      node scripts/check-drift.mjs [--strict] [--media-only]
    - product status (lib/products.ts) against each product's dev-preview.json on GitHub;
-   - the committed snapshot of the products' manifests (lib/product-manifests.json) against its age;
    - every product's repository answers;
    - every demo-shop address (*.folioviv.shop) a public source links answers;
    - every media file of lib/cdn-manifest.json (videos, posters) answers on the pull zone.
-   A source that cannot be read fails loudly (exit 1). Drift alone exits 0 unless --strict: the workflow's update PR fixes it. */
+   A source that cannot be read fails loudly (exit 1). Drift alone exits 0 unless --strict: the log says what to correct. */
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { readProductStatuses } from "./dev-preview-lib.mjs";
 import { objectPath } from "./cdn-assets.mjs";
-import { shopUrls, staleSnapshot, statusFindings, urlFindings, verdict } from "./drift-lib.mjs";
+import { shopUrls, statusFindings, urlFindings, verdict } from "./drift-lib.mjs";
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const status = async (url) => {
@@ -64,10 +63,7 @@ if (!process.argv.includes("--media-only")) {
   const src = read("lib/products.ts");
   const statuses = readProductStatuses();
   const checklists = await readChecklists(Object.keys(statuses));
-  findings.push(
-    ...statusFindings(statuses, checklists, { today }),
-    ...staleSnapshot(JSON.parse(read("lib/product-manifests.json")).readAt, { today }),
-  );
+  findings.push(...statusFindings(statuses, checklists, { today }));
   const repos = new Set([...src.matchAll(/https:\/\/github\.com\/krizaka\/[\w.-]+/g)].map((m) => m[0]));
   findings.push(...urlFindings("product repositories", await answersOf([...repos])));
   const published = ["lib", "app", "messages", "content"].flatMap((d) =>

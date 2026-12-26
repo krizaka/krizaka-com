@@ -180,7 +180,7 @@ test("the home counts nothing", async () => {
     assert.equal(digits, null, `${locale}: no number but the law's`);
   }
   const loads = importsOf(PAGE).map((i) => i.from);
-  for (const figures of ["@/lib/package-catalogue", "@/lib/org-data", "@/lib/ui-facts", "@krizaka/ui/number-ticker"])
+  for (const figures of ["@/lib/package-catalogue", "@/lib/ui-facts", "@krizaka/ui/number-ticker"])
     assert.ok(!loads.includes(figures), `the page loads ${figures}`);
 });
 

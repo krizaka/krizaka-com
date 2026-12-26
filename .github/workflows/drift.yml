@@ -1,7 +1,6 @@
 # The site follows reality (krizaka-internal#1888). Weekly, and after each release (a push to production): compare what krizaka.com claims with its
 # true sources (scripts/check-drift.mjs: product status vs dev-preview.json, repositories, every video / poster / image of
-# lib/cdn-manifest.json answers), refresh the committed snapshot of the products' manifests and, when something moved, open
-# ONE pull request. A source that cannot be read fails the run (red = the Actions tab and the issue below).
+# lib/cdn-manifest.json answers). It writes nothing. A source that cannot be read fails the run (red = the Actions tab).
 name: drift
 
 on:
@@ -39,39 +38,13 @@ jobs:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    permissions:
-      contents: read # the push and the pull request use the app token below, never this job's token
     steps:
-      # App token so the pull request's required checks start (krizaka-internal#2158): github.token's PRs start no workflow.
-      - id: app
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          app-id: ${{ vars.RELEASE_APP_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ steps.app.outputs.token }}
-          persist-credentials: true # the app token pushes the drift branch; it expires with the job
+          persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
       - run: npm ci --ignore-scripts
-      - name: Refresh the snapshot of the products' manifests
-        run: node scripts/gen-product-manifests.mjs
-      - name: Open the update pull request when something moved
-        env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
-        run: |
-          if git diff --quiet -- lib/product-manifests.json; then echo "nothing moved"; exit 0; fi
-          branch="chore/drift-$(date +%Y-%m-%d)-${GITHUB_RUN_ID}"
-          git config user.name "krizaka-agents[bot]"
-          git config user.email "345578919+krizaka-agents[bot]@users.noreply.github.com"
-          git checkout -b "$branch"
-          git commit -am "chore(drift): the products' manifests are read again (krizaka-internal#1888)"
-          git push origin "$branch"
-          gh pr create --head "$branch" --base main --title "chore(drift): the products' manifests are read again" \
-            --body "Weekly drift check (.github/workflows/drift.yml): lib/product-manifests.json moved against its sources. Part of krizaka-internal#1888."
       - name: Claims against sources (fails when a source is missing)
         run: node scripts/check-drift.mjs

@@ -22,7 +22,7 @@
 [![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=krizaka_krizaka-com&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=krizaka_krizaka-com) [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=krizaka_krizaka-com&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=krizaka_krizaka-com) [![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=krizaka_krizaka-com&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=krizaka_krizaka-com) [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=krizaka_krizaka-com&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=krizaka_krizaka-com) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=krizaka_krizaka-com&metric=coverage)](https://sonarcloud.io/summary/new_code?id=krizaka_krizaka-com)
 
 <p align="center">
-  <a href="https://www.krizaka.com">Website</a> · <a href="https://www.krizaka.com/docs">Docs</a> · <a href="https://www.krizaka.com/en/products">Products</a> · <a href="https://www.krizaka.com/en/open-source">Open source</a>
+  <a href="https://www.krizaka.com">Website</a> · <a href="https://www.krizaka.com/en#products">Products</a> · <a href="https://www.krizaka.com/en#libraries">Open source</a>
 </p>
 
 | Product | What it is | Status | Page |
@@ -63,7 +63,7 @@ one schema component for every product (`app/components/diagrams/`, no diagram l
 | Path | Role |
 |---|---|
 | `app/[locale]/` | All routes; `[locale]` is `en` (default) or `fr` (Québec). `layout.tsx` wires fonts, theme, i18n, the sitewide JSON-LD graph and base metadata. |
-| `app/components/` | UI. Big ones: `SiteBar`, `PageParts` (the parts the pages share), `diagrams/` (the module map of Krizaka Java), `docs/`. |
+| `app/components/` | UI. Big ones: `SiteBar`, `PageParts` (the parts the pages share), `ReadingPage` (the legal pages and the changelog), `ContactForm`. |
 | `app/robots.ts` · `app/sitemap.ts` · `app/manifest.ts` | SEO route handlers. |
 | `app/data/architecture.json` | **Generated** module graphs + repository maps (read-only): Krizaka Java's building blocks and the open-source repository lists. |
 | `proxy.ts` | Edge middleware (Next 16 name): no-locale URL → `/en` by default, `/fr` when the `NEXT_LOCALE` cookie says so; a `/fr` or `/en` page sets that cookie. |
@@ -71,7 +71,7 @@ one schema component for every product (`app/components/diagrams/`, no diagram l
 | `lib/seo.ts` | `localizedMetadata()` + `buildAlternates()` — per-page title/description/canonical/hreflang. |
 | `lib/structured-data.ts` | JSON-LD `@graph` builders (Organization · WebSite, Breadcrumb, FAQ, TechArticle). |
 | `lib/home.ts` · `lib/family.ts` | The home's sections in order; the family (products, libraries) read from `@krizaka/org`, for the home and the footer. |
-| `lib/products.ts` | The products (name, status, site, source) — the docs hub, the changelog, `llms.txt` and the JSON-LD. |
+| `lib/products.ts` | The products (name, status, site, source) — the changelog, `llms.txt` and the JSON-LD. |
 | `lib/site.ts` | External identity (SITE_URL, GitHub, version) — single source. |
 | `lib/i18n.ts` | Binds [`@krizaka/i18n`](https://www.npmjs.com/package/@krizaka/i18n) to `messages/en.json` + `messages/fr.json` (`getDictionary`, `asLocale`, `format`). |
 
@@ -97,7 +97,7 @@ krizaka.com renders no documentation. **Krizaka UI** is documented on [ui.krizak
 from [krizaka-ui](https://github.com/krizaka/krizaka-ui) (`apps/site`) at every change; **Krizaka Java** on
 [java.krizaka.com](https://java.krizaka.com), built from `krizaka/krizaka-build`; **Krizaka TypeScript** on [ts.krizaka.com](https://ts.krizaka.com), built from `krizaka/krizaka-ts` (`site/`); the products on their own sites. The old
 `/docs/ui/*` and `/docs/java/*` addresses answer 308 with their page there (`lib/ui-redirects.ts`, `lib/java-redirects.ts`),
-and `/docs` goes to `/open-source`.
+and `/docs` and `/open-source` answer 308 with the libraries of the home (`/<locale>#libraries`).
 
 ## Layout and the CSS reset
 
@@ -119,7 +119,6 @@ Every variable of the site is named by its bounded context (krizaka/.github#46) 
 | Variable | Production | Secret | Default | What it does |
 | :--- | :---: | :---: | :--- | :--- |
 | `APP_COMMIT` *(build)* | — |  |  | The commit being built (DigitalOcean binds it to `${_self.COMMIT_HASH}`), served at `/build.json` so the post-deploy workflow knows when the new build is live; a local build says `local`. |
-| `APP_GITHUB_TOKEN` *(build)* | — | ✓ |  | A read-only token so the organisation figures (`scripts/gen-org-stats.mjs`) are not rate-limited at build; the build never fails without it. |
 
 #### Media — `MEDIA_`
 

@@ -14,7 +14,7 @@
 ## 1. What this repo is
 
 - A **Next.js (App Router)** static-first site: the **home** (reached through the mark; it presents the products and the
-  open-source libraries), **`/services`**, **`/about`**, **`/docs`**, the changelog, contact and legal.
+  open-source libraries), **`/services`**, **`/about`**, the changelog, contact and legal.
 - It is the **read side**. Component, version and architecture facts come from the published packages and the
   generated data — the site never hand-authors them.
 
@@ -91,7 +91,7 @@
   and its source; the licence read from `@krizaka/org`), Krizaka Entreprise in two parts, four sentences on how we work, and the
   closing, which repeats the action and the state. The words are `site.home`; no figure is counted there, no name or address is
   typed (`tests/home-page.test.mjs`). « Ce site et Verikora tournent sur des serveurs au Canada » is held by the same tests, which
-  read the region in the two deployment files. The documentation hub, `llms.txt` and the contact form keep their own order,
+  read the region in the two deployment files. `llms.txt` and the contact form keep their own order,
   Sovkora · Verikora · Folioviv · Kridoc (`productOrder`, `lib/home-sections.ts`).
 - **`/about`, « À propos »** (krizaka-internal#8103), answers « who are you » in one minute: `ABOUT_SECTIONS` of `lib/about.ts` is its
   order, the legal name, the NEQ and the place are `@krizaka/org`'s (`COMPANY_FACTS`), « État des produits » is the home's two
@@ -102,19 +102,9 @@
   « le but de krizaka.com c'est le site de la compagnie »). The products are _operated by Krizaka_, out of every open-source list, and no page
   here claims a licence for them.
 
-- **Docs (founder, 2026-10-30; overrides every « Open source » line above).** The bar is **Products, Services,
-  About, Contact** (`NAV_BAR_LINKS`, krizaka-internal#8101) and does not name it; « Docs » (FR « Documentation ») is `/docs`, the old `/open-source` page renamed because it read as « une page de stats ».
-  It is **a documentation hub people can follow** (docs-hub template): « where do I start? » by who you are
-  (`lib/docs-start.ts`: build an interface → ui.krizaka.com, a Java service → java.krizaka.com, our products, contribute),
-  2-3 first pages each, the Krizaka UI quick start, **one quiet line of figures** (never the hero), how it fits, then the
-  packages table folded as reference. The documentation itself stays on its own sites; `tests/docs-hub.test.mjs`.
-  **The paths are the notebook's sommaire, not cards** (founder, 2026-11-06, krizaka-internal#2799: « quelque chose d'autre
-  que des cards »): `ContentsIndex` (`app/components/lists/`), one row per path on the Seyès lines (`data-paper="lines"`,
-  `data-margin` of `@krizaka/ui`), `§ n` in the red margin (`site.openSource.hub.number`), the title to its site, one line
-  saying who it is for, the first pages as plain inline links; the products row says each status in words. No border,
-  shadow, radius or pill; one column at every width. `DocsHubPage` only draws cards, so the page composes `PageHero` +
-  `Section` until krizaka-ui has a contents layout. `scripts/check-docs-hub.mjs` (container smoke) reads it in a real
-  browser at 375, 768, 1280 and 1470 px, dark and light: every row and link, no box, no overflow.
+- **The bar is Products, Services, About, Contact** (`NAV_BAR_LINKS`, krizaka-internal#8101). The documentation hub left
+  (krizaka-internal#8108): each library documents itself on its own site, and the home links the four (`#libraries`). `/docs` and
+  `/open-source` answer 308 there in the reader's language (`tests/docs-retired.test.mjs`).
 
 ## 2.2 Text & languages — nothing hard-coded
 
@@ -144,10 +134,10 @@
   products document themselves on their sites (dev.<product>.com).
 - Every old address answers **308** with its page there: `/docs/ui/*` and `/{en,fr}/docs/ui/*` through
   `lib/ui-redirects.ts` (the same map as krizaka-ui `apps/site/lib/urls.ts`; tested by `tests/ui-redirects.test.mjs`),
-  `/docs/java/*` through `lib/java-redirects.ts`, the products' docs through `lib/product-redirects.ts`; `/docs` itself
-  is the hub towards ui., java. and the products; `/open-source` and `/<locale>/open-source` answer 308 to it (`lib/ui-redirects.ts`).
+  `/docs/java/*` through `lib/java-redirects.ts`, the products' docs through `lib/product-redirects.ts`; `/docs`
+  and `/open-source` answer 308 with the libraries of the home, any other `/docs/…` with its products.
 - A link to the documentation is an absolute URL on its site (`https://ui.krizaka.com/components/button`), never a
-  relative `/docs/…`. The only figures read from Krizaka UI here are `lib/ui-facts.ts` (the installed registries' counts).
+  relative `/docs/…`.
 - The documentation of the components is **only** on ui.krizaka.com: there is no public Storybook (krizaka-ui's is an
   internal test tool) — never link one.
 - **The site's faces are `@krizaka/fonts`**, loaded by `next/font/local` in the locale layout (preloaded, fingerprinted,
@@ -265,7 +255,7 @@
   - `Section` + `SectionHeading` (`@krizaka/ui/page`) — eyebrow · h2 · lead · actions; `divider` (a hairline) or
     `backdrop` (the brand's colour transition) between sections; `Facts` (registry and version `ok`, work in progress
     `wip` — said honestly); `Ticks` — words between backticks in a message (`` `requestId` ``) read as code.
-  - `CardGrid` + `LinkCard` — entry points (a product's docs index, « the other blocks »; not the docs hub, a sommaire): the whole card
+  - `CardGrid` + `LinkCard` — entry points (a product's docs index): the whole card
     one link, icon · title · one sentence · the way in.
   - `CardGrid` + `ArgumentCard` — cards that argue, **compact**: icon · name · mono meta, the bird **small in the
     corner** (`mark`), the **hook in one line** (≤ 90 characters, regular weight), compact `facts`, **one short action**
@@ -283,11 +273,10 @@
 - **Hues**: a card or a page about one subject wears `data-hue` (`cobalt · sky · cyan · indigo · steel · ink`), mapped
   in `app/globals.css` onto the blocks' contract `--kz-hue` (decorative, ≥ 3:1), `--kz-hue-2`, `--kz-hue-text` (small
   text, ≥ 4.5:1, both themes). Krizaka palette only; without a hue, blocks fall back to the page's brand accent.
-- **Versions are data.** Every version the site shows (facts, the Maven list, the module map, code samples) is read
+- **Versions are data.** Every version the site states (`llms.txt`) is read
   from npm and Maven Central at build (`scripts/gen-registry-versions.mjs` → git-ignored `lib/registry-versions.json`,
-  read by `lib/registry-versions.ts`): never a version typed in a module or a message.
-- What the blocks leave to a page (prose, two columns, yes/no lists, release lines) is the small `rd-*` set of
-  `app/globals.css` (« Reading pages »). Words come from `messages/*.json`; data modules keep links, code, birds and
+  read by `lib/llms.ts`): never a version typed in a module or a message.
+- Words come from `messages/*.json`; data modules keep links, code, birds and
   hues. The first section under a `PageHero` is on a phone's first screen: no `reveal` there (LCP).
 
 ## 5. Code conventions

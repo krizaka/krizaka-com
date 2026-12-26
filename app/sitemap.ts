@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
-import { BUILDING_BLOCKS } from "@/lib/building-blocks";
 import { lastModified } from "@/lib/lastmod";
 
 // A single sitemap is correct here: the protocol limit is 50k URLs / 50 MB, and
@@ -10,17 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const locales = ["fr", "en"] as const;
 
   // Base list of static paths
-  const staticPaths = [
-    "",
-    "/docs",
-    ...BUILDING_BLOCKS.filter((b) => b.forum === "ui").map((b) => `/open-source/${b.id}`),
-    "/services",
-    "/about",
-    "/changelog",
-    "/contact",
-    "/privacy",
-    "/terms",
-  ];
+  const staticPaths = ["", "/services", "/about", "/changelog", "/contact", "/privacy", "/terms"];
 
   // Helper to build localized entries
   const buildEntries = (
@@ -49,8 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     let freq: "weekly" | "monthly" | "yearly" = "weekly";
     if (path === "") {
       priority = 1.0;
-    } else if (path === "/docs") {
-      priority = 0.9;
     } else if (path === "/contact" || path === "/privacy" || path === "/terms") {
       priority = 0.5;
       freq = "yearly";

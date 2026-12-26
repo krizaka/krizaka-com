@@ -12,11 +12,6 @@ const PAGES = {
     title: site.home.hero.title.join(" "),
     path: "",
   }),
-  docs: ({ site }: TranslationDictionary): Words => ({
-    section: site.openSource.hub.eyebrow,
-    title: site.openSource.hub.title,
-    path: "/docs",
-  }),
   services: ({ site }: TranslationDictionary): Words => ({
     section: site.services.eyebrow,
     title: site.services.title,

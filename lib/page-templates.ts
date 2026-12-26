@@ -24,8 +24,6 @@ export type PageTemplate =
 
 export const PAGE_TEMPLATES = {
   "/": "landing",
-  "/docs": "docs-hub",
-  "/open-source/[block]": "longform",
   "/services": "longform",
   "/about": "longform",
   "/changelog": "changelog",

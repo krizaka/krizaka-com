@@ -15,8 +15,7 @@ function walk(dir, out = []) {
   }
   return out;
 }
-const GENERATED =
-  /^lib\/.*(registry-versions|dev-preview-checklists|github-org|org-stats|cdn-manifest|changelog)[^/]*\.json$/;
+const GENERATED = /^lib\/.*(registry-versions|dev-preview-checklists|github-org|cdn-manifest|changelog)[^/]*\.json$/;
 /** The rules themselves (lib/public-claims.ts), not a claim. */
 const RULES = "lib/public-claims.ts";
 const sources = ["app", "lib", "content"]
@@ -50,18 +49,13 @@ test("no typed repository count in the source or the messages: counts are read a
   }
 });
 
-test("the docs hub says one repository count: the organisation's public count, read at build", () => {
-  for (const l of ["en", "fr"]) {
-    const m = JSON.parse(read(`messages/${l}.json`));
-    assert.match(m.site.openSource.hub.stats, /public|publics/i, `${l}: hub stats counts public repositories`);
+test("a downloads figure is read at build, never typed", () => {
+  for (const l of ["en", "fr"])
     assert.doesNotMatch(
-      m.site.openSource.hub.stats,
-      /open[- ]source/i,
-      `${l}: no second, smaller « open source » count`,
+      read(`messages/${l}.json`),
+      /\b1[0-9]{2}[\u00a0\u202f ,]?[0-9]{3}\b.{0,40}(?:downloads|téléchargements)/i,
+      `${l}: no typed downloads figure`,
     );
-  }
-  assert.match(read("app/[locale]/docs/page.tsx"), /publicRepositoryCount\(\)/);
-  assert.doesNotMatch(read("app/[locale]/docs/page.tsx"), /floorFigure\(repositories\.length\)/);
 });
 
 test("no Maven Central count, no « every repository » licence claim (founder, 2026-11-01)", () => {
@@ -78,21 +72,6 @@ test("no Maven Central count, no « every repository » licence claim (founder, 
   for (const f of [...sources, "messages/en.json", "messages/fr.json"])
     for (const [i, line] of read(f).split("\n").entries())
       for (const [re, what] of bad) assert.doesNotMatch(line, re, `${f}:${i + 1} shows ${what}`);
-});
-
-test("public figures are « more than N », read at build, rounded down, never typed", async () => {
-  const { floorFigure } = await import("../lib/figure-floor.ts");
-  for (const real of [36, 47, 40, 7, 100, 999, 170578])
-    assert.ok(floorFigure(real) < real, `${real}: never rounded up`);
-  for (const l of ["en", "fr"]) {
-    const m = JSON.parse(read(`messages/${l}.json`));
-    assert.match(m.site.openSource.hub.stats, /^(?:more than|plus de)/, `${l}: hub stats say « more than »`);
-    assert.doesNotMatch(
-      JSON.stringify(m),
-      /\b1[0-9]{2}[  ,]?[0-9]{3}\b.{0,40}(?:downloads|téléchargements)/i,
-      `${l}: no typed downloads figure`,
-    );
-  }
 });
 
 /* krizaka-internal#2807: every page's social preview said « seven products built on them — all open source » and llms.txt
@@ -149,9 +128,7 @@ test("the accessibility claim is WCAG 2.1 AA, what the guard checks, never 2.2",
   for (const l of ["en", "fr"]) {
     const all = read(`messages/${l}.json`);
     assert.doesNotMatch(all, /WCAG 2\.2(?![.\d])/, `${l}: WCAG 2.2 is claimed`);
-    assert.match(JSON.parse(all).site.openSource.hub.quality, /WCAG 2\.1 AA/, `${l}: /docs carries the line`);
   }
-  assert.match(read("app/[locale]/docs/page.tsx"), /h\.quality/, "/docs renders the line");
 });
 
 // krizaka-internal#4112: the site makes no compliance claim. Any legal page that must quote the word goes in ALLOWED, with its reason.
