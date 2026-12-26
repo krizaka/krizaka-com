@@ -113,6 +113,8 @@ test("the Arabic word says its language and its direction", async () => {
 });
 
 test("the links follow the reader's language", async () => {
+  // The two addresses that answer: the blog has no /en.
+  const blogOf = { fr: "https://blog.krizaka.com/fr/", en: "https://blog.krizaka.com/" };
   const siteOf = (id) => family.find((member) => member.id === id).urls.site;
   for (const locale of LOCALES) {
     const { site } = getDictionary(locale);
@@ -122,7 +124,7 @@ test("the links follow the reader's language", async () => {
       [
         [`/${locale}/privacy`, company.lawLink],
         [siteOf("agents"), work.link],
-        [`${siteOf("blog")}/${locale}`, blog.link],
+        [blogOf[locale], blog.link],
         [`/${locale}/contact?source=about`, site.home.hero.action],
       ],
       locale,

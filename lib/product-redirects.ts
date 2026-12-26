@@ -6,6 +6,7 @@
 
 import retired from "./retired-product-ids.json" with { type: "json" };
 import { siteUrlOf } from "./product-hosts.ts";
+import { BLOG_HOME } from "./site.ts";
 
 /** The product's public address (its commercial www domain, lib/product-hosts.ts). The old addresses never lead to a
     code-name or dev host (AGENTS.md §2.4). */
@@ -85,11 +86,11 @@ export function productRedirects(): Redirect[] {
     // Any other old product page (a product that left, krizaka/.github#413) → the products section, never a dead site.
     ...homeSection("/products/:path*", "#products"),
     { source: "/:locale(fr|en)/products/:path*", destination: "/:locale#products", statusCode: 308 },
-    // The blog is blog.krizaka.com (English at the root, French under /fr): its old krizaka.com address, never a 404.
-    { source: "/fr/blog", destination: "https://blog.krizaka.com/fr/", statusCode: 308 },
-    { source: "/fr/blog/:path+", destination: "https://blog.krizaka.com/fr/:path+/", statusCode: 308 },
-    { source: "/:locale(en)?/blog", destination: "https://blog.krizaka.com/", statusCode: 308 },
-    { source: "/:locale(en)?/blog/:path+", destination: "https://blog.krizaka.com/:path+/", statusCode: 308 },
+    // The blog's old krizaka.com address, never a 404: its own site, in the same language.
+    { source: "/fr/blog", destination: BLOG_HOME.fr, statusCode: 308 },
+    { source: "/fr/blog/:path+", destination: `${BLOG_HOME.fr}:path+/`, statusCode: 308 },
+    { source: "/:locale(en)?/blog", destination: BLOG_HOME.en, statusCode: 308 },
+    { source: "/:locale(en)?/blog/:path+", destination: `${BLOG_HOME.en}:path+/`, statusCode: 308 },
     // Old Sovkora addresses, and the page it had at its retired id.
     ...[...SOVKORA_LEGACY, ...RETIRED_PRODUCT_IDS.filter(([, id]) => id === "sovkora").map(([old]) => `/${old}`)].map(
       (path) => to(`${path}/:path*`, PRODUCT_SITES.sovkora),

@@ -3,6 +3,8 @@
    Used by nav (GitHub stars), community section, footer, metadata.
    ═══════════════════════════════════════════════════════════════════ */
 
+import type { Locale } from "./locales.ts";
+
 export const GITHUB_ORG = "krizaka";
 export const GITHUB_REPO = "sovkora";
 
@@ -30,6 +32,8 @@ export const GITHUB_GOOD_FIRST_ISSUES_URL = `${GITHUB_REPO_URL}/issues?q=is%3Ais
 
 /** The company blog (its own site: krizaka/krizaka-blog). */
 export const BLOG_URL = "https://blog.krizaka.com";
+/** Its home in each language: English at the root, French under /fr. There is no /en: it answers 404. */
+export const BLOG_HOME = { en: `${BLOG_URL}/`, fr: `${BLOG_URL}/fr/` } as const satisfies Record<Locale, string>;
 
 /** Verikora, documents read and checked by Sovkora (coming soon): its repository. */
 export const VERIKORA_REPO_URL = `${GITHUB_ORG_URL}/verikora`;

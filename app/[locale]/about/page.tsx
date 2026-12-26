@@ -7,11 +7,11 @@ import { PageHero } from "@krizaka/ui/page-hero";
 import { Action, INLINE_LINK, READING_PAIRS, Split, TEXT_LINK } from "@/app/components/PageParts";
 import { ABOUT_SECTIONS, COMPANY_FACTS, type AboutSection } from "@/lib/about";
 import { contactHref } from "@/lib/contact";
-import { BLOG } from "@/lib/family";
 import { howWeBuild } from "@/lib/how-we-build";
 import { asLocale, getDictionary, type Locale, type TranslationDictionary } from "@/lib/i18n";
 import { localized } from "@/lib/nav";
 import { localizedMetadata } from "@/lib/seo";
+import { BLOG_HOME } from "@/lib/site";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -148,7 +148,8 @@ function Next({ locale, site }: Part) {
             details: (
               <>
                 {next.soon.body}
-                <ul className="mt-2 mb-0 list-none p-0 text-body-md text-fg-secondary">
+                {/* Safari drops a list that has no marker: the role says it is one. */}
+                <ul role="list" className="mt-2 mb-0 list-none p-0 text-body-md text-fg-secondary">
                   {next.soon.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
@@ -159,15 +160,13 @@ function Next({ locale, site }: Part) {
           { term: next.later.title, details: next.later.body },
         ]}
       />
-      {BLOG?.urls.site && (
-        <p className="mt-6 mb-0 max-w-[34rem] text-body-lg text-fg">
-          {blog.before}
-          <a href={`${BLOG.urls.site}/${locale}`} className={INLINE_LINK}>
-            {blog.link}
-          </a>
-          {blog.after}
-        </p>
-      )}
+      <p className="mt-6 mb-0 max-w-[34rem] text-body-lg text-fg">
+        {blog.before}
+        <a href={BLOG_HOME[locale]} className={INLINE_LINK}>
+          {blog.link}
+        </a>
+        {blog.after}
+      </p>
     </Split>
   );
 }
