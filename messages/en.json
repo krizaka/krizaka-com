@@ -80,11 +80,14 @@
         "products": {
           "label": "Products"
         },
-        "contact": {
-          "label": "Contact"
-        },
         "services": {
           "label": "Services"
+        },
+        "about": {
+          "label": "About"
+        },
+        "contact": {
+          "label": "Contact"
         }
       }
     },
@@ -289,32 +292,6 @@
       "closing": {
         "title": "Tell us what you want to build.",
         "lead": "One message is enough to start."
-      },
-      "direction": {
-        "number": "§ 4",
-        "title": "Where we are going.",
-        "lead": "In order and without dates: we announce a thing when it runs.",
-        "story": "Read our story",
-        "steps": {
-          "now": {
-            "title": "Now",
-            "body": "{names} are built in the open: public code, sign-up closed."
-          },
-          "next": {
-            "title": "Next",
-            "body": "The first clients.",
-            "points": [
-              "Verikora's checks for companies",
-              "Folioviv's shops",
-              "Krizaka Entreprise: custom modules, sovereign AI, maintenance"
-            ]
-          },
-          "later": {
-            "title": "Later",
-            "body": "More useful products, on the same open stack.",
-            "points": ["Every new product on Sovkora and Krizaka UI"]
-          }
-        }
       },
       "visuals": {
         "sovkora": {
@@ -547,7 +524,7 @@
     },
     "footer": {
       "tagline": "A software studio in Montréal, building open-source products and the stack under them.",
-      "story": "Our story",
+      "about": "About",
       "contact": "Contact",
       "privacy": "Privacy",
       "terms": "Terms",
@@ -661,6 +638,57 @@
         "other": "Sending failed. Reach us on GitHub Discussions in the meantime."
       },
       "privacy": "Your details are used only to reply to you (Law 25 / GDPR)."
+    },
+    "about": {
+      "eyebrow": "About",
+      "metaTitle": "About Krizaka",
+      "title": "About Krizaka.",
+      "lead": "Krizaka makes software for property managers and small businesses.",
+      "company": {
+        "title": "The company.",
+        "legalName": "Legal name",
+        "neq": "Québec enterprise number (NEQ)",
+        "place": "Place",
+        "state": "Product status",
+        "law": "Law 25",
+        "lawLine": "Krizaka is subject to Québec's Law 25.",
+        "lawLink": "Read the privacy policy"
+      },
+      "question": {
+        "title": "We started from one question.",
+        "body": "Where was my document read, by which model, and who can see the result? Software that cannot answer asks for trust on faith."
+      },
+      "name": {
+        "title": "Where the name comes from.",
+        "passage": [
+          "Krizaka is not a dictionary word. To the founder, it first sounds like The King of Fighters and the arcade halls of his youth: the coin slipped into the slot, the close rounds, the rematch asked for right away.",
+          "It also sounds like korassa, <b>كراسة</b>, the Arabic word for a notebook. The school kind, filled in blue ink with a margin left for the corrections.",
+          "Two memories, one name: play seriously, and write everything down."
+        ]
+      },
+      "work": {
+        "title": "We work with agents.",
+        "body": "Our software is written by AI agents, from a single board. A person keeps every decision that cannot be undone.",
+        "link": "See Krizaka Agents"
+      },
+      "next": {
+        "title": "What comes next.",
+        "lead": "In order and without dates: we announce a thing when it runs.",
+        "soon": {
+          "title": "Next",
+          "body": "The first clients.",
+          "points": ["Verikora's checks for companies", "Folioviv's shops"]
+        },
+        "later": {
+          "title": "Later",
+          "body": "More useful products, on the same open stack."
+        }
+      },
+      "blog": {
+        "before": "The full story, chapter by chapter, is on ",
+        "link": "the blog",
+        "after": "."
+      }
     },
     "story": {
       "intro": {
@@ -1120,6 +1148,7 @@
       "text": "The address may have changed.",
       "label": "Ways back",
       "home": "Home",
+      "about": "About",
       "contact": "Contact"
     },
     "legal": {

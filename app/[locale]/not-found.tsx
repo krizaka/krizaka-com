@@ -23,6 +23,7 @@ export default async function NotFound() {
   const t = wordsOf(locale);
   const ways = [
     { href: "/", label: t.home },
+    { href: "/about", label: t.about },
     { href: "/contact", label: t.contact },
   ];
   return (

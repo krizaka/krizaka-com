@@ -7,9 +7,13 @@ const WORDS = {
   fr: {
     title: "Cette page a pris une autre route.",
     text: "L’adresse a peut-être changé.",
-    ways: ["Accueil", "Contact"],
+    ways: ["Accueil", "À propos", "Contact"],
   },
-  en: { title: "This page took another road.", text: "The address may have changed.", ways: ["Home", "Contact"] },
+  en: {
+    title: "This page took another road.",
+    text: "The address may have changed.",
+    ways: ["Home", "About", "Contact"],
+  },
 };
 
 test("a lost visitor gets the ways back and no bird", async () => {
@@ -23,7 +27,8 @@ test("a lost visitor gets the ways back and no bird", async () => {
       linksOf(html).map(({ href, text }) => [href, text]),
       [
         [`/${locale}`, words.ways[0]],
-        [`/${locale}/contact`, words.ways[1]],
+        [`/${locale}/about`, words.ways[1]],
+        [`/${locale}/contact`, words.ways[2]],
       ],
     );
     assert.doesNotMatch(html, /<svg|<img|data-bird/i, "no bird");

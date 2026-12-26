@@ -11,8 +11,8 @@ const footer = read("app/components/SiteFooter.tsx");
 
 test("the footer's own row is this site's pages, named in both languages; no column, no version, no repository", async () => {
   const words = {
-    fr: ["Nos services", "Notre histoire", "Journal des changements", "Contact"],
-    en: ["Our services", "Our story", "Changelog", "Contact"],
+    fr: ["Nos services", "À propos", "Journal des changements", "Contact"],
+    en: ["Our services", "About", "Changelog", "Contact"],
   };
   for (const locale of ["fr", "en"]) {
     const html = await renderAt("app/components/SiteFooter.tsx", `/${locale}`);
@@ -27,9 +27,11 @@ test("the footer's own row is this site's pages, named in both languages; no col
   for (const l of ["en", "fr"]) assert.equal(messages(l).site.footer.signature, undefined, l);
 });
 
-test("the footer's story label exists in both languages", () => {
-  assert.equal(messages("en").site.footer.story, "Our story");
-  assert.ok(messages("fr").site.footer.story, "fr: site.footer.story");
+test("« À propos » took the place of « Notre histoire » in the footer's words", () => {
+  for (const [locale, label] of Object.entries({ fr: "À propos", en: "About" })) {
+    assert.equal(messages(locale).site.footer.about, label);
+    assert.equal(messages(locale).site.footer.story, undefined, locale);
+  }
 });
 
 // One footer, one contentinfo: the locale layout renders it once, outside every page's <main>; no page, template or

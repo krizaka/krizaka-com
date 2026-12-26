@@ -80,11 +80,14 @@
         "products": {
           "label": "Produits"
         },
-        "contact": {
-          "label": "Contact"
-        },
         "services": {
           "label": "Services"
+        },
+        "about": {
+          "label": "À propos"
+        },
+        "contact": {
+          "label": "Contact"
         }
       }
     },
@@ -289,32 +292,6 @@
       "closing": {
         "title": "Dites-nous ce que vous voulez construire.",
         "lead": "Un message suffit pour commencer."
-      },
-      "direction": {
-        "number": "§ 4",
-        "title": "Où nous allons.",
-        "lead": "Dans l'ordre et sans dates : nous annonçons une chose quand elle tourne.",
-        "story": "Lire notre histoire",
-        "steps": {
-          "now": {
-            "title": "Maintenant",
-            "body": "{names} se construisent au grand jour : code public, inscriptions fermées."
-          },
-          "next": {
-            "title": "Ensuite",
-            "body": "Les premiers clients.",
-            "points": [
-              "La vérification de Verikora pour les entreprises",
-              "Les boutiques de Folioviv",
-              "Krizaka Entreprise : modules sur mesure, IA souveraine, maintenance"
-            ]
-          },
-          "later": {
-            "title": "Plus tard",
-            "body": "D'autres produits utiles, sur la même pile ouverte.",
-            "points": ["Chaque nouveau produit sur Sovkora et Krizaka UI"]
-          }
-        }
       },
       "visuals": {
         "sovkora": {
@@ -547,7 +524,7 @@
     },
     "footer": {
       "tagline": "Un studio logiciel à Montréal, qui construit des produits open source et tout ce qui les porte.",
-      "story": "Notre histoire",
+      "about": "À propos",
       "contact": "Contact",
       "privacy": "Confidentialité",
       "terms": "Conditions",
@@ -661,6 +638,57 @@
         "other": "L'envoi a échoué. Écrivez-nous sur GitHub Discussions en attendant."
       },
       "privacy": "Vos coordonnées servent uniquement à vous répondre (Loi 25)."
+    },
+    "about": {
+      "eyebrow": "À propos",
+      "metaTitle": "À propos de Krizaka",
+      "title": "À propos de Krizaka.",
+      "lead": "Krizaka fait des logiciels pour les gestionnaires d'immeubles et les petites entreprises.",
+      "company": {
+        "title": "L'entreprise.",
+        "legalName": "Nom légal",
+        "neq": "Numéro d'entreprise du Québec (NEQ)",
+        "place": "Lieu",
+        "state": "État des produits",
+        "law": "Loi 25",
+        "lawLine": "Krizaka est soumise à la Loi 25.",
+        "lawLink": "Lire la politique de confidentialité"
+      },
+      "question": {
+        "title": "Tout est parti d'une question.",
+        "body": "Où mon document a-t-il été lu, par quel modèle, et qui voit le résultat ? Un logiciel qui ne sait pas répondre demande qu'on le croie sur parole."
+      },
+      "name": {
+        "title": "D'où vient le nom.",
+        "passage": [
+          "Krizaka n'est pas un mot du dictionnaire. Aux oreilles du fondateur, il sonne d'abord comme The King of Fighters et les salles d'arcade de sa jeunesse : la pièce glissée dans la fente, les manches serrées, la revanche demandée tout de suite.",
+          "Il sonne aussi comme korassa, <b>كراسة</b>, le mot arabe pour le cahier. Celui de l'école, qu'on remplit à l'encre bleue en laissant une marge pour la correction.",
+          "Deux souvenirs, un seul nom : jouer sérieusement, et tout noter."
+        ]
+      },
+      "work": {
+        "title": "Nous travaillons avec des agents.",
+        "body": "Nos logiciels sont écrits par des agents d'IA, à partir d'un même tableau. Une personne garde chaque décision qui ne peut pas se défaire.",
+        "link": "Voir Krizaka Agents"
+      },
+      "next": {
+        "title": "La suite.",
+        "lead": "Dans l'ordre et sans dates : nous annonçons une chose quand elle tourne.",
+        "soon": {
+          "title": "Ensuite",
+          "body": "Les premiers clients.",
+          "points": ["La vérification de Verikora pour les entreprises", "Les boutiques de Folioviv"]
+        },
+        "later": {
+          "title": "Plus tard",
+          "body": "D'autres produits utiles, sur la même pile ouverte."
+        }
+      },
+      "blog": {
+        "before": "L'histoire complète, chapitre par chapitre, se lit sur ",
+        "link": "le blogue",
+        "after": "."
+      }
     },
     "story": {
       "intro": {
@@ -1120,6 +1148,7 @@
       "text": "L'adresse a peut-être changé.",
       "label": "Pour revenir",
       "home": "Accueil",
+      "about": "À propos",
       "contact": "Contact"
     },
     "legal": {

@@ -20,7 +20,7 @@ const home = (locale) => renderAt(PAGE, `/${locale}`, { params: Promise.resolve(
 const wordsOf = (locale) => getDictionary(locale).site.home;
 const messagesOf = (locale) => JSON.parse(read(`messages/${locale}.json`)).site.home;
 
-/** The words the home itself says; the rest of `site.home` is /story's and the watch pages' (krizaka-internal#8103, #8104). */
+/** The words the home itself says; the rest of `site.home` is /story's and the watch pages' (krizaka-internal#8104). */
 const spoken = (locale) => {
   const { hero, state, products, libraries, services, ways, closing } = messagesOf(locale);
   const own = {
@@ -287,9 +287,8 @@ test("nothing of the former homes is left: no FAQ, no section file, no word that
     assert.ok(!existsSync(`app/components/home/${name}.tsx`), `${name} came back`);
   for (const file of ["app/components/ProductFaq.tsx", "app/components/home/home.css", "lib/direction.ts"])
     assert.ok(!existsSync(file), `${file} came back`);
-  // /story and the watch pages still read « engine », « stack », « visuals », « showcase » and « films » (krizaka-internal#8104);
-  // « direction » waits for krizaka-internal#8103, which moves it.
-  const kept = ["engine", "stack", "direction", "visuals", "showcase", "films"];
+  // /story and the watch pages still read these (krizaka-internal#8104).
+  const kept = ["engine", "stack", "visuals", "showcase", "films"];
   for (const locale of LOCALES) {
     const { site } = getDictionary(locale);
     assert.equal(site.faq, undefined, `${locale}: site.faq`);

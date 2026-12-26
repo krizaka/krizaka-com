@@ -22,8 +22,8 @@ test("the home never denies the visit counter the privacy page describes", () =>
 test("Kridoc has one stage: read from @krizaka/org, never typed in the « later » list", () => {
   assert.equal(PRODUCTS.find((p) => p.id === "kridoc").status, org.products.find((p) => p.id === "kridoc").status);
   for (const l of ["fr", "en"]) {
-    const later = JSON.stringify(messages(l).site.home.direction.steps.later);
-    assert.doesNotMatch(later, /kridoc/i, `${l}: Kridoc's stage is the « now » list's, not a typed second one`);
+    const later = JSON.stringify(messages(l).site.about.next);
+    assert.doesNotMatch(later, /kridoc/i, `${l}: Kridoc's stage is the org's, not a typed second one`);
   }
 });
 

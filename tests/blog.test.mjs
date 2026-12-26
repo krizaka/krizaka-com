@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
+import { family } from "@krizaka/org";
+import { BLOG_HOME } from "../lib/site.ts";
 import { misplaced, SITE_AREA_NAMES } from "../scripts/bunny-layout.mjs";
 import { linksOf, renderAt } from "./helpers/render.mjs";
 
@@ -17,6 +19,16 @@ test("only the footer's family strip links to the blog (founder, 2026-11-01): no
     assert.equal(linksOf(strip).filter((link) => link.href === "https://blog.krizaka.com").length, 1, l);
   }
   for (const l of ["en", "fr"]) assert.equal(messages(l).site.menu.blog, undefined, `${l}: menu.blog`);
+});
+
+test("the blog's address is one rule: English at its root, French under /fr", () => {
+  assert.deepEqual(BLOG_HOME, { en: "https://blog.krizaka.com/", fr: "https://blog.krizaka.com/fr/" });
+  assert.equal(BLOG_HOME.en, `${family.find((member) => member.kind === "blog").urls.site}/`, "the org's address");
+  // A page or a redirect that writes the address itself would miss the rule.
+  for (const f of ["app/[locale]/about/page.tsx", "lib/product-redirects.ts"]) {
+    assert.match(read(f), /BLOG_HOME/, f);
+    assert.doesNotMatch(read(f), /https:\/\/blog\./, f);
+  }
 });
 
 test("the home has no blog section any more (two views, 2026-10-17): the blog is reached from the footer", () => {
