@@ -13,6 +13,7 @@ import { LIBRARIES, PRODUCTS, sentenceOf, type Member } from "@/lib/family";
 import { HOME_OFFERS, HOME_SECTIONS, spokenHostOf, type HomeSection } from "@/lib/home";
 import { asLocale, format, getDictionary, type Locale, type TranslationDictionary } from "@/lib/i18n";
 import { localized } from "@/lib/nav";
+import { isProduct } from "@/lib/product-status";
 import { localizedMetadata } from "@/lib/seo";
 
 interface Props {
@@ -107,7 +108,7 @@ function Hero({ locale, site }: Part) {
 /** The hero goes straight into the products: their heading is for a screen reader and for the bar's first link. */
 function Products({ locale, site }: Part) {
   const { title, label } = site.home.products;
-  const states: Partial<Record<Member["status"], { long: string }>> = site.nav.status; // a released product says none
+  const states: Partial<Record<Member["status"], { long: string }>> = site.nav.status; // a released product says none, nor the method
   return (
     <Section aria-labelledby="products" spacing="sm">
       <h2 id="products" className="sr-only">
@@ -126,7 +127,7 @@ function Products({ locale, site }: Part) {
               </h3>
             }
           >
-            {states[member.status] && <span>{states[member.status]?.long}.</span>}
+            {isProduct(member) && states[member.status] && <span>{states[member.status]?.long}.</span>}
             <SiteLink url={member.urls.site} />
           </Row>
         ))}
