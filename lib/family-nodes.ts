@@ -2,6 +2,7 @@
    never an id typed here. Words are messages (`site.structuredData.family.<id>`). Pure, so tests import it. */
 
 import { org } from "@krizaka/org";
+import { isProduct } from "./product-status.ts";
 import { SITE_URL } from "./site.ts";
 
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -18,7 +19,7 @@ const LANGUAGE_OF: Readonly<Record<string, string>> = {
 /** Its source is public under the Functional Source License, not Apache: the node names that licence. */
 const FSL_IDS: readonly string[] = ["kridoc"];
 
-const isFamily = (m: Member) => (m.group === "products" || m.group === "open-source") && m.visibility === "public";
+const isFamily = (m: Member) => (isProduct(m) || m.group === "open-source") && m.visibility === "public";
 export const familyMembers = (): Member[] => org.members.filter(isFamily);
 export const familyIds = (): string[] => familyMembers().map((m) => m.id);
 

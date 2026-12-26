@@ -183,7 +183,7 @@
       },
       "products": {
         "title": "Nos produits.",
-        "label": "Les produits de Krizaka",
+        "label": "Les produits et la méthode de Krizaka",
         "engineUse": "Sur Sovkora · {use}",
         "enginePlanned": "Sur Sovkora, prévu · {use}",
         "flow": {

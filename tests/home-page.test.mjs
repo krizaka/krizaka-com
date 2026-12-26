@@ -102,7 +102,7 @@ test("the first screen has one action", async () => {
   }
 });
 
-test("the five products come from the org with their site", async () => {
+test("the four products and Krizaka Agents come from the org with their site", async () => {
   const names = ["Sovkora", "Verikora", "Folioviv", "Kridoc", "Krizaka Agents"];
   assert.deepEqual(
     PRODUCTS.map((member) => member.name),
@@ -115,7 +115,9 @@ test("the five products come from the org with their site", async () => {
       const said = textOf(`<li${rows[i]}`);
       assert.ok(said.startsWith(member.name), `${locale}: row ${i + 1} is ${member.name}`);
       assert.ok(said.includes(sentenceOf(member, locale)), `${locale}: ${member.name} says the org's sentence`);
-      assert.match(said, locale === "fr" ? /En développement\./ : /In development\./, `${locale}: its state`);
+      // Krizaka Agents is the method the products are built with: no word announces it as a product to come.
+      const state = locale === "fr" ? "En développement." : "In development.";
+      assert.equal(said.includes(state), member.id !== "agents", `${locale}: ${member.name}, its state`);
       assert.match(
         rows[i],
         /<div class="[^"]*\btext-body-sm text-fg-secondary\b/,
@@ -126,6 +128,11 @@ test("the five products come from the org with their site", async () => {
       assert.deepEqual(linksOf(rows[i]), [{ href: member.urls.site, text: host, current: undefined }]);
     }
   }
+});
+
+test("the list says it holds the products and the method", async () => {
+  const names = { fr: "Les produits et la méthode de Krizaka", en: "Krizaka’s products and method" };
+  for (const locale of LOCALES) assert.ok((await home(locale)).includes(`aria-label="${names[locale]}"`), locale);
 });
 
 test("no product row links its code", async () => {
