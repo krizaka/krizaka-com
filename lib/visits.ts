@@ -1,8 +1,9 @@
 /**
  * The cookieless visit count of krizaka.com (krizaka-internal#4122): `proxy.ts` hands each page request here, `@krizaka/visits` keeps
- * one row per (page, day, referrer domain) and nothing else. No cookie, no identifier, no address, no user agent is stored; known
- * bots are not counted; the table is capped per day. Without `DATABASE_VISITS_URL`, or when the write fails, nothing is counted and
- * the page is served as if this did not exist.
+ * one row per (page, UTC day, referrer domain) and nothing else: the row's two utm values are never passed, so they stay empty. No
+ * cookie, no identifier, no address, no user agent is stored; known bots are not counted; the table is capped per day. Without
+ * `DATABASE_VISITS_URL`, or when the write fails, nothing is counted and the page is served as if this did not exist. The store
+ * writes version 2 of the package's schema: krizaka-infra (`scripts/visits-migrate.sh`) applies it before a release that needs it.
  */
 import { dbVisitStore, recordVisit, type Query as VisitQuery, type VisitStore } from "@krizaka/visits";
 import { Pool } from "pg";
@@ -12,6 +13,9 @@ export const VISITS_SITE = "www";
 
 /** Hosts whose referrals are the site itself. */
 const OWN_HOSTS = ["krizaka.com", "www.krizaka.com"] as const;
+
+/** The zone of a visit's day: the stored days and the windows of the daily push (lib/visit-metrics.ts) are UTC days. */
+const DAY_ZONE = "UTC";
 
 let store: VisitStore | null | undefined;
 
@@ -63,6 +67,6 @@ export function countVisit(
     target,
     { site: VISITS_SITE, path: pathname, referer: headers.get("referer"), userAgent: headers.get("user-agent") },
     now,
-    { ownHosts: OWN_HOSTS, onError: () => undefined },
+    { timeZone: DAY_ZONE, ownHosts: OWN_HOSTS, onError: () => undefined },
   );
 }

@@ -34,9 +34,48 @@ test("a page visit counts one row: path, UTC day, referrer domain; nothing else"
   assert.equal(ok, true);
   assert.deepEqual(
     [...rows.keys()].map((k) => JSON.parse(k)),
-    [{ site: "www", page: "/fr/story", day: "2026-11-17", referrerDomain: "google.com" }],
+    [
+      {
+        site: "www",
+        page: "/fr/story",
+        day: "2026-11-17",
+        referrerDomain: "google.com",
+        utmSource: "",
+        utmCampaign: "",
+      },
+    ],
   );
-  assert.doesNotMatch([...rows.keys()].join(), /Mozilla|someone|utm/);
+  assert.doesNotMatch([...rows.keys()].join(), /Mozilla|someone|utm=x/);
+});
+
+test("a campaign in the address or in the referrer is not kept: both utm values stay empty", async () => {
+  const { rows, store } = recorder();
+  const campaign = "utm_source=newsletter&utm_campaign=launch";
+  await countVisit(
+    headers({ "user-agent": SAFARI, referer: `https://news.example/post?${campaign}` }),
+    `/fr/story?${campaign}`,
+    NOW,
+    store,
+  );
+  const [row] = [...rows.keys()].map((k) => JSON.parse(k));
+  assert.deepEqual(
+    [row.page, row.referrerDomain, row.utmSource, row.utmCampaign],
+    ["/fr/story", "news.example", "", ""],
+  );
+  assert.doesNotMatch(JSON.stringify(row), /newsletter|launch/);
+});
+
+test("the day is the UTC day, whatever the time zone of the server", async () => {
+  const serverZone = process.env.TZ;
+  process.env.TZ = "America/Toronto"; // 00:30 UTC is still the day before there
+  try {
+    const { rows, store } = recorder();
+    await countVisit(headers({ "user-agent": SAFARI }), "/fr", new Date("2026-11-18T00:30:00Z"), store);
+    assert.equal(JSON.parse([...rows.keys()][0]).day, "2026-11-18");
+  } finally {
+    if (serverZone === undefined) delete process.env.TZ;
+    else process.env.TZ = serverZone;
+  }
 });
 
 test("a bot, a prefetch and our own links count for nothing or for no source", async () => {
