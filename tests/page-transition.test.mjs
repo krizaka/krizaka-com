@@ -5,6 +5,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import postcss from "postcss";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { SpeedLines } from "@krizaka/ui/speed-lines";
 
 import { cssDecls, cssRoot, cssSelectors, hasCode, importsFrom, jsxAll } from "./helpers/source.mjs";
 import { renderAt } from "./helpers/render.mjs";
@@ -13,7 +16,8 @@ const LAYOUT = "app/[locale]/layout.tsx";
 const WRAPPER = "app/components/RoutePageTransition.tsx";
 const BAR = "app/components/SiteBar.tsx";
 const CSS = "app/globals.css";
-const library = postcss.parse(readFileSync(new URL(import.meta.resolve("@krizaka/ui/motion.css")), "utf8"));
+const sheetOf = (name) => postcss.parse(readFileSync(new URL(import.meta.resolve(`@krizaka/ui/${name}`)), "utf8"));
+const [library, blocks] = [sheetOf("motion.css"), sheetOf("blocks.css")];
 
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const ALLOWED = "(prefers-reduced-motion: no-preference)";
@@ -64,19 +68,44 @@ test("with reduced motion the page is there at once: the library cuts every view
   assert.deepEqual(cuts, [[REDUCED, "animation: none !important"]]);
 });
 
-/** The classes of the library that run an animation for ever. */
-function endlessClasses() {
-  const names = new Set();
-  library.walkDecls(/^animation(-iteration-count)?$/, ({ value, parent }) => {
-    if (!/\binfinite\b/.test(value)) return;
-    for (const [, name] of parent.selector.matchAll(/\.([\w-]+)/g)) names.add(name);
-  });
-  return names;
+/** The rules that run an animation for ever, in every stylesheet the home wears. */
+function endlessRules() {
+  const rules = new Set();
+  for (const sheet of [library, blocks, cssRoot(CSS)])
+    sheet.walkDecls(/^animation(-iteration-count)?$/, ({ value, parent }) => {
+      if (/\binfinite\b/.test(value)) for (const selector of parent.selectors) rules.add(selector);
+    });
+  return [...rules];
 }
 
+/** Every class and attribute a selector names is in the page: `[data-animated] .kzb-bird` needs both. What a `:is(…)` allows is left
+    out, so a rule is at times said to play when it does not, never the other way. */
+function plays(selector, html) {
+  const named = selector.replaceAll(/:[\w-]+(\([^)]*\))?/g, "");
+  const worn = new Set([...html.matchAll(/\bclass="([^"]*)"/g)].flatMap(([, value]) => value.split(/\s+/)));
+  const classes = [...named.matchAll(/\.([\w-]+)/g)].map(([, name]) => name);
+  const attributes = [...named.matchAll(/\[([^\]]+)\]/g)].map(([, attribute]) => attribute);
+  return (
+    classes.every((name) => worn.has(name)) &&
+    attributes.every((attribute) => html.includes(attribute.includes("=") ? ` ${attribute}` : ` ${attribute}=`))
+  );
+}
+
+/** What moves for ever in a page: the rules it plays, and a mark that lives, which carries its own <style>. */
+const endlessIn = (html) => [
+  ...endlessRules().filter((selector) => plays(selector, html)),
+  ...(html.match(/\binfinite\b/g) ?? []),
+];
+
+test("the guard sees the loops of both stylesheets of the library, and a block that wears one", () => {
+  for (const loop of [".kz-loader-trace", ".kz-speed[data-speed-animated] .kz-speed-lines"])
+    assert.ok(endlessRules().includes(loop), loop);
+  const lines = (props) => renderToStaticMarkup(createElement(SpeedLines, props));
+  assert.notDeepEqual(endlessIn(lines({ animated: true })), []);
+  assert.deepEqual(endlessIn(lines({ animated: false })), []);
+});
+
 test("at rest nothing on the home runs for ever: not a mark, not a loop of the library", async () => {
-  const endless = endlessClasses();
-  assert.ok(endless.size > 5, "the library's loops were read");
   for (const locale of ["fr", "en"]) {
     const params = Promise.resolve({ locale });
     const drawn = [
@@ -85,12 +114,6 @@ test("at rest nothing on the home runs for ever: not a mark, not a loop of the l
       await renderAt("app/components/SiteFooter.tsx", `/${locale}`),
     ].join("");
     assert.match(drawn, /<svg/, "the marks are drawn");
-    // A mark that lives carries its own <style>.
-    assert.doesNotMatch(drawn, /\binfinite\b/);
-    const worn = [...drawn.matchAll(/\bclass="([^"]*)"/g)].flatMap(([, value]) => value.split(/\s+/));
-    assert.deepEqual(
-      worn.filter((name) => endless.has(name)),
-      [],
-    );
+    assert.deepEqual(endlessIn(drawn), []);
   }
 });
