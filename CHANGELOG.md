@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.49.0](https://github.com/krizaka/krizaka-com/compare/v0.48.0...v0.49.0) (2026-12-26)
+
+
+### Features
+
+* **motion:** one page change, opacity only, and the two languages cross-fade ([#897](https://github.com/krizaka/krizaka-com/issues/897)) ([db463dc](https://github.com/krizaka/krizaka-com/commit/db463dc109aa455c17751266574b04736f88700e))
+
 ## [0.48.0](https://github.com/krizaka/krizaka-com/compare/v0.47.2...v0.48.0) (2026-12-26)
 
 
