@@ -1,21 +1,15 @@
-import { siteUrlOf } from "../lib/product-hosts.ts";
+import { PRODUCT_IDS, siteUrlOf } from "../lib/product-hosts.ts";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { siteById } from "@krizaka/ui/sites";
 import { existsSync, readFileSync } from "node:fs";
-import { PRODUCT_RECORDS, constString, records } from "./helpers/source.mjs";
-import { PRODUCTS } from "../lib/products.ts";
 import { linksOf, renderAt } from "./helpers/render.mjs";
 
 // The bar holds this site's own pages only; every other Krizaka site is in the footer's family strip (krizaka-internal#8101).
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const messages = (lang) => JSON.parse(read(`messages/${lang}.json`));
 const squashed = (file) => read(file).replaceAll(/\s+/g, " ");
-const products = PRODUCT_RECORDS();
-const motionSite = constString("lib/stack.ts", "LAB_SITE");
-const stack = records("lib/stack.ts", "STACK")
-  .filter((p) => p.url)
-  .map(({ id, name, url }) => ({ id, name, url: url === "LAB_SITE" ? motionSite : url }));
+const { LIBRARIES, PRODUCTS } = await import("@/lib/family");
 
 test("the bar is Products, Services, About and Contact", async () => {
   const words = {
@@ -61,35 +55,20 @@ test("every link to the products leads to the home's section, never to /products
   for (const f of ["lib/llms-sections.ts"]) assert.doesNotMatch(read(f), /\/en\/products/, f);
 });
 
-test("the family: every product on its own site, the stack on its subdomains, and GitHub", () => {
-  assert.deepEqual(
-    products.map((p) => p.id),
-    ["sovkora", "verikora", "folioviv", "kridoc"],
-  );
-  // A product is reached at its public address, its commercial www domain (@krizaka/org) — never a code-name or dev host.
-  for (const p of products) {
-    assert.equal(p.siteUrl, siteUrlOf(p.id), p.id);
-  }
-  assert.deepEqual(stack, [
-    { id: "ui", name: "Krizaka UI", url: "https://ui.krizaka.com" },
-    { id: "motion", name: "Krizaka Lab", url: "https://lab.krizaka.com" },
-    { id: "java", name: "Krizaka Java", url: "https://java.krizaka.com" },
-    { id: "ts", name: "Krizaka TypeScript", url: "https://ts.krizaka.com" },
-  ]);
-  // the family's own list is @krizaka/ui's: the site's stack must agree with it
-  for (const s of stack.filter((x) => siteById(x.id)))
-    assert.equal(siteById(s.id).url, s.url, `@krizaka/ui/sites: ${s.id}`);
+test("the family: every product and every library is linked at its own site", () => {
+  // A product is reached at its public address, its commercial www domain (@krizaka/org), never a code-name or dev host.
+  for (const id of PRODUCT_IDS) assert.equal(PRODUCTS.find((p) => p.id === id)?.urls.site, siteUrlOf(id), id);
+  // The bar and the footer of every Krizaka site read @krizaka/ui's list: the org's must agree with it.
+  for (const { id, urls } of [...PRODUCTS, ...LIBRARIES].filter((m) => siteById(m.id)))
+    assert.equal(siteById(id).url, urls.site, `@krizaka/ui/sites: ${id}`);
   assert.equal(siteById("krizaka").url, "https://www.krizaka.com");
 });
 
-test("the products' statuses: all four in development (Sovkora left Dev preview on 2026-10-25; the checklists gate it: tests/dev-preview.test.mjs)", () => {
-  const status = Object.fromEntries(PRODUCTS.map((p) => [p.id, p.status]));
-  assert.deepEqual(status, {
-    sovkora: "development",
-    verikora: "development",
-    folioviv: "development",
-    kridoc: "development",
-  });
+test("the five products are in development (the checklists gate Dev preview: tests/dev-preview.test.mjs)", () => {
+  assert.deepEqual(
+    PRODUCTS.map((p) => [p.id, p.status]),
+    ["sovkora", "verikora", "folioviv", "kridoc", "agents"].map((id) => [id, "development"]),
+  );
 });
 
 test("no family switcher on www.krizaka.com: the family is in the footer, @krizaka/ui's SiteFooter, no copy here", () => {

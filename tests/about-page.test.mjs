@@ -132,13 +132,11 @@ test("the links follow the reader's language", async () => {
   }
 });
 
-test("the page is in the sitemap and in llms.txt", async () => {
+test("the page is in the sitemap", async () => {
   const { default: sitemap } = await import("@/app/sitemap");
   const urls = sitemap().map((entry) => entry.url);
   for (const locale of LOCALES)
     assert.equal(urls.filter((url) => url === `https://www.krizaka.com/${locale}/about`).length, 1, locale);
-  const { LLMS_TEMPLATES } = await import("@/lib/llms-sections");
-  assert.match(LLMS_TEMPLATES["llms.txt"], /- About .*: \{\{SITE_URL\}\}\/en\/about$/m);
 });
 
 // Safari takes a list without a marker (`list-style: none`) for a layout and drops its role; an empty marker keeps it.
@@ -153,6 +151,13 @@ test("a list without a bullet is still a list in Safari", async () => {
 
 test("the page is static and draws no figure", async () => {
   assert.doesNotMatch(read(PAGE), /"use client"|useEffect|setInterval/);
-  for (const locale of LOCALES)
-    assert.doesNotMatch(await about(locale), /<(?:img|figure|video|audio|canvas|script|iframe)\b/, locale);
+  for (const locale of LOCALES) {
+    const html = await about(locale);
+    assert.doesNotMatch(html, /<(?:img|figure|video|audio|canvas|iframe)\b/, locale);
+    assert.equal(
+      html.split("<script").length,
+      html.split('<script type="application/ld+json"').length,
+      `${locale}: data only`,
+    );
+  }
 });

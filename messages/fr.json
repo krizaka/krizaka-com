@@ -1,22 +1,4 @@
 {
-  "footer": {
-    "product": "Produit",
-    "solutions": "Solutions",
-    "legal": "Légal",
-    "documentation": "Documentation",
-    "architecture": "Fonctionnement",
-    "privacy": "Confidentialité",
-    "terms": "Conditions",
-    "openSource": "Open Source",
-    "explore": "Explorer",
-    "community": "Communauté",
-    "contact": "Contact",
-    "demos": "Démos",
-    "packages": "Packages",
-    "editions": "Éditions",
-    "github": "GitHub",
-    "tagline": "Le moteur d'orchestration IA souverain, open source. Conçu au Québec."
-  },
   "site": {
     "manifest": {
       "description": "Pour les gestionnaires d'immeubles et les petites entreprises."
@@ -33,30 +15,12 @@
     },
     "nav": {
       "status": {
-        "design": {
-          "label": "En conception",
-          "long": "En conception"
-        },
-        "upcoming": {
-          "label": "Bientôt",
-          "long": "Bientôt disponible"
-        },
-        "construction": {
-          "label": "En construction",
-          "long": "En construction"
-        },
-        "development": {
-          "label": "En développement",
-          "long": "En développement"
-        },
-        "paused": {
-          "label": "En pause",
-          "long": "En pause"
-        },
-        "devPreview": {
-          "label": "Préversion dev",
-          "long": "Préversion de développement"
-        }
+        "design": "En conception",
+        "upcoming": "Bientôt disponible",
+        "construction": "En construction",
+        "development": "En développement",
+        "paused": "En pause",
+        "devPreview": "Préversion de développement"
       },
       "company": {
         "products": {
@@ -77,8 +41,8 @@
       "source": "Code source"
     },
     "home": {
+      "metaTitle": "Krizaka : des logiciels pour les entreprises d'ici",
       "hero": {
-        "eyebrow": "Studio logiciel · Montréal, Québec",
         "title": ["Des logiciels pour les entreprises d'ici.", "Faits à Montréal."],
         "lead": "Pour les gestionnaires d'immeubles et les petites entreprises.",
         "action": "Nous contacter"
@@ -124,17 +88,11 @@
       }
     },
     "footer": {
-      "tagline": "Un studio logiciel à Montréal, qui construit des produits open source et tout ce qui les porte.",
       "about": "À propos",
       "contact": "Contact",
-      "privacy": "Confidentialité",
-      "terms": "Conditions",
-      "madeIn": "Fait à Montréal · Apache-2.0",
-      "repositories": "Tous les dépôts",
       "changelog": "Journal des changements",
       "services": "Nos services",
       "label": "Pied de page",
-      "openSourceColumn": "Open source",
       "companyColumn": "Krizaka"
     },
     "contactForm": {
@@ -212,7 +170,6 @@
       "privacy": "Vos coordonnées servent uniquement à vous répondre (Loi 25)."
     },
     "about": {
-      "eyebrow": "À propos",
       "metaTitle": "À propos de Krizaka",
       "title": "À propos de Krizaka.",
       "lead": "Krizaka fait des logiciels pour les gestionnaires d'immeubles et les petites entreprises.",
@@ -281,7 +238,7 @@
           "revealed": "Adresse du responsable",
           "form": "Ou écrire par le formulaire de contact"
         },
-        "metaTitle": "Politique de confidentialité — Krizaka",
+        "metaTitle": "Politique de confidentialité de krizaka.com",
         "metaDescription": "Ce que krizaka.com collecte (le formulaire de contact seulement), pourquoi, où cela va, qui le traite, et vos droits selon la Loi 25 du Québec, la LPRPDE et le RGPD.",
         "title": "Politique de confidentialité",
         "updated": "Dernière mise à jour : 17 novembre 2026",
@@ -415,7 +372,7 @@
         ]
       },
       "terms": {
-        "metaTitle": "Conditions d'utilisation — Krizaka",
+        "metaTitle": "Conditions d'utilisation de krizaka.com",
         "metaDescription": "Conditions d'utilisation de krizaka.com, des logiciels ouverts et des briques publiés par Krizaka, et de l'environnement de développement hébergé.",
         "title": "Conditions d'utilisation",
         "sections": [
@@ -478,7 +435,6 @@
       }
     },
     "contactPage": {
-      "eyebrow": "Contact",
       "metaTitle": "Contact : écrire à l'équipe de Krizaka",
       "title": "Écrivez à l'équipe.",
       "lead": "Un membre de l'équipe lit chaque message et répond en français ou en anglais.",
@@ -494,28 +450,9 @@
       "issues": "{name} : ouvrir une issue",
       "publicNote": "Ne publiez jamais de donnée personnelle ni de faille de sécurité en public."
     },
-    "structuredData": {
-      "organization": "Krizaka (Technologies Krizaka Inc.) est un studio logiciel montréalais qui construit des produits open source — Sovkora, Verikora et Folioviv, chacun sur son propre site — et la pile qui les porte : Krizaka UI (ui.krizaka.com) et Krizaka Java (java.krizaka.com).",
-      "family": {
-        "sovkora": "Moteur d'orchestration d'IA souverain et sur site : conversation, connaissances, tâches et automatisation chez vous.",
-        "ui": "Le design system de Krizaka : composants React et React Native, tokens, icônes, polices et graphiques.",
-        "java": "Les briques Spring Boot de chaque service Krizaka, publiées sur Maven Central sous com.krizaka.",
-        "ts": "Les briques TypeScript partagées par chaque application web Krizaka : clients typés, formulaires, requêtes et outillage.",
-        "lab": "Le labo de Krizaka : expériences et prototypes ouverts avant qu’ils deviennent des produits ou des bibliothèques.",
-        "rust": "Les briques Rust des applications de bureau Krizaka : des crates de règles pures et des plugins Tauri.",
-        "verikora": "Des baux, contrats et factures lus et vérifiés par Sovkora. En développement.",
-        "folioviv": "Vos rendez-vous, vos factures et vos taxes, réglés, pour les salons, studios et travailleurs autonomes du Québec. En développement.",
-        "kridoc": "Stockage de documents et fichiers d'entreprise, pensé pour la Loi 25 du Québec. En développement."
-      },
-      "socialImage": {
-        "tagline": "Des logiciels open source, faits à Montréal.",
-        "line": "Krizaka UI · Krizaka Java · Sovkora · Verikora · Folioviv"
-      }
-    },
     "changelog": {
       "metaTitle": "Journal des changements : ce que Krizaka a livré",
       "metaDescription": "Ce qui a changé, version par version, dans Krizaka UI, Krizaka Java et nos produits : nouveautés, corrections, sécurité et ruptures.",
-      "eyebrow": "Journal des changements",
       "title": "Ce qui a été livré",
       "lead": "L'essentiel de chaque version de Krizaka, la plus récente d'abord, lu dans les versions elles-mêmes, pas écrit pour la page.",
       "runs": "Ce site tourne en v{version}.",

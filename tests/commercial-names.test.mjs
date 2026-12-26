@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { CODE_NAMES, brandOf, catalogueValues, findCodeNames } from "@krizaka/org";
-import { PRODUCTS } from "../lib/products.ts";
+import { PRODUCT_IDS, siteUrlOf } from "../lib/product-hosts.ts";
 import { renderAt, textOf } from "./helpers/render.mjs";
+
+const { PRODUCTS } = await import("@/lib/family");
 
 // Commercial names (Oussama, 2026-11-01, krizaka-internal#2103): the site shows Verikora, Folioviv and Sovkora; the code names
 // (verikora, folioviv, sovkora) stay in ids, addresses and repositories, never in a rendered word.
@@ -11,22 +13,25 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("the home's product cards carry the commercial names, read from @krizaka/org", () => {
   const byId = Object.fromEntries(PRODUCTS.map((p) => [p.id, p.name]));
-  assert.deepEqual(byId, { sovkora: "Sovkora", verikora: "Verikora", folioviv: "Folioviv", kridoc: "Kridoc" });
-  assert.doesNotMatch(
-    read("lib/products.ts"),
-    /name: "(Verikora|Folioviv|Sovkora|Sovkora|Verikora|Folioviv)"/,
-    "the name is data, never typed",
-  );
+  assert.deepEqual(byId, {
+    sovkora: "Sovkora",
+    verikora: "Verikora",
+    folioviv: "Folioviv",
+    kridoc: "Kridoc",
+    agents: "Krizaka Agents",
+  });
+  assert.doesNotMatch(read("lib/family.ts"), /name: "/, "the name is data, never typed");
 });
 
 test("the public addresses are the commercial www domains (founder, 2026-11-04): no code-name host is linked", () => {
-  assert.deepEqual(Object.fromEntries(PRODUCTS.map((p) => [p.id, p.siteUrl])), {
+  assert.deepEqual(Object.fromEntries(PRODUCTS.map((p) => [p.id, p.urls.site])), {
     sovkora: "https://www.sovkora.com",
     verikora: "https://www.verikora.com",
     folioviv: "https://www.folioviv.com",
     kridoc: "https://www.kridoc.com",
+    agents: "https://agents.krizaka.com",
   });
-  for (const p of PRODUCTS) assert.equal(p.siteUrl, new URL(brandOf(p.id).domains.site).origin, p.id);
+  for (const id of PRODUCT_IDS) assert.equal(siteUrlOf(id), new URL(brandOf(id).domains.site).origin, id);
 });
 
 test("no code name in a message or in the llms files", () => {
@@ -35,7 +40,6 @@ test("no code name in a message or in the llms files", () => {
     const pieces = f.endsWith(".json") ? catalogueValues(JSON.parse(read(f))) : [["", read(f)]];
     for (const [key, text] of pieces) assert.deepEqual(findCodeNames(text), [], `${f} ${key}`);
   }
-  assert.ok(readdirSync(new URL("../content", import.meta.url)).length > 0);
 });
 
 test("the home names Sovkora, Verikora and Folioviv in both languages, and no retired name", async () => {

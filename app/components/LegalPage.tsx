@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import PrivacyOfficer from "./PrivacyOfficer";
 import ReadingPage from "./ReadingPage";
-import { format, getDictionary } from "@/lib/i18n";
-import { buildAlternates, shareMetadata } from "@/lib/seo";
+import { format, getDictionary, type Locale } from "@/lib/i18n";
+import { localizedMetadata } from "@/lib/seo";
 import { COMPANY } from "@/lib/site";
 
 /* The texts name the company from `COMPANY` (lib/site.ts: its legal name and NEQ, as the REQ publishes them). They describe what
@@ -14,16 +14,15 @@ export interface LegalPageProps {
   params: Promise<{ locale: string }>;
 }
 
-/** The metadata of a legal page: its title, description, alternates and its own share card, from site.legal.<page>. */
+const shareOf = (locale: Locale, page: LegalKind) => {
+  const { metaTitle: title, metaDescription: description } = getDictionary(locale).site.legal[page];
+  return { title, description };
+};
+
+/** The metadata of a legal page, from site.legal.<page>. */
 export async function legalMetadata({ params }: LegalPageProps, page: LegalKind): Promise<Metadata> {
   const { locale } = await params;
-  const doc = getDictionary(locale).site.legal[page];
-  return {
-    title: doc.metaTitle,
-    description: doc.metaDescription,
-    alternates: buildAlternates(locale, `/${page}`),
-    ...shareMetadata(locale, `/${page}`, { title: doc.title, description: doc.metaDescription }),
-  };
+  return localizedMetadata(locale, { path: `/${page}`, en: shareOf("en", page), fr: shareOf("fr", page) });
 }
 
 /** A legal page (privacy, terms) on the reading layout: its sections come from messages → site.legal.<page>, word for word. */

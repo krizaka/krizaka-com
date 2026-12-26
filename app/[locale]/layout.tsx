@@ -8,8 +8,8 @@ import SiteFooter from "../components/SiteFooter";
 import RouteArrival from "../components/RouteArrival";
 import { JsonLd } from "../components/JsonLd";
 import { buildSiteGraph } from "@/lib/structured-data";
-import { getDictionary } from "@/lib/i18n";
-import { CDN_URL } from "@/lib/cdn";
+import { asLocale, getDictionary } from "@/lib/i18n";
+import { shareMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 /* The page blocks of @krizaka/ui (AGENTS.md §4.1): their stylesheet, imported by package path from the layout — never by
@@ -45,34 +45,15 @@ interface LayoutProps {
   params: Promise<{ locale: string }>;
 }
 
+/** What a page without its own words says: the home's title and lead. */
 export async function generateMetadata({ params }: LayoutProps): Promise<Metadata> {
   const { locale } = await params;
-  const isEn = locale === "en";
+  const { metaTitle: title, hero } = getDictionary(asLocale(locale)).site.home;
+  const description = hero.lead;
 
   return {
-    title: {
-      default: isEn
-        ? "Krizaka — open-source software studio in Montréal"
-        : "Krizaka — studio logiciel open source à Montréal",
-      template: "%s | Krizaka",
-    },
-    description: isEn
-      ? "Krizaka is an open-source software studio in Montréal, Québec. Krizaka UI and Krizaka Java, the building blocks of its products — Sovkora, Verikora, Folioviv — each on its own site."
-      : "Krizaka est un studio logiciel open source à Montréal, au Québec. Krizaka UI et Krizaka Java, les briques de ses produits — Sovkora, Verikora, Folioviv — chacun sur son propre site.",
-    keywords: [
-      "studio logiciel open source Montréal",
-      "design system React",
-      "Krizaka UI",
-      "Krizaka Java",
-      "Spring Boot",
-      "Loi 25 Québec",
-      "IA souveraine Canada",
-      "Krizaka Montréal",
-      "open-source software studio Montreal",
-      "React design system",
-      "Spring Boot building blocks",
-      "sovereign AI Quebec",
-    ],
+    title: { default: title, template: "%s | Krizaka" },
+    description,
     icons: {
       icon: [
         { url: "/favicon.svg", type: "image/svg+xml" },
@@ -94,24 +75,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
         "max-snippet": -1,
       },
     },
-    openGraph: {
-      title: isEn ? "Krizaka — open-source software studio" : "Krizaka — studio logiciel open source à Montréal",
-      description: isEn
-        ? "Sovkora, Verikora and Folioviv, built in the open on our open-source stack: Krizaka UI, Krizaka Java and Krizaka TypeScript. Made in Montréal."
-        : "Sovkora, Verikora et Folioviv, construits au grand jour sur notre pile open source : Krizaka UI, Krizaka Java et Krizaka TypeScript. Fait à Montréal.",
-      type: "website",
-      url: SITE_URL,
-      siteName: "Krizaka",
-      locale: isEn ? "en_US" : "fr_CA",
-      alternateLocale: isEn ? "fr_CA" : "en_US",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: isEn ? "Krizaka — open-source software studio" : "Krizaka — studio logiciel open source à Montréal",
-      description: isEn
-        ? "Sovkora, Verikora and Folioviv, built in the open on our open-source stack: Krizaka UI, Krizaka Java and Krizaka TypeScript. Made in Montréal."
-        : "Sovkora, Verikora et Folioviv, construits au grand jour sur notre pile open source : Krizaka UI, Krizaka Java et Krizaka TypeScript. Fait à Montréal.",
-    },
+    ...shareMetadata(locale, "", { title, description }),
   };
 }
 
@@ -145,16 +109,12 @@ export default async function RootLayout({
         {/* Applies the persisted theme (`kz-theme`), else the system's, before the first paint: no flash. The same defaultMode
             as the provider below. */}
         <ThemeScript defaultMode="system" />
-        {/* The recordings, posters and gallery come from Bunny (lib/cdn.ts): open the connection early. */}
-        <link rel="preconnect" href={CDN_URL} />
-        {/* Sitewide linked @graph: Organization · WebSite · SoftwareApplication.
-            Page-scoped schema (BreadcrumbList, FAQPage) is emitted per page. */}
+        {/* Sitewide linked @graph: Organization, WebSite, the products and the libraries.
+            Page-scoped schema (Service, AboutPage) is emitted per page. */}
         <JsonLd data={buildSiteGraph(validatedLocale)} />
         {/* Without JavaScript nothing waits to be revealed (@krizaka/ui motion.css, MotionObserver). */}
         <noscript>
-          <style>
-            {"[data-reveal],.bp-term pre>div{opacity:1!important;transform:none!important;filter:none!important}"}
-          </style>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}"}</style>
         </noscript>
       </head>
       <body className="flex min-h-dvh flex-col">

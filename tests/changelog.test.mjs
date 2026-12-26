@@ -21,7 +21,7 @@ import {
 import { CODE_NAMES, findCodeNames } from "@krizaka/org";
 import { commercialWords } from "../lib/commercial-words.ts";
 import { ownPrs, prOf, publicLinks, urlsIn } from "../lib/changelog.ts";
-import { PRODUCTS } from "../lib/products.ts";
+import { PRODUCT_IDS } from "../lib/product-hosts.ts";
 import { renderAt } from "./helpers/render.mjs";
 import { lastModified } from "../lib/lastmod.ts";
 import { FILTER_IDS, filterHref, filterOf, visibleEntries } from "../lib/changelog-filter.ts";
@@ -190,11 +190,10 @@ test("the feed is RSS 2.0 with one item per release, anchored on the page", () =
   assert.equal(anchorOf(release), "krizaka-ui-3-22-0");
 });
 
-test("the changelog route, its feed and its template exist; the page is in the sitemap", () => {
+test("the changelog route, its feed and its template exist", () => {
   assert.ok(existsSync(new URL("../app/[locale]/changelog/page.tsx", import.meta.url)));
   assert.ok(existsSync(new URL("../app/[locale]/changelog/feed.xml/route.ts", import.meta.url)));
   assert.match(read("lib/page-templates.ts"), /"\/changelog": "changelog"/);
-  assert.match(read("app/sitemap.ts"), /"\/changelog"/);
   assert.match(read("app/components/ChangelogView.tsx"), /<ChangelogPage\b/);
   assert.match(read("app/[locale]/changelog/page.tsx"), /RELEASES\.map/, "the entries come from the release data");
 });
@@ -335,7 +334,7 @@ const linkedRepositories = (text) => [
 ];
 
 test("a product's release links no code", async () => {
-  for (const product of PRODUCTS.map((one) => one.id)) {
+  for (const product of PRODUCT_IDS) {
     const shown = publicLinks(releaseOf(product, product));
     assert.equal(shown.url, undefined, product);
     assert.deepEqual(shown.changes, [{ tag: "fix", text: "Reads a lease." }], product);

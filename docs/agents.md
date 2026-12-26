@@ -24,8 +24,7 @@
   (founder, 2026-11-04, krizaka-internal#2373; overrides the code-name addresses of krizaka/.github#119): **www.verikora.com**,
   **www.folioviv.com**, **www.sovkora.com**, read from `@krizaka/org` (`brandOf(id).domains.site`, `lib/product-hosts.ts`
   `siteUrlOf`). Until a product opens there, the domain shows its « coming soon » face (krizaka/krizaka-coming-soon, team
-  krizaka-prod); the apex answers 308 with www. `lib/products.ts` carries `siteUrl` — **every public link, sitemap, llms.txt and
-  JSON-LD uses it, never a code-name host** (`www.<code>.com`, `dev.<code>.com`: the products' development addresses). `dev.<code>.com` is the development host of the code-name deployment: `noindex`, robots `Disallow: /`, every HTML page
+  krizaka-prod); the apex answers 308 with www. **Every public link, `llms.txt` and the JSON-LD use that address, never a code-name host** (`www.<code>.com`, `dev.<code>.com`: the products' development addresses). `dev.<code>.com` is the development host of the code-name deployment: `noindex`, robots `Disallow: /`, every HTML page
   answers 308 to the same path on www, and only what is called keeps serving there (`/api/*`, auth callbacks, webhooks,
   `/.well-known/*`, `/healthz` — the mobile builds and the services' server-to-server calls), with `X-Robots-Tag: noindex`.
   This repo carries **no product page, demo, gallery, journey, recording or documentation** of the products: the home's
@@ -36,7 +35,7 @@
   product anywhere — code, messages, docs, configs, manifests; the org's conformance rule `no-departed-product` proves it (history is
   allow-listed in the registry only). An old product address (`/products/<anything else>`) answers 308 with `/#products`
   (`lib/product-redirects.ts`), never a dead site.
-- **Commercial names** (Oussama, 2026-11-01, krizaka-internal#2103): the site shows **Verikora**, **Folioviv** and **Sovkora** (the engine: « Powered by Sovkora »). **The ids are the commercial ones** (founder, 2026-11-06, krizaka-internal#2659/#2686: `verikora`, `folioviv`, `sovkora`, `kridoc`, the brand ids of `@krizaka/org` ≥ 1.1; the code names are retired): in the code, the messages' keys, the Bunny manifest paths (`products/<id>/…`), the repositories and the addresses. The display name is data (`displayName(id)` of `@krizaka/org`, read by `lib/products.ts`), messages say the commercial name or take `{product}`, and `krizaka-code-names messages content` (in `npm run lint`) refuses a code name in a message or in `content/`. The built pages are checked by `npm run build` (`scripts/check-code-names.mjs`: the same rule, one narrow allow-list in `scripts/code-names-allowed.json`, an exact real npm package name with its reason, never a file or a page; `tests/code-names-check.test.mjs`). **A retired id in an incoming link still works** and is never produced: the table is `CODE_NAMES` of `@krizaka/org`, copied to `lib/retired-product-ids.json` by `scripts/gen-product-sites.mjs` (next.config.ts cannot import the ESM-only package; `tests/product-sites.test.mjs` keeps it equal) and read by `lib/product-redirects.ts` (`/products/<old>`, `/docs/<old>`) and `lib/changelog-filter.ts` (`?produit=<old>`). Two places keep wire names on purpose: the mobile apps' discovery document (`lib/services.ts`, signed, keyed by the id the shipped apps read) and the legacy Bunny migration tooling (`scripts/bunny-layout.mjs`, `scripts/cdn-assets.mjs` and their tests, which describe the old folders).
+- **Commercial names** (Oussama, 2026-11-01, krizaka-internal#2103): the site shows **Verikora**, **Folioviv** and **Sovkora** (the engine: « Powered by Sovkora »). **The ids are the commercial ones** (founder, 2026-11-06, krizaka-internal#2659/#2686: `verikora`, `folioviv`, `sovkora`, `kridoc`, the brand ids of `@krizaka/org` ≥ 1.1; the code names are retired): in the code, the messages' keys, the Bunny manifest paths (`products/<id>/…`), the repositories and the addresses. The display name is data (`@krizaka/org`, read by `lib/family.ts`), messages say the commercial name or take `{product}`, and `krizaka-code-names messages content` (in `npm run lint`) refuses a code name in a message or in `content/`. The built pages are checked by `npm run build` (`scripts/check-code-names.mjs`: the same rule, one narrow allow-list in `scripts/code-names-allowed.json`, an exact real npm package name with its reason, never a file or a page; `tests/code-names-check.test.mjs`). **A retired id in an incoming link still works** and is never produced: the table is `CODE_NAMES` of `@krizaka/org`, copied to `lib/retired-product-ids.json` by `scripts/gen-product-sites.mjs` (next.config.ts cannot import the ESM-only package; `tests/product-sites.test.mjs` keeps it equal) and read by `lib/product-redirects.ts` (`/products/<old>`, `/docs/<old>`) and `lib/changelog-filter.ts` (`?produit=<old>`). Two places keep wire names on purpose: the mobile apps' discovery document (`lib/services.ts`, signed, keyed by the id the shipped apps read) and the legacy Bunny migration tooling (`scripts/bunny-layout.mjs`, `scripts/cdn-assets.mjs` and their tests, which describe the old folders).
 - **Old addresses redirect.** `lib/product-redirects.ts` (read by `next.config.ts`, tested by
   `tests/product-redirects.test.mjs`): `/products/<p>(/…)`, `/docs/<p>/*` and the old Sovkora pages (`/architecture`,
   `/demos`, `/use-cases`…) → the product's www address — all 308, with or without the locale prefix.
@@ -48,8 +47,8 @@
   products it presents and the stack, keeps its RSS and shows the French lines on `/fr`. The public
   text has no personal name and no em dash: `cleanText` (lib/changelog.ts) cleans, `releaseProblems` fails the build.
 - **Product first, Sovkora as the engine.** On a product's own site the product is the subject of the hero, the steps and the feature cards (« Verikora reads your lease »); Sovkora appears only as the engine — one discreet « Powered by Sovkora » line and the proof sections (run ids) — never as the one doing the product's job (« Sovkora reads your lease »). Each product repository tests that its hero and steps do not name Sovkora. The engine card here draws the flow both ways, from `lib/engine-uses.ts`, and claims only what runs (results, analytics; run events and webhooks are sovkora#189).
-- A product **in development** (`status: "development"`: Sovkora, Verikora, Folioviv) is built in the open: its repository is
-  public, sign-up is closed, and it says « In development ». Each row of the home links the product's www address, as do `llms.txt` and the JSON-LD; it never links a `dev.<product>.com` host (it answers 308 to www).
+- A product **in development** (`status: "development"`: Sovkora, Verikora, Folioviv) is not open yet: sign-up is
+  closed, and it says « In development ». No page, `llms.txt` or JSON-LD links its repository or names its licence. Each row of the home links the product's www address, as do `llms.txt` and the JSON-LD; it never links a `dev.<product>.com` host (it answers 308 to www).
   Folioviv prepares tax returns and never files them, and is not for restaurants and bars — the card words say so, no more.
 - **« Dev preview » is data, not words** ([krizaka/.github `docs/standards/dev-preview.md`](https://github.com/krizaka/.github/blob/main/docs/standards/dev-preview.md), ADR-002).
   `ProductStatus` has `devPreview`; every product has an explicit `status` (no status no longer means a badge). A product may wear
@@ -62,10 +61,14 @@
 - A product not released says so with a status chip (`status: "upcoming"` — « Soon »; `"construction"` — « In
   construction »), never beta, early access, waiting list or sign-up. No store button, no invented screenshot or figure.
 - **Kridoc is a product like the others** (founder, 2026-11-14, krizaka-internal#3559: « on peut mettre kridoc comme les autres produits vu qu'on
-  est passé à dev »): it is in `PRODUCTS` (`lib/products.ts`), status `development`, so in the nav, the sitemap-fed lists, `llms.txt`, the JSON-LD
-  (`owns`); its name is `displayName("kridoc")` and its address `siteUrlOf("kridoc")` (www.kridoc.com), both from `@krizaka/org`.
-  Its line says business documents and files storage with Law 25 in mind, never hosting or databases, no price. It has **no mood photo** (the
-  stills, `ShowcaseStill` and `lib/products-in-design.ts` are gone). Its repository is public since 2026-11-14 (FSL-1.1-ALv2): `repoUrl` gives its « Source » and the JSON-LD node its source and licence (FSL, not Apache). No « Release notes » and no public channel yet: `krizaka/.github`'s `release-repos.json` does not list it, so the changelog has nothing of it. It is left out of the changelog's chips (`RELEASE_PRODUCT_IDS`) and the mobile discovery document. Its status is read from `org.products` like the others (`@krizaka/org` >= 1.5.0).
+  est passé à dev »): it is in `PRODUCTS` (`lib/family.ts`) with the org's name, status, sentence and address (www.kridoc.com), so on the home,
+  in the footer, `llms.txt` and the JSON-LD (`owns`). Its line says business documents, never hosting or databases, no price. It is
+  left out of the changelog's chips (`RELEASE_PRODUCT_IDS`): `krizaka/.github`'s `release-repos.json` does not list it; and out of the
+  mobile discovery document.
+- **What a search engine, an assistant and a shared link say** (krizaka-internal#8109) is what the pages say, from the same data:
+  `SITE_PAGES` (`lib/og-pages.ts`) is the one list of pages, read by the sitemap, `llms.txt` and the share images; a page's title is
+  its `metaTitle` and its description its lead; `llms.txt` and the JSON-LD (`lib/family-nodes.ts`) read the family's sentences. A product
+  has no licence and no repository there. `tests/discovery.test.mjs` also refuses a message no code reads.
 - The site's media live on Bunny, never in `public/` (§5.2), and `lib/cdn-manifest.json` names them. **This site draws no film any
   more** (krizaka-internal#8104): `/story` answers 308 to `/about`, `/films/<id>` and the captions answer 404. **The files of the films stay**
   on the CDN and in the manifest, since `cdn-assets prune` deletes what the manifest does not name, and other sites load some of them by
@@ -91,8 +94,8 @@
   and its source; the licence read from `@krizaka/org`), Krizaka Entreprise in two parts, four sentences on how we work, and the
   closing, which repeats the action and the state. The words are `site.home`; no figure is counted there, no name or address is
   typed (`tests/home-page.test.mjs`). « Ce site et Verikora tournent sur des serveurs au Canada » is held by the same tests, which
-  read the region in the two deployment files. `llms.txt` and the contact form keep their own order,
-  Sovkora · Verikora · Folioviv · Kridoc (`productOrder`, `lib/home-sections.ts`).
+  read the region in the two deployment files. `llms.txt`, the JSON-LD and the contact form keep the same order,
+  the org's.
 - **`/about`, « À propos »** (krizaka-internal#8103), answers « who are you » in one minute: `ABOUT_SECTIONS` of `lib/about.ts` is its
   order, the legal name, the NEQ and the place are `@krizaka/org`'s (`COMPANY_FACTS`), « État des produits » is the home's two
   sentences, held to the org's statuses by `tests/about-page.test.mjs`. The words are `site.about`; no person is named. The long
@@ -294,7 +297,7 @@
   down; `retire` lists the dependencies on their way out — none left), and `depcruise` (`.dependency-cruiser.cjs`,
   extending `@krizaka/config/dependency-cruiser`) fails the lint on a forbidden import or a cycle.
 
-- A product's public address is `siteUrl` in `lib/products.ts` (its commercial www domain, `siteUrlOf` of `lib/product-hosts.ts`,
+- A product's public address is `urls.site` of its member in `lib/family.ts` (its commercial www domain, `siteUrlOf` of `lib/product-hosts.ts`,
   from `@krizaka/org`): never hard-code a product's address, and a code-name host (`www.<code>.com`, `dev.<code>.com`) is linked by no page here (it answers 308 to www; only the mobile builds and server-to-server calls use it). `llms.txt` and `llms-full.txt` are rendered from `content/`.
 - The contact form posts to `app/api/contact` (validation in `lib/contact.ts`). Delivery is
   configured by environment and fails closed (503) when nothing is set:

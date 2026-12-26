@@ -2,7 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { org } from "@krizaka/org";
-import { PRODUCTS } from "../lib/products.ts";
+import "./helpers/render.mjs";
+
+const { PRODUCTS } = await import("@/lib/family");
 
 const root = new URL("../", import.meta.url).pathname;
 const messages = (l) => JSON.parse(readFileSync(`${root}messages/${l}.json`, "utf8"));

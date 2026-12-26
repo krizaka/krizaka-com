@@ -1,22 +1,4 @@
 {
-  "footer": {
-    "product": "Product",
-    "solutions": "Solutions",
-    "legal": "Legal",
-    "documentation": "Documentation",
-    "architecture": "How it works",
-    "privacy": "Privacy",
-    "terms": "Terms",
-    "openSource": "Open Source",
-    "explore": "Explore",
-    "community": "Community",
-    "contact": "Contact",
-    "demos": "Demos",
-    "packages": "Packages",
-    "editions": "Editions",
-    "github": "GitHub",
-    "tagline": "The sovereign AI orchestration engine, open source. Built in Québec."
-  },
   "site": {
     "manifest": {
       "description": "For property managers and small businesses."
@@ -33,30 +15,12 @@
     },
     "nav": {
       "status": {
-        "design": {
-          "label": "In design",
-          "long": "In design"
-        },
-        "upcoming": {
-          "label": "Soon",
-          "long": "Coming soon"
-        },
-        "construction": {
-          "label": "In construction",
-          "long": "Under construction"
-        },
-        "development": {
-          "label": "In development",
-          "long": "In development"
-        },
-        "paused": {
-          "label": "Paused",
-          "long": "Paused"
-        },
-        "devPreview": {
-          "label": "Dev preview",
-          "long": "Dev preview"
-        }
+        "design": "In design",
+        "upcoming": "Coming soon",
+        "construction": "Under construction",
+        "development": "In development",
+        "paused": "Paused",
+        "devPreview": "Dev preview"
       },
       "company": {
         "products": {
@@ -77,8 +41,8 @@
       "source": "Source"
     },
     "home": {
+      "metaTitle": "Krizaka: software for local businesses",
       "hero": {
-        "eyebrow": "Software studio · Montréal, Québec",
         "title": ["Software for local businesses.", "Made in Montréal."],
         "lead": "For property managers and small businesses.",
         "action": "Contact us"
@@ -124,17 +88,11 @@
       }
     },
     "footer": {
-      "tagline": "A software studio in Montréal, building open-source products and the stack under them.",
       "about": "About",
       "contact": "Contact",
-      "privacy": "Privacy",
-      "terms": "Terms",
-      "madeIn": "Made in Montréal · Apache-2.0",
-      "repositories": "Every repository",
       "changelog": "Changelog",
       "services": "Our services",
       "label": "Footer",
-      "openSourceColumn": "Open source",
       "companyColumn": "Krizaka"
     },
     "contactForm": {
@@ -212,7 +170,6 @@
       "privacy": "Your details are used only to reply to you (Law 25)."
     },
     "about": {
-      "eyebrow": "About",
       "metaTitle": "About Krizaka",
       "title": "About Krizaka.",
       "lead": "Krizaka makes software for property managers and small businesses.",
@@ -281,7 +238,7 @@
           "revealed": "Address of the privacy officer",
           "form": "Or write through the contact form"
         },
-        "metaTitle": "Privacy Policy — Krizaka",
+        "metaTitle": "Privacy policy of krizaka.com",
         "metaDescription": "What krizaka.com collects (the contact form only), why, where it goes, who processes it, and your rights under Québec's Law 25, PIPEDA and the GDPR.",
         "title": "Privacy Policy",
         "updated": "Last updated: November 17, 2026",
@@ -415,7 +372,7 @@
         ]
       },
       "terms": {
-        "metaTitle": "Terms of Service — Krizaka",
+        "metaTitle": "Terms of use of krizaka.com",
         "metaDescription": "Terms for using krizaka.com, the open-source software and building blocks published by Krizaka, and the hosted development environment.",
         "title": "Terms of Service",
         "sections": [
@@ -478,7 +435,6 @@
       }
     },
     "contactPage": {
-      "eyebrow": "Contact",
       "metaTitle": "Contact: write to the Krizaka team",
       "title": "Write to the team.",
       "lead": "A member of the team reads every message and replies in French or English.",
@@ -494,28 +450,9 @@
       "issues": "{name}: open an issue",
       "publicNote": "Never post personal data or a security flaw in public."
     },
-    "structuredData": {
-      "organization": "Krizaka (Technologies Krizaka Inc.) is a Montréal software studio that builds open-source products — Sovkora, Verikora and Folioviv, each on its own site — and the stack under them: Krizaka UI (ui.krizaka.com) and Krizaka Java (java.krizaka.com).",
-      "family": {
-        "sovkora": "Sovereign, on-premise AI orchestration engine: chat, knowledge, jobs and automation under your own roof.",
-        "ui": "The Krizaka design system: React and React Native components, tokens, icons, fonts and charts.",
-        "java": "The Spring Boot building blocks of every Krizaka service, published on Maven Central under com.krizaka.",
-        "ts": "The TypeScript building blocks shared by every Krizaka web app: typed clients, forms, queries and tooling.",
-        "lab": "The Krizaka lab: open experiments and prototypes before they become products or libraries.",
-        "rust": "The Rust building blocks of the Krizaka desktop apps: pure rule crates and Tauri plugins.",
-        "verikora": "Leases, contracts and invoices read and checked by Sovkora. In development.",
-        "folioviv": "Your appointments, invoices and taxes, sorted, for salons, studios and the self-employed in Québec. In development.",
-        "kridoc": "Business documents and files storage, built for Québec's Law 25. In development."
-      },
-      "socialImage": {
-        "tagline": "Open-source software, made in Montréal.",
-        "line": "Krizaka UI · Krizaka Java · Sovkora · Verikora · Folioviv"
-      }
-    },
     "changelog": {
       "metaTitle": "Changelog: what shipped at Krizaka",
       "metaDescription": "What changed, version by version, in Krizaka UI, Krizaka Java and our products: new, fixed, security and breaking changes.",
-      "eyebrow": "Changelog",
       "title": "What shipped",
       "lead": "The highlights of every Krizaka release, newest first, read from the releases themselves, not written for the page.",
       "runs": "This site runs v{version}.",

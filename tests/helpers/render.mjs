@@ -10,6 +10,7 @@ const ROOT = join(import.meta.dirname, "..", "..");
 const EXTENSIONS = ["", ".ts", ".tsx", ".json"];
 const onDisk = (path) => EXTENSIONS.map((ext) => path + ext).find((file) => /\.\w+$/.test(file) && existsSync(file));
 const ROOT_PARAMS = "data:text/javascript,export const locale = async () => globalThis.routeLocale;";
+const LOCAL_FONT = "data:text/javascript,export default () => ({ variable: '' });";
 const own = (url) => url?.startsWith("file:") && !url.includes("/node_modules/");
 
 registerHooks({
@@ -22,6 +23,8 @@ registerHooks({
     }
     // The root parameters exist only inside a build of Next.
     if (specifier === "next/root-params") return { url: ROOT_PARAMS, shortCircuit: true };
+    // Next's compiler replaces the call that loads a face; run as it is, it throws.
+    if (specifier === "next/font/local") return { url: LOCAL_FONT, shortCircuit: true };
     // Next ships no `exports` map: its entry points are files.
     if (/^next\/[\w-]+$/.test(specifier)) return next(`${specifier}.js`, context);
     return next(specifier, context);
@@ -36,7 +39,9 @@ registerHooks({
         shortCircuit: true,
       };
     if (!own(url) || !/\.tsx?$/.test(url)) return next(url, context);
-    const { outputText } = ts.transpileModule(readFileSync(fileURLToPath(url), "utf8"), {
+    const fileName = fileURLToPath(url); // its extension says whether `<T>` opens an element
+    const { outputText } = ts.transpileModule(readFileSync(fileName, "utf8"), {
+      fileName,
       compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
     });
     return { format: "module", source: outputText, shortCircuit: true };

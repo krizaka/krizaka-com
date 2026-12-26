@@ -1,63 +1,27 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { brandOf } from "@krizaka/org";
+
+import "./helpers/render.mjs";
 import { read } from "./helpers/source.mjs";
-import { brandOf, displayName, org } from "@krizaka/org";
-import { PRODUCTS } from "../lib/products.ts";
-import { familyMembers, familyNode } from "../lib/family-nodes.ts";
-import { productLines } from "../lib/llms-sections.ts";
 
-// Kridoc is shown like the other products (founder, 2026-11-14, krizaka-internal#3559): it left the products in design, joined
-// PRODUCTS in development, lost its mood photo. Everything PRODUCTS feeds is checked here for Kridoc, or says why it is left out.
-const messages = Object.fromEntries(["en", "fr"].map((l) => [l, JSON.parse(read(`messages/${l}.json`))]));
-const kridoc = PRODUCTS.find((p) => p.id === "kridoc");
-const about = JSON.parse(read("content/llms-about.json"));
+const { PRODUCTS, sentenceOf } = await import("@/lib/family");
 
-test("Kridoc is a product in development, named and linked from @krizaka/org, its source is public", () => {
-  assert.ok(kridoc);
-  assert.equal(kridoc.name, displayName("kridoc"));
-  assert.equal(kridoc.status, "development");
-  assert.equal(kridoc.siteUrl, new URL(brandOf("kridoc").domains.site).origin);
-  assert.equal(kridoc.repoUrl, "https://github.com/krizaka/kridoc", "krizaka/kridoc is public since 2026-11-14");
-  assert.doesNotMatch(read("lib/products.ts"), /name: "/, "the name is data, never typed");
-});
+// Kridoc is shown like the other products (founder, 2026-11-14, krizaka-internal#3559). What every product gets is proved on the
+// whole list (tests/llms, org-family, home-page); this file holds what is Kridoc's own.
+const kridoc = PRODUCTS.find(({ id }) => id === "kridoc");
 
-test("the status is read from the org alone: Kridoc is in org.products, no waiver is left", () => {
-  assert.ok(org.products.some((p) => p.id === "kridoc"));
-  assert.equal(kridoc.status, org.products.find((p) => p.id === "kridoc").status);
-  assert.doesNotMatch(read("lib/product-status.ts"), /ORG_PENDING/);
-  assert.doesNotMatch(read("lib/products.ts"), /ORG_PENDING/);
-});
-
-test("the products in design are gone, with their still", () => {
-  for (const f of [
-    "lib/products-in-design.ts",
-    "app/components/home/ShowcaseStill.tsx",
-    "app/components/home/still.css",
-  ])
-    assert.throws(() => read(f), /ENOENT/, f);
-  for (const l of ["en", "fr"]) assert.equal(messages[l].site.home.products.inDesign, undefined, l);
+test("Kridoc is a product in development, on its own commercial site", () => {
+  assert.equal(kridoc?.status, "development");
+  assert.equal(kridoc.urls.site, new URL(brandOf("kridoc").domains.site).origin);
 });
 
 test("Kridoc's words say business documents, never hosting, databases or a price", () => {
-  for (const l of ["en", "fr"]) {
-    const line = messages[l].site.structuredData.family.kridoc;
-    assert.match(line, /documents/, l);
-    assert.doesNotMatch(line, /hosting|hébergement|database|base de donn|\$|€|prix|price|gratuit|free/i, l);
+  for (const locale of ["en", "fr"]) {
+    const line = sentenceOf(kridoc, locale);
+    assert.match(line, /documents/, locale);
+    assert.doesNotMatch(line, /hosting|hébergement|database|base de donn|\$|€|prix|price|gratuit|free/i, locale);
   }
-});
-
-test("every surface PRODUCTS feeds carries Kridoc: llms.txt, JSON-LD", () => {
-  const line = productLines(PRODUCTS, about, (s) => s)
-    .split("\n")
-    .find((l) => l.startsWith("- Kridoc ("));
-  assert.ok(line?.includes(`Site: ${kridoc.siteUrl}`) && line.includes(`source: ${kridoc.repoUrl}`));
-  // The Organization owns every org family member; Kridoc's node names its public source and its own licence (FSL-1.1-ALv2, not Apache).
-  const member = familyMembers().find((m) => m.id === "kridoc");
-  const node = familyNode(member, "d");
-  assert.equal(node.url, kridoc.siteUrl);
-  assert.equal(node.codeRepository, kridoc.repoUrl);
-  assert.equal(node.license, "https://spdx.org/licenses/FSL-1.1-ALv2");
-  for (const l of ["en", "fr"]) assert.ok(messages[l].site.structuredData.family.kridoc, l);
 });
 
 test("left out on purpose: the changelog has no chip, the mobile discovery no entry", () => {

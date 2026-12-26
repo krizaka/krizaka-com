@@ -9,13 +9,6 @@ test("the canonical host is www, and nothing else hard-codes the apex", () => {
   assert.doesNotMatch(read("app/[locale]/layout.tsx"), /"https:\/\/krizaka\.com/);
 });
 
-test("the home title is the company's; its description names the products and the stack", () => {
-  const home = read("app/[locale]/page.tsx");
-  assert.match(home, /title: "Krizaka — open-source software studio in Montréal",/);
-  assert.match(home, /title: "Krizaka — studio logiciel open source à Montréal",/);
-  for (const p of ["Krizaka UI", "Krizaka Java", "Sovkora", "Verikora", "Folioviv"]) assert.ok(home.includes(p), p);
-});
-
 test("the Organization is in Montréal and points to GitHub", async () => {
   const graph = read("lib/structured-data.ts");
   assert.match(graph, /addressLocality: "Montréal"/);
@@ -30,30 +23,6 @@ test("the Organization is in Montréal and points to GitHub", async () => {
   assert.ok(
     org.links.social.some((s) => s.url === "https://www.linkedin.com/company/krizaka-technologies-inc"),
     "LinkedIn reaches sameAs",
-  );
-});
-
-test("the Organization owns the products and the open-source sites, each published by it", async () => {
-  const sd = read("lib/structured-data.ts");
-  assert.match(sd, /owns: owned\.map/);
-  const { familyMembers, familyNode } = await import("../lib/family-nodes.ts");
-  const nodes = familyMembers().map((m) => familyNode(m, "d"));
-  for (const url of [
-    "https://www.sovkora.com",
-    "https://www.verikora.com",
-    "https://www.folioviv.com",
-    "https://java.krizaka.com",
-  ]) {
-    assert.ok(
-      nodes.some((n) => n.url === url),
-      `${url} is owned by the Organization`,
-    );
-  }
-  assert.ok(
-    nodes.every(
-      (n) =>
-        n.publisher["@id"] === "https://www.krizaka.com/#organization" || n.publisher["@id"].endsWith("/#organization"),
-    ),
   );
 });
 

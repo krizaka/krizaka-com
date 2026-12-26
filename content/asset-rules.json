@@ -32,6 +32,12 @@
       "pages": ["app/manifest.ts"]
     },
     {
+      "match": "lib/marks/krizaka-light.svg",
+      "owner": "krizaka-ui (brand export)",
+      "origin": "design",
+      "pages": ["lib/og-card.tsx"]
+    },
+    {
       "match": "home/showcase/",
       "owner": "marketing",
       "origin": "design",

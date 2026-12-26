@@ -69,9 +69,10 @@ one schema component for every product (`app/components/diagrams/`, no diagram l
 | `proxy.ts` | Edge middleware (Next 16 name): no-locale URL → `/en` by default, `/fr` when the `NEXT_LOCALE` cookie says so; a `/fr` or `/en` page sets that cookie. |
 | `next.config.ts` | Security headers, WebP, cache policy, and the 308 redirects of the old product addresses (`lib/product-redirects.ts`). |
 | `lib/seo.ts` | `localizedMetadata()` + `buildAlternates()` — per-page title/description/canonical/hreflang. |
-| `lib/structured-data.ts` | JSON-LD `@graph` builders (Organization · WebSite, Breadcrumb, FAQ, TechArticle). |
-| `lib/home.ts` · `lib/family.ts` | The home's sections in order; the family (products, libraries) read from `@krizaka/org`, for the home and the footer. |
-| `lib/products.ts` | The products (name, status, site, source) — the changelog, `llms.txt` and the JSON-LD. |
+| `lib/structured-data.ts` | JSON-LD `@graph` builders (Organization · WebSite · the family, Service, AboutPage). |
+| `lib/home.ts` · `lib/family.ts` | The home's sections in order; the family (products, libraries) read from `@krizaka/org`, for the home, the footer, `llms.txt` and the JSON-LD. |
+| `lib/og-pages.ts` | The pages of the site, one entry each: the sitemap, `llms.txt` and the share images read it. |
+| `lib/llms.ts` | `llms.txt` and `llms-full.txt`, from the family, the pages and the published packages. |
 | `lib/site.ts` | External identity (SITE_URL, GitHub, version) — single source. |
 | `lib/i18n.ts` | Binds [`@krizaka/i18n`](https://www.npmjs.com/package/@krizaka/i18n) to `messages/en.json` + `messages/fr.json` (`getDictionary`, `asLocale`, `format`). |
 

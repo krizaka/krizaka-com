@@ -1,7 +1,7 @@
 /* The products' public addresses (founder, 2026-11-04, krizaka-internal#2373): each product's commercial www domain
    (www.verikora.com, www.folioviv.com, www.sovkora.com), from @krizaka/org (`brandOf(id).domains.site`) through
    lib/product-sites.json (scripts/gen-product-sites.mjs; next.config.ts's CommonJS loader cannot import the ESM-only package),
-   kept equal to the package by tests/product-sites.test.mjs. Until a product opens there (`siteLive` of its org member, lib/product-status.ts), its www address is its
+   kept equal to the package by tests/product-sites.test.mjs. Until a product opens there (`siteLive` of its org member), its www address is its
    waiting face (krizaka/krizaka-coming-soon). Every link, the sitemap, llms.txt and the JSON-LD use it — never a
    code-name host (www.<code>.com, dev.<code>.com stay the products' development addresses). Pure: tests and scripts share it. */
 

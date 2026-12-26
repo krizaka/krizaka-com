@@ -275,13 +275,6 @@ test("the home's tone is restrained: no hype word, no exclamation, no em dash, n
     assert.match(sample, HYPE);
 });
 
-test("the home's meta description does not call the products open source (AGENTS.md: no licence for a product)", () => {
-  const descriptions = [...read(PAGE).matchAll(/description:\s*\n?\s*"([^"]+)"/g)].map((m) => m[1]);
-  assert.ok(descriptions.length >= 2, "FR and EN descriptions");
-  for (const d of descriptions)
-    assert.doesNotMatch(d, /open[- ]source (products|software products)|produits open source/i, d);
-});
-
 test("nothing of the former homes is left: no FAQ, no section file, no word that no page says", () => {
   for (const name of ["Company", "ContactCta", "KnowHow", "HomeHero", "HeroIntro", "ProductShowcase", "Direction"])
     assert.ok(!existsSync(`app/components/home/${name}.tsx`), `${name} came back`);
@@ -290,6 +283,6 @@ test("nothing of the former homes is left: no FAQ, no section file, no word that
   for (const locale of LOCALES) {
     const { site } = getDictionary(locale);
     assert.equal(site.faq, undefined, `${locale}: site.faq`);
-    assert.deepEqual(Object.keys(site.home).sort(), [...HOME_SECTIONS, "state"].sort(), locale);
+    assert.deepEqual(Object.keys(site.home).sort(), [...HOME_SECTIONS, "metaTitle", "state"].sort(), locale);
   }
 });

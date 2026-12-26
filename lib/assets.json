@@ -11018,6 +11018,15 @@
       ]
     },
     {
+      "location": "lib/marks/krizaka-light.svg",
+      "owner": "krizaka-ui (brand export)",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "lib/og-card.tsx"
+      ]
+    },
+    {
       "location": "public/apple-icon.png",
       "owner": "krizaka-ui (brand export)",
       "origin": "design",

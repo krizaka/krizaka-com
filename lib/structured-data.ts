@@ -4,13 +4,12 @@ import { getDictionary } from "./i18n.ts";
 
    Entities are emitted as a single linked @graph and cross-referenced by
    stable @id, so Google's Knowledge Graph reads Krizaka (Organization) and
-   krizaka.com (WebSite) as one connected knowledge unit. The Organization names
-   the products in its description; each product's own site describes its
-   application (krizaka.com carries no product page, so no application node).
+   krizaka.com (WebSite) as one connected knowledge unit. The words are the
+   pages': the home's lead, and the sentence of each member of the family.
    ═══════════════════════════════════════════════════════════════════ */
 
 import { org } from "@krizaka/org";
-import { familyMembers, familyNode } from "./family-nodes.ts";
+import { familyNodes } from "./family-nodes.ts";
 import { SITE_URL, GITHUB_ORG_URL, NPM_ORG_URL } from "./site.ts";
 
 export type Locale = "fr" | "en";
@@ -20,14 +19,9 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 const HREFLANG: Record<Locale, string> = { fr: "fr-CA", en: "en" };
 const hreflangOf = (locale: Locale) => HREFLANG[locale];
 
-/** What the family owns, as schema.org nodes: the org's public products and open-source members, read from
-    @krizaka/org (lib/family-nodes.ts), never an id typed here. */
-const FAMILY = familyMembers();
-
 /** Sitewide @graph: Organization · WebSite · what the organization owns. */
 export function buildSiteGraph(locale: Locale) {
-  const words: Record<string, string> = getDictionary(locale).site.structuredData.family;
-  const owned = FAMILY.map((m) => familyNode(m, words[m.id] ?? ""));
+  const owned = familyNodes(locale);
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -36,14 +30,11 @@ export function buildSiteGraph(locale: Locale) {
         "@id": ORG_ID,
         name: "Krizaka",
         url: SITE_URL,
-        description: getDictionary(locale).site.structuredData.organization,
-        foundingDate: "2024",
+        description: getDictionary(locale).site.home.hero.lead,
         knowsAbout: [
-          "Open-source software",
           "Design systems",
           "React and React Native components",
           "Spring Boot building blocks",
-          "Sovereign AI",
           "Privacy law in Québec (Law 25)",
         ],
         logo: `${SITE_URL}/favicon.svg`,
@@ -58,8 +49,6 @@ export function buildSiteGraph(locale: Locale) {
           { "@type": "Country", name: "Canada" },
           { "@type": "AdministrativeArea", name: "Québec" },
         ],
-        isAccessibleForFree: true,
-        codeRepository: GITHUB_ORG_URL,
         owns: owned.map((n) => ({ "@id": n["@id"] })),
       },
       {
@@ -94,31 +83,15 @@ export function buildServiceJsonLd(
   };
 }
 
-/** Page-scoped breadcrumb trail. Emit on the page whose path it describes. */
-export function buildBreadcrumbJsonLd(items: ReadonlyArray<{ name: string; url: string }>) {
+/** /about: the page that says who the Organization is. */
+export function buildAboutJsonLd(locale: Locale, page: { name: string; description: string }) {
   return {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
-}
-
-/** A documentation page: TechArticle in the product's docs, with its breadcrumb. */
-export function buildTechArticleJsonLd(a: { locale: Locale; title: string; description: string; url: string }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    headline: a.title,
-    description: a.description,
-    url: a.url,
-    inLanguage: hreflangOf(a.locale),
-    author: { "@id": ORG_ID },
-    publisher: { "@id": ORG_ID },
+    "@type": "AboutPage",
+    ...page,
+    url: `${SITE_URL}/${locale}/about`,
+    inLanguage: hreflangOf(locale),
     isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: { "@id": ORG_ID },
   };
 }

@@ -1,100 +1,71 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { LLMS_TEMPLATES, productLines, renderLlmsText, stackLines } from "../lib/llms-sections.ts";
+import { test } from "node:test";
+
+import "./helpers/render.mjs";
+import retiredIds from "../lib/retired-product-ids.json" with { type: "json" };
 import { summary } from "../lib/npm-catalogue.ts";
 import { isOperatedPackage } from "../lib/package-catalogue.ts";
-import { PRODUCTS } from "../lib/products.ts";
-import retiredIds from "../lib/retired-product-ids.json" with { type: "json" };
-import { STACK } from "../lib/stack.ts";
+import { read } from "./helpers/source.mjs";
 
-/* llms.txt and llms-full.txt said « ships seven products », Folioviv « in development » once it was paused, and pointed to
-   /en/open-source (a 308): their products and their stack were typed by hand (krizaka-internal#2807). They are data now. */
-const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
-const about = JSON.parse(read("content/llms-about.json"));
-const en = JSON.parse(read("messages/en.json"));
-const word = (s) => en.site.nav.status[s].label;
-const FILES = Object.keys(LLMS_TEMPLATES);
-const template = (f) => LLMS_TEMPLATES[f];
+const { APPLICATIONS, LIBRARIES, METHOD, sentenceOf } = await import("@/lib/family");
+const { default: sitemap } = await import("@/app/sitemap");
+const { LLMS_FILES, renderLlms } = await import("@/lib/llms");
+const { SITE_URL } = await import("@/lib/site");
 
-test("every product and every stack part has its line, and no line is left for what the site does not present", () => {
-  assert.deepEqual(Object.keys(about.products).sort(), PRODUCTS.map((p) => p.id).sort());
-  assert.deepEqual(Object.keys(about.stack).sort(), STACK.map((s) => s.id).sort());
+/* llms.txt and llms-full.txt say what the pages say, from the same data (krizaka-internal#2807, #8109): a product's sentence, state and
+   site, a library's site and source. */
+const FILES = LLMS_FILES.map((file) => [file, renderLlms(file)]);
+const lineOf = (text, member) => text.split("\n").find((line) => line.startsWith(`- ${member.name}`));
+
+test("each product line says its state and its site, never its source", () => {
+  assert.equal(APPLICATIONS.length, 4);
+  for (const [file, text] of FILES)
+    for (const product of APPLICATIONS) {
+      const line = lineOf(text, product);
+      assert.ok(line, `${file}: ${product.name}`);
+      assert.ok(line.includes(sentenceOf(product, "en")), `${file}: the org's sentence of ${product.name}`);
+      assert.match(line, /\(in development\)/, `${file}: ${product.name}`);
+      assert.ok(line.includes(`Site: ${product.urls.site}`), `${file}: ${product.name}`);
+      assert.doesNotMatch(line, /source|github/i, `${file}: ${product.name}`);
+    }
 });
 
-test("each product line says the product's live status, its public address and its source", () => {
-  const lines = productLines(PRODUCTS, about, word).split("\n");
-  assert.equal(lines.length, PRODUCTS.length);
-  for (const p of PRODUCTS) {
-    const line = lines.find((l) => l.startsWith(`- ${p.name} (`));
-    assert.ok(line, p.id);
-    assert.ok(line.includes(`(${word(p.status).toLowerCase()})`), `${p.id}: status ${p.status}`);
-    assert.ok(
-      line.includes(`Site: ${p.siteUrl}`) &&
-        (p.repoUrl ? line.includes(`source: ${p.repoUrl}`) : !line.includes("source:")),
-      `${p.id}: addresses`,
-    );
+test("Krizaka Agents is how the products are built, never one of them", () => {
+  for (const [file, text] of FILES) {
+    const products = text.slice(text.indexOf("## Products"), text.indexOf("## How the products are built"));
+    assert.ok(products.length > 0 && !products.includes(METHOD.name), file);
+    assert.equal(lineOf(text, METHOD), `- ${METHOD.name}: ${sentenceOf(METHOD, "en")} Site: ${METHOD.urls.site}`, file);
   }
-  assert.deepEqual(
-    lines.map((l) => l.slice(2, l.indexOf(" ("))),
-    ["Sovkora", "Verikora", "Folioviv", "Kridoc"].filter((n) => PRODUCTS.some((p) => p.name === n)),
-    "the home's order",
-  );
 });
 
-test("a product or a stack part without its line fails the build, it is never left out quietly", () => {
-  assert.throws(() => productLines(PRODUCTS, { products: {}, stack: {} }, word), /no line for the product/);
-  assert.throws(() => stackLines(STACK, { products: {}, stack: {} }), /no line for the stack part/);
-  assert.equal(stackLines(STACK, about).split("\n").length, STACK.length);
-});
-
-test("both files take their products and stack from the data, and type no product line of their own", () => {
-  for (const f of FILES) {
-    const text = template(f);
-    assert.match(text, /\{\{PRODUCTS\}\}/, `${f}: the products are data`);
-    assert.match(text, /\{\{STACK\}\}/, `${f}: the stack is data`);
-    for (const p of PRODUCTS)
-      assert.doesNotMatch(text, new RegExp(`^- ${p.name}\\b`, "m"), `${f}: no typed line for ${p.name}`);
+test("each library line says its site and its source, the Lab is not listed", () => {
+  for (const [file, text] of FILES) {
+    for (const library of LIBRARIES) {
+      const line = lineOf(text, library);
+      assert.ok(line.includes(`Site: ${library.urls.site} · Source: ${library.urls.repo}`), `${file}: ${library.name}`);
+    }
+    assert.doesNotMatch(text, /Krizaka Lab|lab\.krizaka/, file);
   }
 });
 
 test("every krizaka.com address in the files is a page the sitemap lists, never a redirect (/en/open-source answered 308)", () => {
-  const sitemap = read("app/sitemap.ts");
-  const paths = [...sitemap.matchAll(/^\s+"(\/[a-z-]*)",$/gm)].map((m) => m[1]);
-  for (const f of FILES)
-    for (const [, path] of template(f).matchAll(/\{\{SITE_URL\}\}\/en(\/[a-z-]+)?/g)) {
-      if (path) assert.ok(paths.includes(path), `${f}: /en${path} is not a page of the sitemap`);
-    }
+  const listed = sitemap().map(({ url }) => url);
+  for (const [file, text] of FILES) {
+    const pages = [...text.matchAll(/https:\/\/www\.krizaka\.com\/(?:en|fr)[a-z/-]*/g)].map(([url]) => url);
+    assert.deepEqual(new Set(pages), new Set(listed.filter((url) => url.startsWith(`${SITE_URL}/en`))), file);
+  }
 });
 
-test("the line on the contact form names the kinds the form has, and no other", () => {
-  const { business, privacy, other } = en.site.contactForm.topics;
-  assert.deepEqual(Object.keys(en.site.contactForm.topics), ["business", "privacy", "other"]);
-  const said = `(${business}, ${privacy} or ${other}, per product)`.toLowerCase();
-  assert.ok(template("llms-full.txt").includes(`/en/contact ${said}`), said);
-});
-
-test("lists every product of the home", () => {
-  const input = {
-    siteUrl: "https://www.krizaka.com",
-    products: PRODUCTS,
-    stack: STACK,
-    agents: { id: "agents", name: "Krizaka Agents", url: "https://agents.krizaka.com" },
-    rust: { id: "rust", name: "Krizaka Rust", url: "https://rust.krizaka.com" },
-    about,
-    statusWord: word,
-    packages: "- @krizaka/ui@1.0.0",
-  };
-  for (const f of FILES) {
-    const text = renderLlmsText(f, input);
-    assert.doesNotMatch(text, /coming soon/i, `${f}: nothing promised as soon`);
-    assert.doesNotMatch(text, /\{\{/, `${f}: every placeholder is filled`);
-    assert.ok(
-      text.includes("Krizaka UI, Krizaka Java and Krizaka TypeScript"),
-      `${f}: the published parts, from STACK`,
+test("the files claim no open product, and say of Krizaka Java what the org says", () => {
+  const java = LIBRARIES.find(({ id }) => id === "java");
+  for (const [file, text] of FILES) {
+    assert.doesNotMatch(text, /in the open|code is public|Maven Central|coming soon/i, file);
+    assert.equal(
+      lineOf(text, java),
+      `- Krizaka Java: ${sentenceOf(java, "en")} Site: ${java.urls.site} · Source: ${java.urls.repo}`,
+      file,
     );
-    for (const name of [...PRODUCTS.map((p) => p.name), "Krizaka Agents", "Krizaka Rust", "Krizaka Lab"])
-      assert.ok(text.includes(`- ${name}`), `${f}: ${name}`);
+    assert.match(text, /Sign-up is closed\./, `${file}: nobody can sign up`);
   }
 });
 

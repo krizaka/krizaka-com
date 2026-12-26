@@ -1,15 +1,13 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { lastModified } from "@/lib/lastmod";
+import { SITE_PAGES } from "@/lib/og-pages";
 
 // A single sitemap is correct here: the protocol limit is 50k URLs / 50 MB, and
-// this site has ~50. A sitemap index buys nothing until we blow past that.
+// this site has 14. A sitemap index buys nothing until we blow past that.
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   const locales = ["fr", "en"] as const;
-
-  // Base list of static paths
-  const staticPaths = ["", "/services", "/about", "/changelog", "/contact", "/privacy", "/terms"];
 
   // Helper to build localized entries
   const buildEntries = (
@@ -33,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   /* Static pages */
-  const staticPages = staticPaths.flatMap((path) => {
+  const staticPages = SITE_PAGES.flatMap(({ path }) => {
     let priority = 0.8;
     let freq: "weekly" | "monthly" | "yearly" = "weekly";
     if (path === "") {

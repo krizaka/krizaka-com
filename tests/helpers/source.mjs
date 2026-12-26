@@ -1,6 +1,5 @@
 // Layout-free reading of the site's sources (krizaka/.github#427): tests ask the TypeScript AST or the CSS tree, never a
 // regex over the text, so Prettier (or any editor) can lay the code out as it likes without breaking a test.
-import { org } from "@krizaka/org";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
 import postcss from "postcss";
@@ -167,15 +166,6 @@ export function records(file, name) {
   });
   return out;
 }
-/** The value of `const name = "…"`. */
-export const constString = (file, name) => {
-  const found = collect(file, (n) =>
-    ts.isVariableDeclaration(n) && n.name.getText() === name && n.initializer && ts.isStringLiteralLike(n.initializer)
-      ? n.initializer.text
-      : undefined,
-  );
-  return found[0];
-};
 /** `export const A = `${B}/x`` constants of a module as { A: template text }. */
 export const templates = (file) =>
   Object.fromEntries(
@@ -185,12 +175,6 @@ export const templates = (file) =>
         : undefined,
     ),
   );
-
-/** The products of lib/products.ts: the org's public products (`org.members`), the one list the site reads. */
-export const PRODUCT_RECORDS = () =>
-  org.members
-    .filter((m) => m.kind === "product" && m.visibility === "public")
-    .map((m) => ({ id: m.id, name: m.name, siteUrl: m.urls.site, ...(m.urls.repo ? { repoUrl: m.urls.repo } : {}) }));
 
 // ---- CSS -------------------------------------------------------------------------------------------------------
 const cssCache = new Map();

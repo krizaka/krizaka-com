@@ -4,7 +4,7 @@
 
 import { validateChecklist } from "./dev-preview-lib.mjs";
 
-/** The statuses of lib/products.ts against the dev-preview.json of each product (`checklists[id]` undefined = unreadable). */
+/** The statuses of @krizaka/org against the dev-preview.json of each product (`checklists[id]` undefined = unreadable). */
 export function statusFindings(statuses, checklists, { today }) {
   const out = [];
   for (const [id, status] of Object.entries(statuses)) {
@@ -18,14 +18,14 @@ export function statusFindings(statuses, checklists, { today }) {
       out.push({
         kind: "drift",
         claim: `${id}.status`,
-        message: `its checklist is complete: lib/products.ts says "${status}", the source supports "devPreview"`,
+        message: `its checklist is complete: @krizaka/org says "${status}", the source supports "devPreview"`,
       });
     }
     if (!complete && status === "devPreview") {
       out.push({
         kind: "drift",
         claim: `${id}.status`,
-        message: `lib/products.ts says "devPreview", its checklist is incomplete`,
+        message: `@krizaka/org says "devPreview", its checklist is incomplete`,
       });
     }
   }
