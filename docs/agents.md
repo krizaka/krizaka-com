@@ -228,6 +228,9 @@
   **Nothing on this site moves on its own** (founder, 2026-11-13, krizaka-internal#3243): no `<video>`, no timer, no carousel and no
   pause control. A page that needs a moving image takes `@krizaka/ui`'s (`MediaPlayer`, `PausableLoop`), never a copy here; a
   missing capability is a krizaka-ui ticket.
+  **From page to page** (krizaka-internal#8359): `RoutePageTransition`, once in the locale layout, fades the content in opacity
+  only; the bar has its own picture (`view-transition-name: site-bar`). The language link is a plain link, never the router's: the
+  other language is another document, themed before its first paint, and the browser cross-fades the two (`@view-transition`).
 - **Every action is the @krizaka/ui `Button`** — through `ButtonLink` (`app/components/ButtonLink.tsx`, the router
   adapter) for links: `primary` for the one action a block is about, `secondary` for the others, `ghost` for quiet chips;
   **one shape, the Button's default** (an 8 px radius, the radius of a field; never `shape="cut"` — the chamfer is retired,

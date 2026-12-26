@@ -40,7 +40,7 @@ export default function SiteBar() {
   return (
     <>
       <SkipLink href="#contenu">{m.skip}</SkipLink>
-      <Page className="sticky top-3 z-40 pt-3">
+      <Page className="sticky top-3 z-40 pt-3 [view-transition-name:site-bar]">
         <NavBar.Root label={m.mainAria} compactAfter={false} className="kz-site-bar max-w-none">
           <NavBar.Brand asChild>
             <Link href={`/${locale}`} aria-label={m.homeAria}>
@@ -78,15 +78,20 @@ export default function SiteBar() {
   );
 }
 
-/** A language link that first remembers the choice in the family's cookie, so an unprefixed address opens in this language next time. */
-function RememberedLink({ onClick, ...props }: ComponentProps<typeof Link>) {
+/** A language link that first remembers the choice in the family's cookie, so an unprefixed address opens in this language next time.
+    A plain link, not the router's: the page in the other language loads as a document, themed before its first paint, and the
+    browser cross-fades the two (globals.css). Through the router, <html> is drawn again without its theme: a black flash. */
+function RememberedLink({ href, onClick, children, ...props }: ComponentProps<"a">) {
   return (
-    <Link
+    <a
       {...props}
+      href={href}
       onClick={(e) => {
         onClick?.(e);
         document.cookie = `${LOCALE_COOKIE}=${props.hrefLang}; path=/; max-age=31536000; samesite=lax`;
       }}
-    />
+    >
+      {children}
+    </a>
   );
 }
