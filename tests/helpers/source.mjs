@@ -189,7 +189,7 @@ export const templates = (file) =>
 /** The products of lib/products.ts: the org's public products (`org.members`), the one list the site reads. */
 export const PRODUCT_RECORDS = () =>
   org.members
-    .filter((m) => m.group === "products" && m.visibility === "public")
+    .filter((m) => m.kind === "product" && m.visibility === "public")
     .map((m) => ({ id: m.id, name: m.name, siteUrl: m.urls.site, ...(m.urls.repo ? { repoUrl: m.urls.repo } : {}) }));
 
 /** The ids of the products that have a story chapter, a plate and a manifest to read: all but Kridoc (krizaka-internal#3559). */
