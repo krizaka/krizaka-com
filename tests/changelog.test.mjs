@@ -141,6 +141,32 @@ test("a highlight stops at the end of its first sentence, never inside a quotati
   assert.equal(textOf("The shop page reads whole on a phone. A name wraps."), "The shop page reads whole on a phone.");
 });
 
+test("a line names no ticket of the team's private list", () => {
+  const textOf = (note) => parseReleaseBody(`- feat: ${note}`)[0].text;
+  for (const [note, shown] of [
+    [
+      "The six marks of the family (krizaka-internal#7459): Krizaka, Kridoc.",
+      "The six marks of the family: Krizaka, Kridoc.",
+    ],
+    [
+      "One page from data (the approved design, krizaka-internal#4693), and its blocks.",
+      "One page from data (the approved design), and its blocks.",
+    ],
+    ["The blocks keep their size (krizaka-internal#1, #22) on a phone.", "The blocks keep their size on a phone."],
+    [
+      "The blocks keep their size (krizaka/krizaka-internal#1, ADR-008) on a phone.",
+      "The blocks keep their size (ADR-008) on a phone.",
+    ],
+    ["The blocks keep their size on a phone, krizaka-internal#12.", "The blocks keep their size on a phone."],
+    [
+      "The blocks keep their size ([krizaka-internal#12](https://example.com/12)) on a phone.",
+      "The blocks keep their size on a phone.",
+    ],
+  ])
+    assert.equal(textOf(note), shown);
+  assert.match(textProblems("Fixed (krizaka-internal#12).").join(), /private/);
+});
+
 test("release bodies: conventional titles tagged, housekeeping dropped, PR from the URL", () => {
   const body = [
     "## What's Changed",

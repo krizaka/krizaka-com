@@ -21,7 +21,8 @@ const filesOf = (folder) =>
 const pageOf = (path) => `app/[locale]${path}/page.tsx`;
 const props = (locale) => ({ params: Promise.resolve({ locale }) });
 
-/** The `meta` of the boards (site-v2, 2026-12-24), typeset as the site typesets every word. */
+/** The `meta` of the boards (site-v2, 2026-12-24), typeset as the site typesets every word. The English terms take the name of their
+    page, « Terms of Service », where the board said « Terms of use ». */
 const BOARDS = {
   fr: {
     "": "Krizaka : des logiciels pour les entreprises d’ici",
@@ -35,7 +36,7 @@ const BOARDS = {
     "/contact": "Contact: write to the Krizaka team",
     "/services": "Krizaka Entreprise: custom modules and maintenance",
     "/about": "About Krizaka",
-    "/terms": "Terms of use of krizaka.com",
+    "/terms": "Terms of Service of krizaka.com",
   },
 };
 const plain = (text) => text.replaceAll(/[\u00a0\u202f]/g, " ");

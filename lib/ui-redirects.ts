@@ -55,10 +55,10 @@ export function uiRedirects(): Redirect[] {
       { source: `${prefix}/docs/ui/:path+`, destination: `${target}/`, statusCode: 308 },
     );
   }
-  // The page of the UI block on krizaka.com (krizaka-internal#8108): its site is the page.
+  // The page of the UI block on krizaka.com (krizaka-internal#8108): its site is the page. It lived at its repository's name.
   rules.push(
-    { source: "/fr/open-source/ui", destination: `${UI_SITE}/fr/`, statusCode: 308 },
-    { source: "/:locale(en)?/open-source/ui", destination: `${UI_SITE}/`, statusCode: 308 },
+    { source: "/fr/open-source/:block(krizaka-ui|ui)", destination: `${UI_SITE}/fr/`, statusCode: 308 },
+    { source: "/:locale(en)?/open-source/:block(krizaka-ui|ui)", destination: `${UI_SITE}/`, statusCode: 308 },
   );
   return rules;
 }

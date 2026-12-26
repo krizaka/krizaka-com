@@ -29,9 +29,10 @@ export interface Redirect {
   has?: { type: "header"; key: string; value: string }[];
 }
 
-/** A browser that asks for English and never French (the rule of lib/locale-negotiation.ts, as a header regex). */
+/** A browser that asks for English and never French (the rule of lib/locale-negotiation.ts, as a header regex). Next.js matches the
+    whole header: the value ends with what may follow the language (`en-US,en;q=0.9`). */
 const ENGLISH_ONLY = [
-  { type: "header", key: "accept-language", value: String.raw`^(?!.*\bfr).*\ben` },
+  { type: "header", key: "accept-language", value: String.raw`(?!.*\bfr).*\ben.*` },
 ] as Redirect["has"];
 
 /** An address that moved on this site, in ONE hop: without a locale it answers in the visitor's language (the locale proxy would

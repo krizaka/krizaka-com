@@ -35,6 +35,9 @@ test("the hub leads to the libraries of the home in one hop", () => {
 
 test("the Krizaka UI block page leads to its site", () => {
   for (const [path, to] of [
+    ["/open-source/krizaka-ui", "https://ui.krizaka.com/"],
+    ["/en/open-source/krizaka-ui", "https://ui.krizaka.com/"],
+    ["/fr/open-source/krizaka-ui", "https://ui.krizaka.com/fr/"],
     ["/open-source/ui", "https://ui.krizaka.com/"],
     ["/en/open-source/ui", "https://ui.krizaka.com/"],
     ["/fr/open-source/ui", "https://ui.krizaka.com/fr/"],
@@ -66,6 +69,27 @@ test("the addresses linked from our repositories still land", () => {
       assert.ok(existsSync(`app/[locale]${page}/page.tsx`), `${to} is a page`);
       assert.ok(!anchor || HOME_SECTIONS.includes(anchor), `${to} is a section of the home`);
     }
+  }
+});
+
+// The public sitemap of 2026-12-26 (v0.47.2), read before these pages replace it: search engines know these addresses.
+const ONLINE = [
+  ...["", "/changelog", "/contact", "/docs", "/open-source/krizaka-ui", "/privacy", "/services", "/story", "/terms"],
+  ...["dossier-nadia", "dossier-sam", "dossier-theo", "montrer-son-travail"].map((film) => `/films/${film}`),
+];
+/** Gone with nothing in their place, on purpose (krizaka-internal#8104): they answer 404. */
+const GONE = /^\/films\//;
+
+test("every address the public sitemap lists is a page or leads to one, the films apart", () => {
+  const isPage = (path) => existsSync(`app/[locale]${path}/page.tsx`);
+  for (const [path, locale] of ONLINE.flatMap((address) => LOCALES.map((each) => [address, each]))) {
+    const landing = go(`/${locale}${path}`);
+    if (GONE.test(path)) {
+      assert.ok(!landing && !isPage(path), `${path} answers 404`);
+      continue;
+    }
+    assert.ok(landing ? landing.status === 308 : isPage(path), `/${locale}${path}`);
+    if (landing?.to.startsWith("/")) assert.ok(isPage(landing.to.slice(3).split("#")[0]), `${path} goes to a page`);
   }
 });
 

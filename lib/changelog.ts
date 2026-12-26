@@ -47,12 +47,25 @@ export const cleanText = (s: string): string =>
     .replace(/(?<!\s)\s+—\s+/g, ": ")
     .replace(/—/g, "-");
 
+/** The team's own list of tickets: a reader cannot open it, so a public line never names one. */
+const TICKET = String.raw`(?:krizaka/)?krizaka-internal#\d+(?:,\s?#\d+)*`;
+const TICKET_AFTER = new RegExp(String.raw`(?<![\s,;])[\s,;]*${TICKET}`, "g");
+const TICKET_FIRST = new RegExp(String.raw`\(${TICKET}(?:[,;]\s?)?`, "g");
+const withoutTickets = (s: string): string =>
+  s
+    .replace(TICKET_FIRST, "(")
+    .replace(/ ?\(\)/g, "")
+    .replace(TICKET_AFTER, "");
+
 /** What is still wrong with a public line after `cleanText` (empty = fine): the lint of the generator. */
 export function textProblems(text: string): string[] {
   const problems: string[] = [];
   if (text.includes("—")) problems.push("an em dash");
   const name = new RegExp(String.raw`\b(?:${NAME})\b`, "i").exec(text)?.[0];
   if (name) problems.push(`a personal name (${name})`);
+  if (new RegExp(TICKET).test(text)) {
+    problems.push("a ticket of the private list");
+  }
   return problems;
 }
 
@@ -68,11 +81,10 @@ export function releaseProblems(releases: readonly Release[]): string[] {
 /** A line of markdown as a reader reads it: links keep their words, emphasis goes. Code spans stay: the page and the feed
    draw them as code, so an identifier that carries a code name (`.brand-sovkora`) reads as code, not as a name. */
 export function plain(md: string): string {
-  return cleanText(md)
+  const words = cleanText(md)
     .replace(/\[([^[\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/\*\*([^*]+)\*\*/g, "$1");
+  return withoutTickets(words).replace(/\s+/g, " ").trim();
 }
 
 /** The tag a sentence deserves when its source does not say (security and breaking words win). */

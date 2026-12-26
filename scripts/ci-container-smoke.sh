@@ -13,7 +13,7 @@ EXPECT=308 check http://localhost:3000/docs/ui/button
 # The documentation hub left: its addresses lead to the libraries of the home, the UI block to its site (krizaka-internal#8108).
 EXPECT=308 check http://localhost:3000/en/docs
 EXPECT=308 check http://localhost:3000/en/open-source
-EXPECT=308 check http://localhost:3000/fr/open-source/ui
+EXPECT=308 check http://localhost:3000/fr/open-source/krizaka-ui
 # Two views (2026-10-17): /products merged into the home, 308 to its products section.
 EXPECT=308 check http://localhost:3000/en/products
 # The products live on their own sites: their old addresses answer 308 (lib/product-redirects.ts).
