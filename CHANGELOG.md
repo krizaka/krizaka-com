@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.48.0](https://github.com/krizaka/krizaka-com/compare/v0.47.2...v0.48.0) (2026-12-26)
+
+
+### Features
+
+* **about:** « À propos » says who Krizaka is, where the name comes from and what is next ([#883](https://github.com/krizaka/krizaka-com/issues/883)) ([fb85c44](https://github.com/krizaka/krizaka-com/commit/fb85c442fa30f9e2de03a1cde6520125856a244c))
+* **cdn:** Kridoc's site gets its folder in the media layout ([#874](https://github.com/krizaka/krizaka-com/issues/874)) ([c285560](https://github.com/krizaka/krizaka-com/commit/c2855600db5104f00e72c74181efef896f41d0e2))
+* **home:** the home says who Krizaka works for and shows its five products ([#878](https://github.com/krizaka/krizaka-com/issues/878)) ([3ba8f5f](https://github.com/krizaka/krizaka-com/commit/3ba8f5f4afa96f910188e9dc14d1ad6cde7fb66c))
+* **services:** « Services » says two services, and « Contact » is one plain form ([#893](https://github.com/krizaka/krizaka-com/issues/893)) ([535049e](https://github.com/krizaka/krizaka-com/commit/535049efaa5ceba0e044a7364c5c69dea5efc261))
+* **shell:** every page wears the new frame: plain bar, family strip, the theme of the system ([#876](https://github.com/krizaka/krizaka-com/issues/876)) ([3e10e56](https://github.com/krizaka/krizaka-com/commit/3e10e5638c61da835712b927c3f83bc91c626c85))
+* **site:** the legal pages, the changelog and what search engines read say the same as the new pages ([#895](https://github.com/krizaka/krizaka-com/issues/895)) ([f1eb4ff](https://github.com/krizaka/krizaka-com/commit/f1eb4ff2effa73db50af500156a89f044e76a538))
+
+
+### Bug Fixes
+
+* **cdn:** an upload opens its manifest PR through kg, and Kridoc's 48 recordings are recorded ([#875](https://github.com/krizaka/krizaka-com/issues/875)) ([bc91868](https://github.com/krizaka/krizaka-com/commit/bc918687ea17e3bb061989aac253f00b521ee0eb))
+* **content:** krizaka.com says only what is true today: product link states, past dates, llms files ([#862](https://github.com/krizaka/krizaka-com/issues/862)) ([4be35d1](https://github.com/krizaka/krizaka-com/commit/4be35d17a90765dd63717ccfd21a9355c8fa7b8d))
+* **deps:** the site takes @krizaka/org 1.15, where Krizaka Agents is a method and not a product ([#887](https://github.com/krizaka/krizaka-com/issues/887)) ([98fd61b](https://github.com/krizaka/krizaka-com/commit/98fd61b7049436b000b3fd96f914569add72bcb6))
+* **media:** prune never deletes a file a live page still serves when two hashes share one name ([#863](https://github.com/krizaka/krizaka-com/issues/863)) ([57518ae](https://github.com/krizaka/krizaka-com/commit/57518ae032a448922db1273b1c04ab3077e33034))
+* **products:** each product's site button says open or opening soon from the org registry ([#868](https://github.com/krizaka/krizaka-com/issues/868)) ([ee33e5b](https://github.com/krizaka/krizaka-com/commit/ee33e5b446a27cb93e1506be52b520037142ca64))
+* **visits:** take @krizaka/visits 0.3.0 and a11y-audit 0.3.0, the day stays the UTC day ([#881](https://github.com/krizaka/krizaka-com/issues/881)) ([39fe12d](https://github.com/krizaka/krizaka-com/commit/39fe12db52b41159c7018f87ea5b5bd7f65234dd))
+
 ## [0.47.2](https://github.com/krizaka/krizaka-com/compare/v0.47.1...v0.47.2) (2026-12-22)
 
 
