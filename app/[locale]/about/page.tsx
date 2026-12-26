@@ -148,8 +148,8 @@ function Next({ locale, site }: Part) {
             details: (
               <>
                 {next.soon.body}
-                {/* Safari drops a list that has no marker: the role says it is one. */}
-                <ul role="list" className="mt-2 mb-0 list-none p-0 text-body-md text-fg-secondary">
+                {/* An empty marker, not `list-none`: Safari would drop the list's role. */}
+                <ul className="mt-2 mb-0 list-[''] p-0 text-body-md text-fg-secondary">
                   {next.soon.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}

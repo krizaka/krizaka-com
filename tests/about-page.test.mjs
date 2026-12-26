@@ -141,6 +141,16 @@ test("the page is in the sitemap and in llms.txt", async () => {
   assert.match(LLMS_TEMPLATES["llms.txt"], /- About .*: \{\{SITE_URL\}\}\/en\/about$/m);
 });
 
+// Safari takes a list without a marker (`list-style: none`) for a layout and drops its role; an empty marker keeps it.
+test("a list without a bullet is still a list in Safari", async () => {
+  const lists = (await about("fr")).match(/<[ou]l\b[^>]*>/g);
+  assert.equal(lists.length, 1);
+  for (const list of lists) {
+    assert.ok(!list.includes("list-none"), list);
+    assert.ok(list.includes("list-[&#x27;&#x27;]"), list);
+  }
+});
+
 test("the page is static and draws no figure", async () => {
   assert.doesNotMatch(read(PAGE), /"use client"|useEffect|setInterval/);
   for (const locale of LOCALES)
