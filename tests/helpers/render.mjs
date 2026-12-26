@@ -47,15 +47,25 @@ const { createElement } = await import("react");
 const { renderToStaticMarkup } = await import("react-dom/server");
 const { AppRouterContext } = await import("next/dist/shared/lib/app-router-context.shared-runtime.js");
 const { ThemeProvider } = await import("@krizaka/ui/theme");
-const { PathnameContext } = await import("next/dist/shared/lib/hooks-client-context.shared-runtime.js");
+const { PathnameContext, SearchParamsContext } =
+  await import("next/dist/shared/lib/hooks-client-context.shared-runtime.js");
 
 /** The language `next/root-params` answers. */
 export const setRouteLocale = (locale) => {
   globalThis.routeLocale = locale;
 };
 
-/** The HTML of a component of the site's frame (default export of `file`) at `path`, in the language of that path. */
-export async function renderAt(file, path, props = {}) {
+/** The HTML of a component of the site's frame (default export of `file`) at `address` (a path, and a query if there is one), in
+    the language of that path. */
+export function renderAt(file, address, props = {}) {
+  const [path, query] = address.split("?");
+  return render(file, path, new URLSearchParams(query), props);
+}
+
+/** The same HTML as the build writes it: nobody has asked for the page yet, so what reads the query gives way to its fallback. */
+export const renderStatic = (file, path, props = {}) => render(file, path, null, props);
+
+async function render(file, path, query, props) {
   const { getDictionary } = await import("@/lib/i18n");
   const { I18nProvider } = await import("@/app/components/I18nProvider");
   const { default: Component } = await import(`@/${file}`);
@@ -65,7 +75,9 @@ export async function renderAt(file, path, props = {}) {
   const element =
     Component.constructor.name === "AsyncFunction" ? await Component(props) : createElement(Component, props);
   const page = createElement(I18nProvider, { locale, messages: getDictionary(locale) }, element);
-  const routed = createElement(PathnameContext.Provider, { value: path }, createElement(ThemeProvider, null, page));
+  const themed = createElement(ThemeProvider, null, page);
+  const asked = createElement(SearchParamsContext.Provider, { value: query }, themed);
+  const routed = createElement(PathnameContext.Provider, { value: path }, asked);
   return renderToStaticMarkup(
     createElement(AppRouterContext.Provider, { value: { push() {}, prefetch() {} } }, routed),
   );
@@ -73,6 +85,13 @@ export async function renderAt(file, path, props = {}) {
 
 /** What follows `end` in a piece of HTML; the whole piece without it. */
 const after = (piece, end) => (piece.includes(end) ? piece.slice(piece.indexOf(end) + end.length) : piece);
+
+/** An HTML fragment without its scripts: what a reader sees. */
+export const withoutScripts = (html) =>
+  html
+    .split("<script")
+    .map((piece) => after(piece, "</script>"))
+    .join("");
 
 /** The words of an HTML fragment, without its drawings. */
 export const textOf = (html) => {

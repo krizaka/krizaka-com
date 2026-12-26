@@ -122,10 +122,6 @@ test("/docs is the documentation hub (2026-10-30): paths by reader, a quiet line
   );
   assert.equal(countCode(tables, "defaultPageSize={12}"), 1, "short pages, not a wall of rows");
   assert.ok(!calls(tables).includes("fetch"), "rows come from the server, never fetched here");
-  assert.ok(
-    importsFrom("app/[locale]/contact/ContactClient.tsx", "@/lib/public-channels"),
-    "one list of channels for both pages",
-  );
   assert.ok(hasCode("lib/page-templates.ts", '"/docs": "docs-hub"'));
   assert.ok(
     !existsSync(new URL("../app/[locale]/open-source/page.tsx", import.meta.url)),

@@ -1,17 +1,11 @@
 {
   "contact": {
-    "pageTitle": "Contact & partnerships",
-    "heading": "Contact & partnerships",
     "channels": [
       {
-        "title": "Questions & help",
-        "desc": "A technical or usage question? GitHub Discussions is the place.",
         "cta": "Open a discussion",
         "kind": "discussions"
       },
       {
-        "title": "Bugs & features",
-        "desc": "Something's off, or an idea to propose? Open an issue.",
         "cta": "Open an issue",
         "kind": "issues"
       }
@@ -156,39 +150,36 @@
       "companyColumn": "Krizaka"
     },
     "contactForm": {
+      "needsScript": "This form needs JavaScript to send your message. Turn it on in your browser, then reload the page.",
       "captchaLabel": "Human check",
       "stepTopic": "What is your message about?",
       "stepProduct": "Which product? (optional)",
       "stepDetails": "How can we reach you?",
-      "stepMessage": "Tell us more",
+      "stepMessage": "Tell us more.",
       "name": "Name",
       "email": "Email",
       "company": "Organisation",
       "optional": "optional",
       "topics": {
-        "support": "Support",
         "business": "Business",
-        "demo": "Demo",
         "privacy": "Privacy",
         "other": "Something else"
       },
       "products": {
+        "none": "No product, Krizaka in general",
         "verikora": "Verikora",
         "folioviv": "Folioviv",
         "sovkora": "Sovkora",
         "kridoc": "Kridoc",
-        "agents": "Krizaka Agents",
-        "blocks": "Building blocks",
-        "none": "No product, Krizaka in general"
+        "blocks": "Building blocks"
       },
       "topicHints": {
-        "support": "A product you use or are trying: a question, a problem, something that does not work",
-        "demo": "See Verikora at work, with someone from the team",
-        "business": "Custom modules, sovereign AI adoption, maintenance, integration, reseller or research partnership",
+        "business": "Custom modules, maintenance, integration, reseller or research partnership",
         "privacy": "Access, correct or delete your information, withdraw a consent, file a complaint (Law 25)",
         "other": "Press, careers, a question for the team"
       },
       "timeline": "When do you need it?",
+      "choose": "Choose",
       "timelines": {
         "now": "As soon as possible",
         "quarter": "This quarter",
@@ -196,41 +187,15 @@
       },
       "message": "Your message",
       "placeholders": {
-        "support": "Which product and where (page, step), what you expected, what happened…",
-        "demo": "Your situation in a few words, and when you are free for the demo…",
-        "business": "Your company, what you want built or adopted, where it must run (your servers, Canada) and when…",
+        "business": "Your company, what you want built and when…",
         "privacy": "What you ask for (access, correction, deletion, withdrawal of consent, complaint) and the address you used…",
         "other": "How can we help?"
       },
       "counter": "{count} / {max}",
-      "shortcut": "⌘ / Ctrl + Enter to send",
       "send": "Send message",
       "sending": "Sending…",
       "sentTitle": "Message sent",
-      "resumeDate": "{month} {day}",
-      "months": [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December"
-      ],
-      "sentPausedBody": "Thank you, {name}. Demos resume on {date}. We will reply to {email} then.",
-      "stepSegment": "You are",
-      "segments": {
-        "owner": "Owner",
-        "tenant": "Tenant",
-        "shop": "Shop",
-        "smb": "Small business"
-      },
-      "sentBody": "Thank you, {name}. We reply to {email} within two business days.",
+      "sentBody": "Thank you, {name}. The team reads your message and replies to {email}.",
       "verifyTitle": "Check your inbox",
       "verifyBody": "We sent a 6-digit code to {email}. Enter it to send your message: it is valid 15 minutes and works once.",
       "codeLabel": "Verification code",
@@ -241,22 +206,22 @@
       "fieldErrors": {
         "name": "Enter your name (2 characters at least).",
         "email": "Enter a valid email address, we reply there.",
-        "segment": "Tell us who you are.",
-        "message": "A few more words please — 10 characters at least."
+        "message": "A few more words please: 10 characters at least."
       },
       "errors": {
-        "topic": "Choose what your message is about.",
         "invalid": "Please check the highlighted field.",
         "rate_limited": "Too many messages sent. Please try again in a few minutes.",
         "captcha_failed": "Please confirm you are not a robot, then send again.",
+        "code_short": "Enter the 6 digits of the code.",
         "code_invalid": "That code is not right. Check it and try again ({left} left).",
         "code_expired": "This code has expired. Send your message again to get a new one.",
         "code_locked": "Too many wrong codes. Send your message again to get a new one.",
         "code_unknown": "This code is no longer valid. Send your message again to get a new one.",
+        "delivery_failed": "Sending failed and this code is already used. Go back to the form and send your message again: your text is kept.",
         "code_mail_failed": "We could not send the code to this address. Check it, then send again.",
-        "other": "Sending failed. Reach us on GitHub Discussions in the meantime."
+        "other": "Sending failed. Please try again later."
       },
-      "privacy": "Your details are used only to reply to you (Law 25 / GDPR)."
+      "privacy": "Your details are used only to reply to you (Law 25)."
     },
     "about": {
       "eyebrow": "About",
@@ -713,59 +678,20 @@
     },
     "contactPage": {
       "eyebrow": "Contact",
-      "title": "Pick the right door",
-      "lead": "A question or a bug about a product goes to GitHub, in public, where others can find the answer. A business request goes to the team, by form.",
-      "publicTitle": "Products and open source, in public",
-      "publicLead": "Questions, bugs and ideas about our products and libraries are discussed on GitHub, so the answer helps the next person too.",
-      "nextTitle": "What happens next",
-      "nextSteps": [
-        {
-          "title": "We read every message",
-          "text": "A member of the engineering team — not a bot — reads it and replies within two business days."
-        },
-        {
-          "title": "A 30-minute call",
-          "text": "We go through your context and constraints, in English or French."
-        },
-        {
-          "title": "A clear proposal",
-          "text": "Scope, architecture and timeline in writing. The code stays open source either way."
-        }
+      "metaTitle": "Contact: write to the Krizaka team",
+      "title": "Write to the team.",
+      "lead": "A member of the team reads every message and replies in French or English.",
+      "form": "Your message to the team",
+      "nextTitle": "What happens next.",
+      "steps": [
+        "A member of the team reads your message and replies to you.",
+        "For a project, a 30-minute call goes through your context and constraints.",
+        "A written proposal gives the scope, the architecture and the timeline."
       ],
-      "facts": ["Reply within 2 business days", "English · Français", "Montréal, Québec"],
-      "groupProducts": "Products",
-      "groupStack": "Open source",
-      "viaIssue": "via an issue",
-      "discussionsAria": "{name}: ask a question",
-      "issuesAria": "{name}: report a bug or propose a feature",
-      "sorter": [
-        {
-          "title": "A question about a product",
-          "text": "Ask it in GitHub Discussions.",
-          "href": "#questions"
-        },
-        {
-          "title": "A bug or an idea",
-          "text": "Open a GitHub issue.",
-          "href": "#bugs"
-        },
-        {
-          "title": "A business request",
-          "text": "Write to the team.",
-          "href": "#business"
-        }
-      ],
-      "publicNote": "Never post personal data or a security flaw in public.",
-      "noAccountText": "No GitHub account, or a private question about a product you use?",
-      "noAccountLink": "Write to support",
-      "businessTitle": "A business request",
-      "businessLead": "Custom integration, sovereign-AI audit, partnership or a demo: write to the team, we reply within two business days. This form is for business requests only.",
-      "businessToggle": "Write to the team",
-      "sorterLabel": "Where to go",
-      "meta": {
-        "title": "Contact: questions, bugs and business requests | Krizaka Montréal",
-        "description": "Ask a product question or report a bug on GitHub, or write to the Krizaka team in Montréal for integrations, sovereign-AI audits and partnerships."
-      }
+      "librariesTitle": "The libraries, in public.",
+      "librariesLead": "Questions, bugs and ideas about our libraries are discussed on GitHub, so the answer helps the next person too.",
+      "issues": "{name}: open an issue",
+      "publicNote": "Never post personal data or a security flaw in public."
     },
     "structuredData": {
       "organization": "Krizaka (Technologies Krizaka Inc.) is a Montréal software studio that builds open-source products — Sovkora, Verikora and Folioviv, each on its own site — and the stack under them: Krizaka UI (ui.krizaka.com) and Krizaka Java (java.krizaka.com).",
@@ -1200,103 +1126,51 @@
     },
     "services": {
       "eyebrow": "Krizaka Entreprise",
+      "metaTitle": "Krizaka Entreprise: custom modules and maintenance",
       "title": "Your company's software, built on what already runs.",
-      "lead": "Custom modules, a sovereign AI adopted on your terms, and the maintenance that keeps it all running. Built by the team that builds our products, on the same open building blocks.",
-      "cta": "Tell us about your project",
-      "facts": {
-        "repo": "The code in a repository you can read",
-        "place": "Team in Montréal"
-      },
-      "offersLabel": "The three parts of Krizaka Entreprise",
+      "lead": "Custom modules, and the maintenance that keeps it all running.",
+      "offersTitle": "The two parts of Krizaka Entreprise.",
+      "offersLabel": "The two parts of Krizaka Entreprise",
       "offers": {
         "modules": {
           "name": "Custom modules",
-          "unit": "On our open building blocks",
+          "hook": "Software built for your case, on our open blocks.",
           "features": [
             "A module designed for your case, on Krizaka UI and Krizaka Java",
             "Tests with every change, in a repository you follow",
             "Documentation your team can read"
-          ],
-          "hook": "Software built for your case, on our open blocks."
-        },
-        "ai": {
-          "name": "Adopt a sovereign AI",
-          "unit": "Sovkora, on your servers or in Canada",
-          "features": [
-            "Sovkora installed on your servers or hosted in Canada",
-            "The models you choose, without depending on one vendor",
-            "Every run traced and reviewable"
-          ],
-          "hook": "An AI that runs where you decide, every run traceable."
+          ]
         },
         "maintenance": {
           "name": "Maintenance and support",
-          "unit": "Once in production",
+          "hook": "The team that built it keeps it running.",
           "features": [
             "Dependency updates and security fixes",
             "Answers from the team that built the module",
             "A written contract: what is covered, and what is not"
-          ],
-          "hook": "The team that built it keeps it running."
+          ]
         }
       },
+      "coverLabel": "What it covers",
       "proof": {
-        "groups": {
-          "published": "What we publish",
-          "used": "What gets used"
-        },
-        "more": "more than",
-        "eyebrow": "What it stands on",
-        "title": "Real work, public and measured.",
-        "lead": "Everything below is public and read when the site is published. Our products are in development, and they say so.",
-        "figuresLabel": "What we publish, in figures",
-        "figures": {
-          "npm": "npm packages published",
-          "downloads": "npm downloads a week",
-          "repositories": "public repositories"
-        },
-        "cta": "Open"
+        "title": "What it stands on.",
+        "lead": "Everything below is public. Our products are in development, and they say so.",
+        "label": "What it stands on"
       },
-      "proofCards": {
-        "ui": {
-          "title": "Krizaka UI",
-          "line": "The design system under every Krizaka product, on npm, documented on its own site."
-        },
-        "java": {
-          "title": "Krizaka Java",
-          "line": "Spring Boot building blocks on GitHub Packages, versioned together."
-        },
-        "motion": {
-          "title": "Krizaka Lab",
-          "line": "Our motion lab: experiments played on its own site, in development."
-        },
-        "ts": {
-          "title": "Krizaka TypeScript",
-          "line": "Backend building blocks on npm, each package documented on its own site."
-        },
-        "sovkora": {
-          "title": "Sovkora",
-          "line": "The AI engine behind our products, with its source code on GitHub."
-        },
-        "blog": {
-          "title": "The blog",
-          "line": "How we build, in plain words."
-        }
+      "blog": {
+        "title": "The blog",
+        "line": "How we build, in plain words."
       },
       "faq": {
-        "title": "Frequent questions",
+        "title": "Frequently asked questions.",
         "items": {
           "scope": {
             "q": "How is a project framed?",
-            "a": "We talk it through together. Tell us what you want to build or adopt; we frame the scope with you before anything starts, and nothing starts without your agreement."
+            "a": "We talk it through together. Tell us what you want to build; we frame the scope with you before anything starts, and nothing starts without your agreement."
           },
           "code": {
             "q": "Who owns the code?",
             "a": "The code written for you is delivered in a repository you control. The open building blocks it stands on stay under their {license} licence."
-          },
-          "data": {
-            "q": "Where does our data go with the AI?",
-            "a": "Where you decide: on your servers or with a host in Canada. Sovkora traces every run so you can review it."
           },
           "stack": {
             "q": "Do we need to use your products already?",
@@ -1304,13 +1178,10 @@
           },
           "start": {
             "q": "How do we start?",
-            "a": "Write us a few lines about what you want to build or adopt. We answer within two business days."
+            "a": "Write us a few lines about what you want to build."
           }
         }
-      },
-      "contactTitle": "Tell us what you want to build or adopt.",
-      "contactBody": "One message is enough to start. We answer within two business days.",
-      "coverLabel": "What it covers"
+      }
     }
   }
 }

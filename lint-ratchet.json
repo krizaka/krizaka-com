@@ -24,10 +24,10 @@
     "routeStateSelection": 0,
     "cognitiveComplexity": 0,
     "sonar": 2,
-    "codeRules": 346,
-    "code/curly": 299,
-    "code/max-depth": 41,
-    "code/no-console": 6,
-    "sonarjs/no-os-command-from-path": 2
+    "codeRules": 339,
+    "code/curly": 293,
+    "code/max-depth": 40,
+    "sonarjs/no-os-command-from-path": 2,
+    "code/no-console": 6
   }
 }

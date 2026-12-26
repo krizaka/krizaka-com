@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 import { EXTRA_PAGES, routesOf, THEMES, WIDTHS } from "../scripts/check-a11y.mjs";
@@ -31,4 +31,13 @@ test("a11y-baseline.json holds counts, and no serious or critical rule (those ar
     assert.ok(Number.isInteger(count) && count > 0, `${rule}: a positive count`);
     assert.ok(["minor", "moderate"].includes(impact), `${rule} is ${impact}: fix it, do not record it`);
   }
+});
+
+/* Safari takes a list styled `list-style: none` for a layout and drops its role; an empty marker keeps it, and Sonar refuses the
+   other way, `role="list"` on a `ul` (typescript:S6822). */
+test("no list of the site loses its role in Safari", () => {
+  const files = globSync("app/**/*.tsx", { cwd: new URL("../", import.meta.url) });
+  assert.ok(files.length > 10);
+  const styled = files.filter((file) => /["' ]list-none["' ]/.test(read(file)));
+  assert.deepEqual(styled, [], "write list-[''] in the place of list-none");
 });

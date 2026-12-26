@@ -14,9 +14,14 @@ export const INLINE_LINK = LINK;
 /** A link on its own line: the same, in a 44 px target. */
 export const TEXT_LINK = `inline-flex min-h-11 min-w-11 items-center text-body-md ${LINK}`;
 
+const PAIRS = "gap-0 divide-y divide-border-default border-y border-border-default [&_dd]:mt-1.5 [&_dd]:max-w-[58ch]";
+
 /** The pairs of `DescriptionList` (made for a details panel) at the reading sizes, with the hairlines of the other rows. */
-export const READING_PAIRS =
-  "gap-0 divide-y divide-border-default border-y border-border-default [&>div]:py-4 [&_dd]:mt-1.5 [&_dd]:max-w-[58ch] [&_dd]:text-body-lg [&_dt]:text-body-sm";
+export const READING_PAIRS = `${PAIRS} [&>div]:py-4 [&_dd]:text-body-lg [&_dt]:text-body-sm`;
+
+/** The same pairs as questions and answers: the question takes the size of a row's heading. The colours have a selector of their
+    own: under one variant, tailwind-merge takes `text-title-md` and `text-fg` for the same property and keeps only the last. */
+export const QUESTION_PAIRS = `${PAIRS} [&>div]:py-5 [&_dd]:text-body-md [&>div>dd]:text-fg-secondary [&_dt]:font-display [&_dt]:text-title-md [&>div>dt]:text-fg`;
 
 /** A title of short sentences, each one on its own line. */
 export function TwoLines({ sentences }: Readonly<{ sentences: readonly string[] }>) {

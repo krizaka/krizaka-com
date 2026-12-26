@@ -18,7 +18,7 @@ export default function FamilyStrip({ locale, current }: Readonly<{ locale: Loca
       className="w-full min-w-0 border-b border-border-default pb-4 lg:col-span-full"
       data-family-strip
     >
-      <ul className="m-0 flex list-none flex-wrap gap-x-7 gap-y-0 p-0">
+      <ul className="m-0 flex list-[''] flex-wrap gap-x-7 gap-y-0 p-0">
         {MARKED.map((member) => {
           const content = (
             <>
@@ -41,7 +41,7 @@ export default function FamilyStrip({ locale, current }: Readonly<{ locale: Loca
           );
         })}
       </ul>
-      <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-0 p-0">
+      <ul className="m-0 flex list-[''] flex-wrap gap-x-6 gap-y-0 p-0">
         {UNDER_THE_KRIZAKA_MARK.map((member) => (
           <li key={member.id}>
             <a href={member.urls.site ?? undefined} className={LINK}>

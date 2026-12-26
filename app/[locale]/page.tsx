@@ -45,7 +45,7 @@ type Part = Readonly<{ locale: Locale; site: TranslationDictionary["site"] }>;
 
 const HERO = { "--kz-hero-bottom": "0.5rem" } as CSSProperties;
 /* Stand-in: @krizaka/ui has no list of rows that is not a card. */
-const LEDGER = "m-0 list-none divide-y divide-border-default border-y border-border-default p-0";
+const LEDGER = "m-0 list-[''] divide-y divide-border-default border-y border-border-default p-0";
 /** The two sizes of a row, as on the board: a product's, and a library's. */
 const ROW = {
   product: { item: "py-6", links: "gap-x-4" },

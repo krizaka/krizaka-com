@@ -64,6 +64,13 @@ test("every krizaka.com address in the files is a page the sitemap lists, never 
     }
 });
 
+test("the line on the contact form names the kinds the form has, and no other", () => {
+  const { business, privacy, other } = en.site.contactForm.topics;
+  assert.deepEqual(Object.keys(en.site.contactForm.topics), ["business", "privacy", "other"]);
+  const said = `(${business}, ${privacy} or ${other}, per product)`.toLowerCase();
+  assert.ok(template("llms-full.txt").includes(`/en/contact ${said}`), said);
+});
+
 test("lists every product of the home", () => {
   const input = {
     siteUrl: "https://www.krizaka.com",

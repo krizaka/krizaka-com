@@ -1,5 +1,5 @@
 // The founder's rule (2026-11-06): no Krizaka e-mail address on any public page. « Contact » is the contact form, which carries the
-// kind (support, business, privacy, other) and the product. No exception: the privacy officer's address (Quebec Law 25) is
+// kind (business, privacy, other) and the product. No exception: the privacy officer's address (Quebec Law 25) is
 // revealed by a reader's click, never written in the HTML (tests/privacy-officer.test.mjs, tests/build-no-address.test.mjs).
 import { test } from "node:test";
 import assert from "node:assert/strict";

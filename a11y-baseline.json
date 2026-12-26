@@ -1,9 +1,4 @@
 {
   "app": "krizaka-com",
-  "rules": {
-    "landmark-unique": {
-      "impact": "moderate",
-      "count": 8
-    }
-  }
+  "rules": {}
 }

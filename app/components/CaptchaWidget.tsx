@@ -81,5 +81,5 @@ export default function CaptchaWidget({
   }, [language, onToken]);
 
   if (!CAPTCHA_SITE_KEY) return null;
-  return <fieldset ref={host} className="kz-cf-captcha" aria-label={label} />;
+  return <fieldset ref={host} className="m-0 min-h-16.25 min-w-0 border-0 p-0" aria-label={label} />;
 }
