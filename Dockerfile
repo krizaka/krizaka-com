@@ -22,15 +22,14 @@ FROM base AS deps
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
 
-# 2. Build — the same `npm run build` as CI (it regenerates the org figures and the
-#    registry versions, then `next build`).
+# 2. Build — the same `npm run build` as CI (it reads the registry versions, then
+#    runs `next build`).
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 # Build-time values (App Platform passes BUILD_TIME / RUN_AND_BUILD_TIME variables as build args):
 # - where the media are served from (lib/cdn.ts; empty = https://krizaka-assets.b-cdn.net);
-# No secret goes through a build argument (it would stay in the image history): scripts/gen-org-stats.mjs reads the public
-# GitHub API anonymously here and keeps the previous list when it is rate-limited (the build never fails for it).
+# No secret goes through a build argument (it would stay in the image history).
 ARG NEXT_PUBLIC_MEDIA_CDN_URL
 ARG NEXT_PUBLIC_ABUSE_CAPTCHA_SITE_KEY
 ENV NEXT_PUBLIC_MEDIA_CDN_URL=$NEXT_PUBLIC_MEDIA_CDN_URL

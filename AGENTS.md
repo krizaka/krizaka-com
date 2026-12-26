@@ -4,7 +4,7 @@
 
 ## Project context
 
-- krizaka.com: the company's public Next.js (App Router, static-first) showcase: home (products as rows), Docs, Services, About, changelog, contact, legal. French is the default language, EN/FR.
+- krizaka.com: the company's public Next.js (App Router, static-first) showcase: home (products and libraries as rows), Services, About, changelog, contact, legal. French is the default language, EN/FR.
 - It is the read side: product, version and architecture facts come from published packages and generated data, never hand-written. No product page, demo or documentation lives here.
 - Kind: `site` · team: `krizaka` · registry entry: [repos.json](https://github.com/krizaka/.github/blob/main/repos.json).
 - Read this file first, then the section of [docs/agents.md](docs/agents.md) for what you touch.
@@ -68,7 +68,7 @@ npm run seo:check      # seo-family audit against a running container (CI)
 
 ## References
 
-- [docs/agents.md](docs/agents.md): the full site contract (generated vs written, home order, docs hub, services, footer, discovery, SEO, theming, page language, media layout, PR captures, tests, ast-grep rules, anti-slop), read by section.
+- [docs/agents.md](docs/agents.md): the full site contract (generated vs written, home order, services, footer, discovery, SEO, theming, page language, media layout, PR captures, tests, ast-grep rules, anti-slop), read by section.
 - [docs/design](docs/design): design notes (home media, Bunny org library).
 - [Org standards](https://github.com/krizaka/.github/tree/main/docs/standards) of krizaka/.github; the [engineering charter](https://github.com/krizaka/.github/blob/main/AGENTS.template.md).
 - [krizaka-engineering skill](https://github.com/krizaka/krizaka-agents/blob/main/plugins/krizaka-engineering/skills/krizaka-engineering/SKILL.md).

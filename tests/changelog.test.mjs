@@ -20,7 +20,9 @@ import {
 } from "../lib/changelog.ts";
 import { CODE_NAMES, findCodeNames } from "@krizaka/org";
 import { commercialWords } from "../lib/commercial-words.ts";
-import { ownPrs, prOf, urlsIn } from "../lib/changelog.ts";
+import { ownPrs, prOf, publicLinks, urlsIn } from "../lib/changelog.ts";
+import { PRODUCT_IDS } from "../lib/product-hosts.ts";
+import { renderAt } from "./helpers/render.mjs";
 import { lastModified } from "../lib/lastmod.ts";
 import { FILTER_IDS, filterHref, filterOf, visibleEntries } from "../lib/changelog-filter.ts";
 import { changelogProblems } from "../scripts/check-changelog-build.mjs";
@@ -126,6 +128,45 @@ test("tags: breaking and security words win over the level", () => {
   assert.equal(tagOf("Faster lists", "feature"), "feature");
 });
 
+test("a highlight stops at the end of its first sentence, never inside a quotation", () => {
+  const textOf = (note) => parseReleaseBody(`- feat: ${note}`)[0].text;
+  assert.equal(
+    textOf("The bar has a « ? » link at every width. Without it, nothing changes."),
+    "The bar has a « ? » link at every width.",
+  );
+  assert.equal(
+    textOf("The page answers « Who are we? » at once. The rest follows."),
+    "The page answers « Who are we? » at once.",
+  );
+  assert.equal(textOf("The shop page reads whole on a phone. A name wraps."), "The shop page reads whole on a phone.");
+});
+
+test("a line names no ticket of the team's private list", () => {
+  const textOf = (note) => parseReleaseBody(`- feat: ${note}`)[0].text;
+  for (const [note, shown] of [
+    [
+      "The six marks of the family (krizaka-internal#7459): Krizaka, Kridoc.",
+      "The six marks of the family: Krizaka, Kridoc.",
+    ],
+    [
+      "One page from data (the approved design, krizaka-internal#4693), and its blocks.",
+      "One page from data (the approved design), and its blocks.",
+    ],
+    ["The blocks keep their size (krizaka-internal#1, #22) on a phone.", "The blocks keep their size on a phone."],
+    [
+      "The blocks keep their size (krizaka/krizaka-internal#1, ADR-008) on a phone.",
+      "The blocks keep their size (ADR-008) on a phone.",
+    ],
+    ["The blocks keep their size on a phone, krizaka-internal#12.", "The blocks keep their size on a phone."],
+    [
+      "The blocks keep their size ([krizaka-internal#12](https://example.com/12)) on a phone.",
+      "The blocks keep their size on a phone.",
+    ],
+  ])
+    assert.equal(textOf(note), shown);
+  assert.match(textProblems("Fixed (krizaka-internal#12).").join(), /private/);
+});
+
 test("release bodies: conventional titles tagged, housekeeping dropped, PR from the URL", () => {
   const body = [
     "## What's Changed",
@@ -188,11 +229,10 @@ test("the feed is RSS 2.0 with one item per release, anchored on the page", () =
   assert.equal(anchorOf(release), "krizaka-ui-3-22-0");
 });
 
-test("the changelog route, its feed and its template exist; the page is in the sitemap", () => {
+test("the changelog route, its feed and its template exist", () => {
   assert.ok(existsSync(new URL("../app/[locale]/changelog/page.tsx", import.meta.url)));
   assert.ok(existsSync(new URL("../app/[locale]/changelog/feed.xml/route.ts", import.meta.url)));
   assert.match(read("lib/page-templates.ts"), /"\/changelog": "changelog"/);
-  assert.match(read("app/sitemap.ts"), /"\/changelog"/);
   assert.match(read("app/components/ChangelogView.tsx"), /<ChangelogPage\b/);
   assert.match(read("app/[locale]/changelog/page.tsx"), /RELEASES\.map/, "the entries come from the release data");
 });
@@ -315,6 +355,60 @@ test("public text: an aside naming a person goes, an em dash becomes a colon, an
   assert.equal(releaseProblems([release]).length, 1);
   // the parsers clean first: nothing a source writes reaches the page with a dash or an aside
   assert.equal(changeFromTitle("feat: sign in (Oussama's QA) — faster")?.text, "Sign in: faster.");
+});
+
+const PR = (repo, number) => ({ number, url: `https://github.com/krizaka/${repo}/pull/${number}` });
+const releaseOf = (product, repo) => ({
+  source: product,
+  product,
+  version: "1.0.0",
+  date: "2026-12-01",
+  url: `https://github.com/krizaka/${repo}/releases/tag/v1.0.0`,
+  changes: [{ tag: "fix", text: "Reads a lease.", pr: PR(repo, 7) }],
+  fr: [{ tag: "fix", text: "Lit un bail.", pr: PR(repo, 7) }],
+});
+/** The repositories a page or a feed links, by name. */
+const linkedRepositories = (text) => [
+  ...new Set([...text.matchAll(/github\.com\/krizaka\/([\w-]+)/g)].map(([, repo]) => repo)),
+];
+
+test("a product's release links no code", async () => {
+  for (const product of PRODUCT_IDS) {
+    const shown = publicLinks(releaseOf(product, product));
+    assert.equal(shown.url, undefined, product);
+    assert.deepEqual(shown.changes, [{ tag: "fix", text: "Reads a lease." }], product);
+    assert.deepEqual(shown.fr, [{ tag: "fix", text: "Lit un bail." }], product);
+    assert.equal(anchorOf(shown), anchorOf(releaseOf(product, product)), `${product}: its anchor stays`);
+  }
+  // Whatever the releases are today, the page itself links the libraries' repositories only.
+  for (const locale of ["fr", "en"]) {
+    const page = await renderAt("app/[locale]/changelog/page.tsx", `/${locale}/changelog`, {
+      params: Promise.resolve({ locale }),
+    });
+    for (const repo of linkedRepositories(page)) assert.match(repo, /^krizaka-(?:ui|java)$/, `${locale}: ${repo}`);
+  }
+});
+
+test("a library's release keeps its links", () => {
+  for (const library of ["ui", "java"])
+    assert.deepEqual(publicLinks(releaseOf(library, `krizaka-${library}`)), releaseOf(library, `krizaka-${library}`));
+});
+
+test("the feed links no product code", async () => {
+  const { GET } = await import("@/app/[locale]/changelog/feed.xml/route.ts");
+  for (const locale of ["fr", "en"]) {
+    const res = await GET(new Request("https://www.krizaka.com/"), { params: Promise.resolve({ locale }) });
+    for (const repo of linkedRepositories(await res.text())) assert.match(repo, /^krizaka-(?:ui|java)$/, repo);
+  }
+  assert.match(read("lib/changelog-data.ts"), /\.map\(publicLinks\)/, "the page and the feed read one list");
+});
+
+test("the page does not promise a pull request for every line", () => {
+  for (const lang of ["en", "fr"]) {
+    const { pull, ...words } = messages(lang).site.changelog;
+    assert.ok(pull, `${lang}: a library's line still names its pull request`);
+    assert.doesNotMatch(JSON.stringify(words), /pull request|\bPR\b/i, lang);
+  }
 });
 
 test("no em dash in the changelog's words, in either language", () => {

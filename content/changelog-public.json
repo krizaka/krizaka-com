@@ -17,7 +17,7 @@
     {
       "id": "tests",
       "why": "tests, test classes, end-to-end journeys and test personas",
-      "pattern": "\\b(?:IT|Test_\\w+|\\w+(?:Test|IT))\\b|\\b(?:stream|unit|integration) tests?\\b|\\b[Tt]he (?:journey|persona)\\b",
+      "pattern": "\\b(?:IT|Test_\\w+|\\w+(?:Test|IT))\\b|\\b(?:stream|unit|integration) tests?\\b|\\b[Tt]he (?:journey|persona|suites)\\b",
       "flags": ""
     },
     {

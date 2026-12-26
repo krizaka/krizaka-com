@@ -4,14 +4,16 @@ import Link from "next/link";
 import { DescriptionList } from "@krizaka/ui/description-list";
 import { Section } from "@krizaka/ui/page";
 import { PageHero } from "@krizaka/ui/page-hero";
+import { JsonLd } from "@/app/components/JsonLd";
 import { Action, INLINE_LINK, READING_PAIRS, Split, TEXT_LINK } from "@/app/components/PageParts";
 import { ABOUT_SECTIONS, COMPANY_FACTS, type AboutSection } from "@/lib/about";
 import { contactHref } from "@/lib/contact";
-import { howWeBuild } from "@/lib/how-we-build";
+import { METHOD } from "@/lib/family";
 import { asLocale, getDictionary, type Locale, type TranslationDictionary } from "@/lib/i18n";
 import { localized } from "@/lib/nav";
 import { localizedMetadata } from "@/lib/seo";
-import { BLOG_HOME } from "@/lib/site";
+import { BLOG_HOME, SITE_URL } from "@/lib/site";
+import { buildAboutJsonLd } from "@/lib/structured-data";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -34,6 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 type Part = Readonly<{ locale: Locale; site: TranslationDictionary["site"] }>;
 
 const HERO = { "--kz-hero-bottom": "0.5rem" } as CSSProperties;
+/** The site of Krizaka Agents, which says how the work is done. */
+const AGENTS_SITE = METHOD?.urls.site ?? SITE_URL;
 /** The running text of a section: one measure, the reading size. */
 const TEXT = "grid max-w-[34rem] gap-4 text-body-lg text-fg [&_p]:m-0";
 
@@ -126,7 +130,7 @@ function Work({ site }: Part) {
       <div className={TEXT}>
         <p>{body}</p>
         <p>
-          <a href={howWeBuild().siteUrl} className={TEXT_LINK}>
+          <a href={AGENTS_SITE} className={TEXT_LINK}>
             {link}
           </a>
         </p>
@@ -193,8 +197,10 @@ const PARTS: Record<AboutSection, (props: Part) => ReactNode> = {
 export default async function About({ params }: Readonly<Props>) {
   const locale = asLocale((await params).locale);
   const { site } = getDictionary(locale);
+  const { title: name, description } = shareOf(locale);
   return (
     <main className="kz-site-main">
+      <JsonLd data={buildAboutJsonLd(locale, { name, description })} />
       {ABOUT_SECTIONS.map((id) => {
         const Drawn = PARTS[id];
         return <Drawn key={id} locale={locale} site={site} />;

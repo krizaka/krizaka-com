@@ -1,31 +1,30 @@
 import type { Metadata } from "next";
 import type { ChangeKind, ChangelogEntry } from "@krizaka/ui/changelog-page";
 import { Ticks } from "@krizaka/ui/page";
-import { buildAlternates, shareMetadata } from "@/lib/seo";
-import { asLocale, format, getDictionary } from "@/lib/i18n";
+import { localizedMetadata } from "@/lib/seo";
+import { asLocale, format, getDictionary, type Locale } from "@/lib/i18n";
 import { anchorOf, changesFor, chipLabel, type ChangeTag } from "@/lib/changelog";
 import { FILTER_IDS } from "@/lib/changelog-filter";
 import { PLATFORM, RELEASES } from "@/lib/changelog-data";
 import { GITHUB_ORG_URL } from "@/lib/site";
 import ChangelogView from "@/app/components/ChangelogView";
+import { ended } from "@/app/components/ReadingPage";
 import "./changelog.css";
 
 interface Props {
   params: Promise<{ locale: string }>;
 }
 
+const shareOf = (locale: Locale) => {
+  const { metaTitle: title, metaDescription: description } = getDictionary(locale).site.changelog;
+  return { title, description };
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const c = getDictionary(locale).site.changelog;
-  return {
-    title: c.metaTitle,
-    description: c.metaDescription,
-    alternates: {
-      ...buildAlternates(locale, "/changelog"),
-      types: { "application/rss+xml": `/${asLocale(locale)}/changelog/feed.xml` },
-    },
-    ...shareMetadata(locale, "/changelog", { title: c.metaTitle, description: c.metaDescription }),
-  };
+  const page = localizedMetadata(locale, { path: "/changelog", en: shareOf("en"), fr: shareOf("fr") });
+  const feed = { "application/rss+xml": `/${asLocale(locale)}/changelog/feed.xml` };
+  return { ...page, alternates: { ...page.alternates, types: feed } };
 }
 
 /* The template's four kinds carry the five tags: a breaking change is « changed », a security fix « fixed » — their tag
@@ -72,11 +71,9 @@ export default async function ChangelogRoute({ params }: Readonly<Props>) {
   }));
 
   return (
-    <main style={{ background: "var(--kz-surface-0)", minHeight: "100dvh" }}>
+    <main className="kz-site-main">
       <ChangelogView
-        back={{ href: "/", label: c.back }}
-        eyebrow={c.eyebrow}
-        title={c.title}
+        title={ended(c.title)}
         lead={
           <>
             {c.lead}

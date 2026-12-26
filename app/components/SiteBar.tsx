@@ -3,7 +3,7 @@
 /* The bar of every page, drawn once by the locale layout: @krizaka/ui's NavBar with this site's own pages (lib/nav.ts), the
    theme and the language. On a phone the panel holds the same links and the same preferences. The skip link comes first: it is
    the first Tab stop, to the wrapper of the page (`#contenu`, in the layout). `kz-site-bar` is what scripts/check-overflow.mjs
-   and scripts/check-docs-hub.mjs measure: the edges of the page's frame. */
+   measures: the edges of the page's frame. */
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";

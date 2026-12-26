@@ -14,7 +14,7 @@ import { PRODUCT_DOMAINS, SERVICES, SERVICES_KEY_ID } from "../lib/services.ts";
 import retired from "../lib/retired-product-ids.json" with { type: "json" };
 import { checkSigned, signServices } from "../scripts/services-lib.mjs";
 import { ZONE, assertWritable, misplaced } from "../scripts/bunny-layout.mjs";
-import { PRODUCT_RECORDS } from "./helpers/source.mjs";
+import { PRODUCT_IDS } from "../lib/product-hosts.ts";
 
 // ADR-003 (krizaka/.github#120): the mobile apps read their backend addresses from a signed manifest on krizaka.com.
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -28,7 +28,7 @@ const keypair = () => {
 };
 
 test("every entry is a known product, in a known environment, on the product's own domain or krizaka.com", () => {
-  const ids = new Set(PRODUCT_RECORDS().map((p) => p.id));
+  const ids = new Set(PRODUCT_IDS);
   assert.deepEqual([...ids].sort(), Object.keys(PRODUCT_DOMAINS).sort(), "every product has its domain");
   assert.ok(Object.keys(SERVICES).length >= 1);
   for (const [wire, environments] of Object.entries(SERVICES)) {

@@ -1,8 +1,7 @@
-/* The share image of a page (founder, 2026-11-07, krizaka-internal#2833): one per page, generated at build by Next's
-   `ImageResponse` from the page's own section and title, in the Cahier — paper and blue ink, the Seyès ruling, the red margin
-   where the § hangs, Young Serif for the title (one weight), Courier Prime for the notes. No gradient, no glow, square corners.
-   The colours are @krizaka/tokens' light theme (paper), the faces @krizaka/fonts' files: nothing is typed or copied here.
-   Each route's `opengraph-image.tsx` calls `shareImage` with its words (lib/og-pages.ts). */
+/* The share image of a page (founder, 2026-11-07, krizaka-internal#2833), drawn at build by Next's `ImageResponse` in the look of the
+   pages (krizaka-internal#8109): the Krizaka mark, the page's own title in Plus Jakarta Sans, its address in Atkinson
+   Hyperlegible Next, on one left edge. The colours are @krizaka/tokens' light theme, the faces @krizaka/fonts' files. Each
+   route's `opengraph-image.tsx` calls it with its words (lib/og-pages.ts). */
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -12,130 +11,77 @@ import { themes } from "@krizaka/tokens/native";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_TYPE = "image/png";
 
-const paper = themes.light;
-// The faces' files, read from the project root as Next's own guide does (opengraph-image, « Using a local font »). Each call
-// holds its whole path, so the standalone build traces these three files and nothing else.
-const faces = () =>
+const { surface0, textPrimary, textSecondary } = themes.light;
+
+/* Each call holds its whole path from the project's root (Next's own guide), so the standalone build traces these files and
+   nothing else. The mark is @krizaka/ui's drawing, copied until the package ships it as a file (krizaka-internal#8093). */
+const files = () =>
   Promise.all([
-    readFile(join(process.cwd(), "node_modules/@krizaka/fonts/files/native/YoungSerif-Regular.ttf")),
-    readFile(join(process.cwd(), "node_modules/@krizaka/fonts/files/native/CourierPrime-Regular.ttf")),
+    readFile(join(process.cwd(), "lib/marks/krizaka-light.svg")),
+    readFile(join(process.cwd(), "node_modules/@krizaka/fonts/files/native/PlusJakartaSans-Bold.ttf")),
     readFile(join(process.cwd(), "node_modules/@krizaka/fonts/files/native/AtkinsonHyperlegibleNext-Regular.ttf")),
   ]);
 
-/** The words of one card: the section (a lower-case note beside the §), the title, and the address line. */
+/** The side of the mark, in pixels, and the empty margin of its file on the left: without it the pen stands on the text's edge. */
+const MARK = 128;
+const MARK_MARGIN = Math.round(MARK * 0.32);
+
+/** The words of one card. */
 export interface ShareCard {
-  section: string;
   title: string;
-  /** `www.krizaka.com/fr/docs`: where the page lives, as it reads in a note. */
+  /** Where the page lives, as people read it: `www.krizaka.com/fr/about`. */
   address: string;
 }
 
-// @fixed: the Seyès ruling of the card, a fact of the drawing (one minor line every 24 px, the margin at 168 px).
-const RULE_STEP = 24;
-// @fixed: where the red margin stands on the card.
-const MARGIN_X = 168;
-
-/** Rich messages carry `<b>…</b>`: the card draws plain words. */
-export const plainWords = (text: string) =>
-  text
-    .replace(/<\/?b>/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-
-/** The title's size: a long title steps down so it holds in three lines (the first step its length fits under). */
+/** The title's size: a long one steps down so it holds in three lines (the first step its length fits under). */
 const TITLE_STEPS = [
-  { upTo: 40, size: 80 },
-  { upTo: 70, size: 68 },
-  { upTo: Infinity, size: 56 },
+  { upTo: 40, size: 84 },
+  { upTo: 70, size: 72 },
+  { upTo: Infinity, size: 60 },
 ] as const;
-export const titleSize = (title: string) => TITLE_STEPS.find((s) => title.length <= s.upTo)?.size ?? 56;
+const titleSize = (title: string) => TITLE_STEPS.find((step) => title.length <= step.upTo)?.size;
 
-export async function shareImage(card: ShareCard): Promise<ImageResponse> {
-  const [display, note, text] = await faces();
-  const rules = Array.from({ length: Math.floor(OG_SIZE.height / RULE_STEP) }, (_, i) => (i + 1) * RULE_STEP);
-  const title = plainWords(card.title);
+/** A title of two sentences comes with its line break. */
+const TITLE = {
+  display: "flex",
+  whiteSpace: "pre-wrap",
+  fontFamily: "Jakarta",
+  lineHeight: 1.12,
+  letterSpacing: -1.5,
+} as const;
+
+export async function shareImage({ title, address }: ShareCard): Promise<ImageResponse> {
+  const [mark, display, text] = await files();
   return new ImageResponse(
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
-        position: "relative",
-        background: paper.surface0,
-        color: paper.textPrimary,
+        flexDirection: "column",
+        justifyContent: "space-between",
+        padding: "72px 96px",
+        background: surface0,
+        color: textPrimary,
         fontFamily: "Atkinson",
       }}
     >
-      {rules.map((y) => (
-        <div
-          key={y}
-          style={{ position: "absolute", left: 0, right: 0, top: y, height: 1, background: paper.paperRuleMinor }}
-        />
-      ))}
       <div
-        style={{ position: "absolute", top: 0, bottom: 0, left: MARGIN_X, width: 2, background: paper.paperRuleMargin }}
+        style={{
+          width: MARK,
+          height: MARK,
+          marginLeft: -MARK_MARGIN,
+          backgroundImage: `url(data:image/svg+xml;base64,${mark.toString("base64")})`,
+          backgroundSize: `${MARK}px ${MARK}px`,
+        }}
       />
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          width: MARGIN_X - 24,
-          top: 96,
-          display: "flex",
-          justifyContent: "flex-end",
-          fontFamily: "Courier",
-          fontSize: 44,
-          color: paper.paperRuleMargin,
-        }}
-      >
-        §
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: MARGIN_X + 48,
-          right: 72,
-          top: 104,
-          bottom: 72,
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        <div style={{ display: "flex", fontFamily: "Courier", fontSize: 28, color: paper.paperRuleMargin }}>
-          {card.section.toLowerCase()}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 28,
-            fontFamily: "Young Serif",
-            fontSize: titleSize(title),
-            lineHeight: 1.12,
-            color: paper.textPrimary,
-          }}
-        >
-          {title}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: "auto",
-            justifyContent: "space-between",
-            fontFamily: "Courier",
-            fontSize: 24,
-            color: paper.textSecondary,
-          }}
-        >
-          <span>Krizaka · Montréal</span>
-          <span>{card.address}</span>
-        </div>
-      </div>
+      <div style={{ ...TITLE, fontSize: titleSize(title) }}>{title}</div>
+      <div style={{ display: "flex", fontSize: 30, color: textSecondary }}>{address}</div>
     </div>,
     {
       ...OG_SIZE,
       fonts: [
-        { name: "Young Serif", data: display, style: "normal", weight: 400 },
-        { name: "Courier", data: note, style: "normal", weight: 400 },
+        { name: "Jakarta", data: display, style: "normal", weight: 700 },
         { name: "Atkinson", data: text, style: "normal", weight: 400 },
       ],
     },

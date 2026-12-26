@@ -35,6 +35,7 @@ test("the internal lines that reached the page are hidden, each by its kind", ()
       "Rate-limit IT waits with Awaitility, not sleeps.",
       "The journey settles the page before submit and presses again when the click is swallowed.",
       "The persona pays without Link; the stuck form names invalid fields.",
+      "The suites of one run share the workers of the push's slot.",
     ],
     deps: ["Re-pin the film workflow to a commit of sovkora main.", "Updated dependencies [a1b2c3d]."],
     release: ["Version Packages."],
@@ -62,6 +63,18 @@ test("what a visitor can see stays: features, visible fixes, the stack's API cha
     "Users: a provider key is released only against a run-bound, single-use grant (#219).",
   ])
     assert.equal(internalKindOf(fix(text), rule), null, `« ${text} » is kept`);
+});
+
+test("the trailer after an empty release note is never a line of the page", () => {
+  const trailer = { tag: "feature", text: "Chain: 0123456789abcdef0123456789abcdef." };
+  const empty = { changes: [{ tag: "feature", text: "Release-note-fr:." }], fr: [trailer] };
+  assert.equal(publicRelease(empty, rule), null, "nothing is left of a release whose two notes are empty");
+  const english = [fix("The console is French by default (Loi 96).")];
+  assert.deepEqual(
+    publicRelease({ changes: english, fr: [trailer] }, rule),
+    { changes: english, fr: undefined },
+    "the page shows the English line",
+  );
 });
 
 test("a release keeps its visible lines, its French ones in step, and goes when nothing is left", () => {

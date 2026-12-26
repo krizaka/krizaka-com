@@ -65,7 +65,7 @@ test("every Java building block's page (/open-source/<block>) goes to its page o
   }
 });
 
-test("Krizaka UI's block page stays here", () => {
+test("Krizaka UI's block page is not Java's: its rule is with Krizaka UI's (tests/docs-retired.test.mjs)", () => {
   assert.equal(go("/en/open-source/krizaka-ui"), undefined);
   assert.equal(go("/open-source"), undefined);
 });
@@ -75,7 +75,7 @@ test("a page the site does not have falls back to its home", () => {
   assert.equal(go("/fr/docs/java/a/b")?.destination, "https://java.krizaka.com/fr/");
 });
 
-test("what stays on krizaka.com is not redirected", () => {
+test("the Java rules take no address that is not Java's", () => {
   for (const path of [
     "/docs",
     "/en/docs/ui",

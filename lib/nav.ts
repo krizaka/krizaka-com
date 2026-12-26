@@ -2,8 +2,6 @@
    are in the strip of the footer (lib/family.ts), this site's other pages in the footer's own row (lib/footer.ts). Hrefs
    carry no locale; `localized` puts it in front. */
 
-export type { ProductStatus } from "./products.ts";
-
 /** The words of a link are messages: site.nav.company.<id>.label. */
 export interface NavLink {
   id: "products" | "services" | "about" | "contact";

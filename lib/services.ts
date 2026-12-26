@@ -11,7 +11,7 @@
    dev.sovkora.com). `webBase` moves to www.<commercial name>.com product by product, the day that www serves the real
    app (never a coming-soon page) — one edit here, then `npm run services:sign`. */
 
-import type { ProductId } from "./products";
+import type { ProductId } from "./product-hosts";
 
 /** The product ids of the discovery document, as the shipped mobile apps read them (`services.<id>`): a wire contract, so it
     keeps the id the apps were built with and moves with them (a coordinated change of sovkora-mobile and this document),

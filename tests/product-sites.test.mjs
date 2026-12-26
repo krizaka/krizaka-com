@@ -3,8 +3,6 @@ import assert from "node:assert/strict";
 import { findCodeNames } from "@krizaka/org";
 import { existsSync, readFileSync } from "node:fs";
 import { siteHostOf, siteUrlOf, PRODUCT_IDS } from "../lib/product-hosts.ts";
-import { cssDecls, strings } from "./helpers/source.mjs";
-import { PRODUCTS } from "../lib/products.ts";
 
 // Founder, 2026-11-04 (krizaka-internal#2373): the products' public addresses are their commercial www domains, which show a
 // « coming soon » page until each product opens there. A coming-soon page runs no app: the card reads no version from it.
@@ -47,7 +45,7 @@ test("the home reads no version from a product's host (no healthz at build): the
 });
 
 test("no page, message or llms file links a development host (dev.<name>.com) or a retired code-name host of a product", () => {
-  const files = ["messages/en.json", "messages/fr.json", "lib/llms-sections.ts", "lib/products.ts"];
+  const files = ["messages/en.json", "messages/fr.json", "lib/llms-sections.ts", "lib/family.ts"];
   for (const f of files) {
     assert.doesNotMatch(read(f), /dev\.(?:sovkora|verikora|folioviv)\.com/, f);
     assert.deepEqual(findCodeNames(read(f)), [], f);

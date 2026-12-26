@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { CODE_NAMES } from "@krizaka/org";
+import { meets } from "./helpers/redirects.mjs";
 import { PRODUCT_SITES, RETIRED_PRODUCT_IDS, lastResortRedirects, productRedirects } from "../lib/product-redirects.ts";
 
 // The products live on their own sites (their commercial www domains): every old address of a product page, demo or documentation
@@ -129,13 +130,10 @@ test("what stays on krizaka.com is never redirected", () => {
     "/",
     "/en",
     "/about",
-    "/open-source",
     "/en/open-source/ui",
     "/contact",
     "/privacy",
     "/terms",
-    "/docs",
-    "/en/docs",
     "/en/docs/ui",
     "/en/docs/ui/button",
   ]) {
@@ -165,13 +163,9 @@ test("an old documentation address no rule claims goes to the products section, 
     assert.match(rule?.destination, /^\/(fr|en|:locale)#products$/, path);
     assert.equal(rule?.statusCode, 308, path);
   }
-  // The docs hub's own share image (krizaka-internal#2833) is a page of this site, not an old address.
+  // The hub's share image left with the hub (krizaka-internal#8108): an old address like the others.
   for (const path of ["/en/docs/opengraph-image", "/fr/docs/opengraph-image"])
-    assert.equal(
-      last.find((r) => r.matches(path)),
-      undefined,
-      path,
-    );
+    assert.equal(last.find((r) => r.matches(path))?.destination, "/:locale#products", path);
   for (const path of ["/docs", "/en/docs", "/fr/docs"])
     assert.equal(
       last.find((r) => r.matches(path)),
@@ -202,10 +196,10 @@ test("a locale-less /products answers in the visitor's language: English only fo
   assert.equal(french.destination, "/fr#products");
   assert.equal(french.has, undefined);
   assert.equal(english.destination, "/en#products");
-  const re = new RegExp(english.has[0].value);
-  assert.ok(re.test("en-US,en;q=0.9"));
-  assert.ok(!re.test("fr-CA,fr;q=0.9,en;q=0.8"));
-  assert.ok(!re.test(""));
+  const [condition] = english.has;
+  for (const header of ["en", "en-US,en;q=0.9", "de-DE,de;q=0.9,en;q=0.8"]) assert.ok(meets(condition, header), header);
+  for (const header of ["fr-CA,fr;q=0.9,en;q=0.8", "en-CA,en;q=0.9,fr;q=0.8", "de", ""])
+    assert.ok(!meets(condition, header), header);
 });
 
 test("the old /blog addresses go to blog.krizaka.com (not a 404 under /fr/blog), French under /fr", () => {

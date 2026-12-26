@@ -1,19 +1,19 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import snapshot from "./registry-versions.json";
+import { COMPANY_FACTS } from "./about";
+import { APPLICATIONS, LIBRARIES, METHOD, sentenceOf, stateOf, type Member } from "./family";
+import { getDictionary } from "./i18n";
+import { LLMS_TEXTS, type LlmsInput } from "./llms-sections";
 import { summary } from "./npm-catalogue";
+import { SITE_PAGES } from "./og-pages";
 import { isOperatedPackage } from "./package-catalogue";
 import { PRODUCT_IDS } from "./product-hosts";
-import { getDictionary } from "./i18n";
-import { renderLlmsText, type LlmsAbout, type LlmsFile } from "./llms-sections";
-import { family } from "@krizaka/org";
-import { AGENTS_ID, howWeBuild } from "./how-we-build";
-import { PRODUCTS } from "./products";
-import { SITE_URL } from "./site";
-import { STACK } from "./stack";
+import { GITHUB_ORG_URL, SITE_URL } from "./site";
+
+export type LlmsFile = keyof typeof LLMS_TEXTS;
+export const LLMS_FILES = Object.keys(LLMS_TEXTS) as LlmsFile[];
 
 /** The @krizaka packages as the registry says at build (version + first clause of the description), one per line: the open-source
-    ones, as /open-source lists them (an operated product's own packages are not). */
+    ones (an operated product's own packages are not). */
 function npmPackages(): string {
   const data = snapshot as {
     npm?: Record<string, string>;
@@ -27,28 +27,40 @@ function npmPackages(): string {
       const aside = about ? ` — ${summary(about)}` : "";
       return `- ${name}@${version}${aside}: https://www.npmjs.com/package/${name}`;
     });
-  return lines.length ? lines.join("\n") : `- ${SITE_URL}/en/docs`;
+  return lines.length ? lines.join("\n") : `- ${SITE_URL}/en#libraries`;
 }
 
-/** One file, built from the home's own lists (lib/llms-sections.ts), in English: llms.txt is read by machines. */
-export async function renderLlms(file: LlmsFile): Promise<string> {
-  const about = JSON.parse(await readFile(path.join(process.cwd(), "content", "llms-about.json"), "utf8")) as LlmsAbout;
-  const status = getDictionary("en").site.nav.status;
-  const rust = family.find((m) => m.id === "rust");
-  if (!rust?.urls.site) {
-    throw new Error("llms: @krizaka/org carries no public site for Krizaka Rust");
+/** An address the org must give: the build stops on a member without it. */
+function addressOf(member: Member, kind: "site" | "repo"): string {
+  const url = member.urls[kind];
+  if (!url) {
+    throw new Error(`llms: @krizaka/org gives ${member.name} no ${kind}`);
   }
-  const { name, siteUrl } = howWeBuild();
-  return renderLlmsText(file, {
+  return url;
+}
+
+const saidOf = (member: Member) => ({
+  name: member.name,
+  sentence: { en: sentenceOf(member, "en"), fr: sentenceOf(member, "fr") },
+  site: addressOf(member, "site"),
+});
+
+/** One file, in English: it is read by machines. */
+export function renderLlms(file: LlmsFile): string {
+  const { site } = getDictionary("en");
+  const { hero, state } = site.home;
+  const input: LlmsInput = {
     siteUrl: SITE_URL,
-    products: PRODUCTS,
-    stack: STACK,
-    agents: { id: AGENTS_ID, name, url: siteUrl },
-    rust: { id: rust.id, name: rust.name, url: rust.urls.site },
-    about,
-    statusWord: (s) => status[s].label,
+    intro: [...hero.title, hero.lead],
+    state,
+    company: { ...COMPANY_FACTS, github: GITHUB_ORG_URL },
+    products: APPLICATIONS.map((member) => ({ ...saidOf(member), state: stateOf(member, site) })),
+    method: METHOD && saidOf(METHOD),
+    libraries: LIBRARIES.map((member) => ({ ...saidOf(member), source: addressOf(member, "repo") })),
+    pages: SITE_PAGES.map(({ path, words }) => ({ title: words(site).metaTitle, url: `${SITE_URL}/en${path}` })),
     packages: npmPackages(),
-  });
+  };
+  return LLMS_TEXTS[file](input);
 }
 
 export const LLMS_HEADERS = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" };

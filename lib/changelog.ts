@@ -47,12 +47,25 @@ export const cleanText = (s: string): string =>
     .replace(/(?<!\s)\s+—\s+/g, ": ")
     .replace(/—/g, "-");
 
+/** The team's own list of tickets: a reader cannot open it, so a public line never names one. */
+const TICKET = String.raw`(?:krizaka/)?krizaka-internal#\d+(?:,\s?#\d+)*`;
+const TICKET_AFTER = new RegExp(String.raw`(?<![\s,;])[\s,;]*${TICKET}`, "g");
+const TICKET_FIRST = new RegExp(String.raw`\(${TICKET}(?:[,;]\s?)?`, "g");
+const withoutTickets = (s: string): string =>
+  s
+    .replace(TICKET_FIRST, "(")
+    .replace(/ ?\(\)/g, "")
+    .replace(TICKET_AFTER, "");
+
 /** What is still wrong with a public line after `cleanText` (empty = fine): the lint of the generator. */
 export function textProblems(text: string): string[] {
   const problems: string[] = [];
   if (text.includes("—")) problems.push("an em dash");
   const name = new RegExp(String.raw`\b(?:${NAME})\b`, "i").exec(text)?.[0];
   if (name) problems.push(`a personal name (${name})`);
+  if (new RegExp(TICKET).test(text)) {
+    problems.push("a ticket of the private list");
+  }
   return problems;
 }
 
@@ -68,11 +81,10 @@ export function releaseProblems(releases: readonly Release[]): string[] {
 /** A line of markdown as a reader reads it: links keep their words, emphasis goes. Code spans stay: the page and the feed
    draw them as code, so an identifier that carries a code name (`.brand-sovkora`) reads as code, not as a name. */
 export function plain(md: string): string {
-  return cleanText(md)
+  const words = cleanText(md)
     .replace(/\[([^[\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/\*\*([^*]+)\*\*/g, "$1");
+  return withoutTickets(words).replace(/\s+/g, " ").trim();
 }
 
 /** The tag a sentence deserves when its source does not say (security and breaking words win). */
@@ -82,9 +94,21 @@ export function tagOf(text: string, fallback: ChangeTag): ChangeTag {
   return fallback;
 }
 
+/** The fewest characters a highlight holds: a shorter first sentence takes the next one with it. */
+const SENTENCE_MIN = 21;
+/** Whether every quotation opened in a text is closed: in « ? », the mark ends no sentence. */
+const quotesClosed = (s: string) => s.split("«").length === s.split("»").length;
+
+/** The first sentence of a text, or undefined when none ends in it. */
+function firstSentence(s: string): string | undefined {
+  return [...s.matchAll(/[.!?](?=\s|$)/g)]
+    .map(({ index }) => s.slice(0, index + 1))
+    .find((start) => start.length >= SENTENCE_MIN && quotesClosed(start));
+}
+
 /** A highlight, not the whole note: the first sentence when it is short enough, else the text cut at a word. */
 const clip = (s: string, max = 220) => {
-  const first = /^(.{20,}?[.!?])(\s|$)/.exec(s)?.[1];
+  const first = firstSentence(s);
   if (first && first.length <= max) return first;
   return s.length <= max ? s : `${dropLastWord(s.slice(0, max))}…`;
 };
@@ -95,6 +119,18 @@ export const ownPrs = <T extends { pr?: { number: number; url: string } }>(chang
   changes.map((c) =>
     c.pr ? { ...c, pr: { ...c.pr, url: `https://github.com/krizaka/${repo}/pull/${c.pr.number}` } } : c,
   );
+
+/** The products whose repository a page may link: the libraries. Our products' code is linked from no page (krizaka-internal#8107). */
+const LINKED_PRODUCTS: ReadonlySet<string> = new Set(["ui", "java"]);
+const withoutPrs = (changes: readonly ChangeItem[]): ChangeItem[] => changes.map(({ tag, text }) => ({ tag, text }));
+
+/** A release as the site shows it: a library's keeps its page and its pull requests, a product's names no address. */
+export function publicLinks(release: Release): Release {
+  if (LINKED_PRODUCTS.has(release.product)) {
+    return release;
+  }
+  return { ...release, url: undefined, changes: withoutPrs(release.changes), fr: release.fr && withoutPrs(release.fr) };
+}
 
 const URL_END = new Set([")", "]", ">", '"', "'", "`"]);
 

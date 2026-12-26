@@ -62,11 +62,8 @@ test("every old /docs/ui page goes to its page on ui.krizaka.com — English at 
   }
 });
 
-test("the documentation hub is /docs: it is not redirected (the old open-source page redirects to it)", () => {
-  assert.equal(go("/docs"), null);
-  assert.equal(go("/fr/docs"), null);
-  assert.deepEqual(go("/open-source"), { status: 308, to: "/en/docs" });
-  assert.deepEqual(go("/fr/open-source"), { status: 308, to: "/fr/docs" });
+test("the hub's own addresses are not the UI's: they go to the home (tests/docs-retired.test.mjs)", () => {
+  for (const path of ["/docs", "/fr/docs", "/open-source", "/fr/open-source"]) assert.equal(go(path), null, path);
 });
 
 test("the redirects leave the rest of krizaka.com alone (Krizaka Java's own rules, the products page)", () => {

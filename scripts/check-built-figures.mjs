@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* The built-output guard of the public figures (krizaka-internal#2806): no page the site serves says « more than 0 » or
-   « plus de 0 ». A figure is read at build and rounded down (lib/figure-floor.ts); when that gives 0 the page must say
+   « plus de 0 ». A figure is read at build and rounded down; when that gives 0 the page must say
    nothing, never a figure that makes it look broken. It reads the HTML Next.js prerendered, whatever produced the zero.
    `npm run build` runs it through scripts/check-code-names.mjs, the one step that reads the built pages' words.
      node scripts/check-built-figures.mjs <dir>...   (exit 1 on a hit) */

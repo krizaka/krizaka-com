@@ -1,29 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { test } from "node:test";
 
-import "./helpers/render.mjs";
-
-const { match } = createRequire(import.meta.url)("path-to-regexp");
-const { default: config } = await import("@/next.config");
+import { go } from "./helpers/redirects.mjs";
 
 // The story and the films left krizaka.com (krizaka-internal#8104): « À propos » answers for the first, nothing replaces the others.
 const LOCALES = ["fr", "en"];
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-const rules = (await config.redirects()).map((rule) => ({ ...rule, matches: match(rule.source) }));
-
-/** Where an address goes for a browser that asks for `language`: the first rule that takes it, its parameters filled. */
-const go = (path, language = "") => {
-  const rule = rules.find((r) => {
-    const conditions = r.has ?? [];
-    return r.matches(path) && conditions.every((c) => new RegExp(c.value).test(language));
-  });
-  if (!rule) return undefined;
-  const { params } = rule.matches(path);
-  const to = rule.destination.replace(/:(\w+)/g, (_, name) => params[name]);
-  return { to, status: rule.statusCode ?? (rule.permanent ? 308 : 307) };
-};
 
 test("the story leads to the About page in one hop", () => {
   for (const [path, language, to] of [

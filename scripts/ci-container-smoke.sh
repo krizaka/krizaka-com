@@ -10,8 +10,10 @@ check() { code=$(curl -s -o /dev/null -w '%{http_code}' "$@"); echo "$code $*"; 
 EXPECT=200 check http://localhost:3000/en
 EXPECT=308 check http://localhost:3000/fr/docs/ui
 EXPECT=308 check http://localhost:3000/docs/ui/button
-EXPECT=200 check http://localhost:3000/en/docs
+# The documentation hub left: its addresses lead to the libraries of the home, the UI block to its site (krizaka-internal#8108).
+EXPECT=308 check http://localhost:3000/en/docs
 EXPECT=308 check http://localhost:3000/en/open-source
+EXPECT=308 check http://localhost:3000/fr/open-source/krizaka-ui
 # Two views (2026-10-17): /products merged into the home, 308 to its products section.
 EXPECT=308 check http://localhost:3000/en/products
 # The products live on their own sites: their old addresses answer 308 (lib/product-redirects.ts).
@@ -37,8 +39,6 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run seo:check
 node_modules/.bin/playwright install --with-deps chromium
 node scripts/check-overflow.mjs --base http://localhost:3000
-# The docs hub is the notebook's sommaire, not cards: every row and link, no box, no overflow at 375–1470 px (#2799).
-node --experimental-strip-types scripts/check-docs-hub.mjs --base http://localhost:3000
 # Accessibility: axe-core WCAG 2.1 AA (contrast, names, labels, landmarks) on every sitemap page, dark and light, phone and
 # desktop; a11y-baseline.json is the ratchet (a new violation fails, the count only goes down).
 node scripts/check-a11y.mjs --base http://localhost:3000

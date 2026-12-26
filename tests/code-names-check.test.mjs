@@ -31,9 +31,9 @@ test("the identifier around a hit is its whole run of name characters", () => {
   assert.equal(isAllowed("nothing", allowed), false);
 });
 
-test("the committed allow-list names exact packages, each with a reason, and no file or page", () => {
+test("the committed allow-list holds exact packages only, each with a reason, and no file or page", () => {
   const list = JSON.parse(read("scripts/code-names-allowed.json"));
-  assert.ok(list.tokens.length > 0);
+  assert.ok(Array.isArray(list.tokens));
   for (const t of list.tokens) {
     assert.match(t.value, /^@krizaka\/[a-z-]+$/, "an exact npm package name");
     assert.ok(t.why.length > 30, `${t.value} says why`);

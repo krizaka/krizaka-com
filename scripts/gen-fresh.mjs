@@ -10,7 +10,6 @@ import { DEFAULT_MAX_AGE_MIN, isFresh } from "./gen-fresh-lib.mjs";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GENERATORS = [
-  ["gen-org-stats.mjs", "lib/org-stats.json"],
   ["gen-registry-versions.mjs", "lib/registry-versions.json"],
   ["gen-changelog.mjs", "lib/changelog.json"],
 ];

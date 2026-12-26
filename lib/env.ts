@@ -46,15 +46,6 @@ export const ENV_VARS: readonly EnvVar[] = [
     doc: "The commit being built (DigitalOcean binds it to `${_self.COMMIT_HASH}`), served at `/build.json` so the post-deploy workflow knows when the new build is live; a local build says `local`.",
   },
   {
-    name: "APP_GITHUB_TOKEN",
-    context: "APP",
-    need: "optional",
-    build: true,
-    secret: true,
-    schema: text,
-    doc: "A read-only token so the organisation figures (`scripts/gen-org-stats.mjs`) are not rate-limited at build; the build never fails without it.",
-  },
-  {
     name: "NEXT_PUBLIC_MEDIA_CDN_URL",
     context: "MEDIA",
     need: "optional",

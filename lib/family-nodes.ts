@@ -1,13 +1,11 @@
-/* The family as schema.org nodes, from `org.members` of @krizaka/org: the org's public products and open-source members,
-   never an id typed here. Words are messages (`site.structuredData.family.<id>`). Pure, so tests import it. */
+/* The family as schema.org nodes: the applications and the libraries the home lists, with the sentences it shows (lib/family.ts). A
+   product is an application on its own site; a library is source code, public. */
 
-import { org } from "@krizaka/org";
-import { isProduct } from "./product-status.ts";
+import { APPLICATIONS, LIBRARIES, sentenceOf, type Member } from "./family.ts";
+import type { Locale } from "./locales.ts";
 import { SITE_URL } from "./site.ts";
 
 const ORG_ID = `${SITE_URL}/#organization`;
-
-type Member = (typeof org.members)[number];
 
 /** The programming language of a library, a fact the org data does not carry; a member absent here names none. */
 const LANGUAGE_OF: Readonly<Record<string, string>> = {
@@ -16,44 +14,31 @@ const LANGUAGE_OF: Readonly<Record<string, string>> = {
   ts: "TypeScript",
   rust: "Rust",
 };
-/** Its source is public under the Functional Source License, not Apache: the node names that licence. */
-const FSL_IDS: readonly string[] = ["kridoc"];
 
-const isFamily = (m: Member) => (isProduct(m) || m.group === "open-source") && m.visibility === "public";
-export const familyMembers = (): Member[] => org.members.filter(isFamily);
-export const familyIds = (): string[] => familyMembers().map((m) => m.id);
+const siteOf = (member: Member) => member.urls.site ?? SITE_URL;
+const saidOf = (member: Member, locale: Locale) => ({
+  name: member.name,
+  url: siteOf(member),
+  description: sentenceOf(member, locale),
+  publisher: { "@id": ORG_ID },
+});
 
-const repoOf = (m: Member) => m.urls.repo ?? undefined;
-const siteOf = (m: Member) => m.urls.site ?? `${SITE_URL}/`;
-
-const appNode = (m: Member, description: string) => ({
+const appNode = (member: Member, locale: Locale) => ({
   "@type": "SoftwareApplication",
-  "@id": `${siteOf(m)}/#software`,
-  name: m.name,
-  url: siteOf(m),
-  description,
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web, iOS, Android",
-  isAccessibleForFree: true,
-  license: FSL_IDS.includes(m.id)
-    ? "https://spdx.org/licenses/FSL-1.1-ALv2"
-    : "https://www.apache.org/licenses/LICENSE-2.0",
-  codeRepository: repoOf(m),
-  publisher: { "@id": ORG_ID },
+  "@id": `${siteOf(member)}/#software`,
+  ...saidOf(member, locale),
 });
 
-const codeNode = (m: Member, description: string) => ({
+const codeNode = (member: Member, locale: Locale) => ({
   "@type": "SoftwareSourceCode",
-  "@id": `${siteOf(m)}/#source`,
-  name: m.name,
-  url: siteOf(m),
-  description,
-  programmingLanguage: LANGUAGE_OF[m.id],
+  "@id": `${siteOf(member)}/#source`,
+  ...saidOf(member, locale),
+  programmingLanguage: LANGUAGE_OF[member.id],
   license: "https://www.apache.org/licenses/LICENSE-2.0",
-  codeRepository: repoOf(m),
-  publisher: { "@id": ORG_ID },
+  codeRepository: member.urls.repo ?? undefined,
 });
 
-/** A product is an application, anything else in the family is source code. */
-export const familyNode = (m: Member, description: string) =>
-  m.group === "products" ? appNode(m, description) : codeNode(m, description);
+export const familyNodes = (locale: Locale) => [
+  ...APPLICATIONS.map((member) => appNode(member, locale)),
+  ...LIBRARIES.map((member) => codeNode(member, locale)),
+];

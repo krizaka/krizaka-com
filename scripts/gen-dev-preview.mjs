@@ -51,7 +51,7 @@ for (const w of warnings) console.warn(`dev-preview: ${w}`);
 if (problems.length) {
   console.error("dev-preview: the status is not supported by the evidence:\n  " + problems.join("\n  "));
   console.error(
-    "Fix the product's dev-preview.json, or change its status in lib/products.ts (krizaka/.github docs/standards/dev-preview.md).",
+    "Fix the product's dev-preview.json, or change its status in @krizaka/org (krizaka/.github docs/standards/dev-preview.md).",
   );
   process.exit(1);
 }

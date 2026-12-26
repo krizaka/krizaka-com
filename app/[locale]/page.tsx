@@ -9,32 +9,24 @@ import { Section } from "@krizaka/ui/page";
 import { PageHero } from "@krizaka/ui/page-hero";
 import { Action, READING_PAIRS, Sentences, Split, State, TEXT_LINK, TwoLines } from "@/app/components/PageParts";
 import { contactHref } from "@/lib/contact";
-import { LIBRARIES, PRODUCTS, sentenceOf, type Member } from "@/lib/family";
+import { LIBRARIES, PRODUCTS, sentenceOf, stateOf } from "@/lib/family";
 import { HOME_OFFERS, HOME_SECTIONS, spokenHostOf, type HomeSection } from "@/lib/home";
 import { asLocale, format, getDictionary, type Locale, type TranslationDictionary } from "@/lib/i18n";
 import { localized } from "@/lib/nav";
-import { isProduct } from "@/lib/product-status";
 import { localizedMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ locale: string }>;
 }
 
+const shareOf = (locale: Locale) => {
+  const { metaTitle: title, hero } = getDictionary(locale).site.home;
+  return { title, description: hero.lead };
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return localizedMetadata(locale, {
-    path: "/",
-    en: {
-      title: "Krizaka — open-source software studio in Montréal",
-      description:
-        "Krizaka is a Montréal software studio building products — Sovkora, Verikora and Folioviv — and the open-source stack under them: Krizaka UI and Krizaka Java.",
-    },
-    fr: {
-      title: "Krizaka — studio logiciel open source à Montréal",
-      description:
-        "Krizaka est un studio logiciel montréalais qui construit des produits — Sovkora, Verikora et Folioviv — et la pile open source qui les porte : Krizaka UI et Krizaka Java.",
-    },
-  });
+  return localizedMetadata(locale, { path: "/", en: shareOf("en"), fr: shareOf("fr") });
 }
 
 /* HOME (landing): who Krizaka works for, its products, the open libraries, the offer for companies, how we work, and the
@@ -108,7 +100,6 @@ function Hero({ locale, site }: Part) {
 /** The hero goes straight into the products: their heading is for a screen reader and for the bar's first link. */
 function Products({ locale, site }: Part) {
   const { title, label } = site.home.products;
-  const states: Partial<Record<Member["status"], { long: string }>> = site.nav.status; // a released product says none, nor the method
   return (
     <Section aria-labelledby="products" spacing="sm">
       <h2 id="products" className="sr-only">
@@ -127,7 +118,7 @@ function Products({ locale, site }: Part) {
               </h3>
             }
           >
-            {isProduct(member) && states[member.status] && <span>{states[member.status]?.long}.</span>}
+            {stateOf(member, site) && <span>{stateOf(member, site)}.</span>}
             <SiteLink url={member.urls.site} />
           </Row>
         ))}

@@ -76,17 +76,14 @@ function jsonLdOf(blocks) {
   return { types, problems };
 }
 
+/** What a page of a language must declare in JSON-LD, by its path without the language. */
+const REQUIRED_TYPES = { "": ["Organization", "WebSite"], about: ["AboutPage"], services: ["Service"] };
+
 /** The JSON-LD types a page of this route must declare, missing ones reported. */
 function requiredTypeProblems(path, types) {
-  const problems = [];
-  if (path.split("/")[2] === undefined || path.split("/").length === 2) {
-    for (const t of ["Organization", "WebSite"]) if (!types.includes(t)) problems.push(`home: ${t} JSON-LD missing`);
-  }
-  if (/^\/(en|fr)\/docs\/[^/]+\/.+/.test(path)) {
-    for (const t of ["TechArticle", "BreadcrumbList"])
-      if (!types.includes(t)) problems.push(`docs page: ${t} JSON-LD missing`);
-  }
-  return problems;
+  const page = path.split("/").slice(2).join("/");
+  const missing = (REQUIRED_TYPES[page] ?? []).filter((type) => !types.includes(type));
+  return missing.map((type) => `${page || "home"}: ${type} JSON-LD missing`);
 }
 
 /** Everything wrong with one page's HTML; `path` is its route ("/en/products"). */

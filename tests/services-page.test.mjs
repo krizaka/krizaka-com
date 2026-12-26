@@ -101,10 +101,6 @@ test("no line describes a product's hosting", async () => {
     assert.doesNotMatch(JSON.stringify(messagesOf(locale)), hosted, locale);
     assert.doesNotMatch(await services(locale), hosted, `${locale}: the page and its data`);
   }
-  const line = read("lib/llms-sections.ts")
-    .split("\n")
-    .find((one) => one.includes("/en/services"));
-  assert.doesNotMatch(line, hosted, "llms.txt");
 });
 
 test("the page counts nothing", async () => {
@@ -161,12 +157,10 @@ test("the described service covers the two offers", async () => {
   }
 });
 
-test("the page is in the bar, the footer, the sitemap and llms.txt, and its title says the two services", async () => {
+test("the page is in the bar and the footer, and its title says the two services", async () => {
   assert.match(read("lib/page-templates.ts"), /"\/services": "longform"/);
   assert.match(read("lib/nav.ts"), /\{ id: "services", href: "\/services" \}/);
   assert.match(read("lib/footer.ts"), /href: "\/services"/);
-  assert.match(read("app/sitemap.ts"), /"\/services"/);
-  assert.match(read("lib/llms-sections.ts"), /\{\{SITE_URL\}\}\/en\/services/);
   const { generateMetadata } = await import(`@/${PAGE}`);
   const titles = {
     fr: "Krizaka Entreprise : modules sur mesure et maintenance",
@@ -191,9 +185,10 @@ test("/services shows no price of any kind, no « sur devis » and no « on quot
     assert.doesNotMatch(textOf(await services(locale)), PRICE_WORDS, `${locale}: the page`);
     assert.doesNotMatch(getDictionary(locale).site.nav.services?.desc ?? "", PRICE_WORDS, `${locale}: nav entry`);
   }
-  const llms = read("lib/llms-sections.ts")
+  const { renderLlms } = await import("@/lib/llms");
+  const line = renderLlms("llms.txt")
     .split("\n")
-    .filter((line) => line.includes("/services"));
-  assert.ok(llms.length > 0);
-  assert.doesNotMatch(llms.join("\n"), PRICE_WORDS, "llms.txt");
+    .find((one) => one.includes("/services"));
+  assert.ok(line);
+  assert.doesNotMatch(line, PRICE_WORDS, "llms.txt");
 });

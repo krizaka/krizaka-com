@@ -15,8 +15,7 @@ function walk(dir, out = []) {
   }
   return out;
 }
-const GENERATED =
-  /^lib\/.*(registry-versions|dev-preview-checklists|github-org|org-stats|cdn-manifest|changelog)[^/]*\.json$/;
+const GENERATED = /^lib\/.*(registry-versions|dev-preview-checklists|github-org|cdn-manifest|changelog)[^/]*\.json$/;
 /** The rules themselves (lib/public-claims.ts), not a claim. */
 const RULES = "lib/public-claims.ts";
 const sources = ["app", "lib", "content"]
@@ -50,18 +49,13 @@ test("no typed repository count in the source or the messages: counts are read a
   }
 });
 
-test("the docs hub says one repository count: the organisation's public count, read at build", () => {
-  for (const l of ["en", "fr"]) {
-    const m = JSON.parse(read(`messages/${l}.json`));
-    assert.match(m.site.openSource.hub.stats, /public|publics/i, `${l}: hub stats counts public repositories`);
+test("a downloads figure is read at build, never typed", () => {
+  for (const l of ["en", "fr"])
     assert.doesNotMatch(
-      m.site.openSource.hub.stats,
-      /open[- ]source/i,
-      `${l}: no second, smaller « open source » count`,
+      read(`messages/${l}.json`),
+      /\b1[0-9]{2}[\u00a0\u202f ,]?[0-9]{3}\b.{0,40}(?:downloads|téléchargements)/i,
+      `${l}: no typed downloads figure`,
     );
-  }
-  assert.match(read("app/[locale]/docs/page.tsx"), /publicRepositoryCount\(\)/);
-  assert.doesNotMatch(read("app/[locale]/docs/page.tsx"), /floorFigure\(repositories\.length\)/);
 });
 
 test("no Maven Central count, no « every repository » licence claim (founder, 2026-11-01)", () => {
@@ -80,24 +74,9 @@ test("no Maven Central count, no « every repository » licence claim (founder, 
       for (const [re, what] of bad) assert.doesNotMatch(line, re, `${f}:${i + 1} shows ${what}`);
 });
 
-test("public figures are « more than N », read at build, rounded down, never typed", async () => {
-  const { floorFigure } = await import("../lib/figure-floor.ts");
-  for (const real of [36, 47, 40, 7, 100, 999, 170578])
-    assert.ok(floorFigure(real) < real, `${real}: never rounded up`);
-  for (const l of ["en", "fr"]) {
-    const m = JSON.parse(read(`messages/${l}.json`));
-    assert.match(m.site.openSource.hub.stats, /^(?:more than|plus de)/, `${l}: hub stats say « more than »`);
-    assert.doesNotMatch(
-      JSON.stringify(m),
-      /\b1[0-9]{2}[  ,]?[0-9]{3}\b.{0,40}(?:downloads|téléchargements)/i,
-      `${l}: no typed downloads figure`,
-    );
-  }
-});
-
 /* krizaka-internal#2807: every page's social preview said « seven products built on them — all open source » and llms.txt
    « ships seven products », « Every repository is public under Apache-2.0 », « Everything is open source ». The products are
-   data (lib/products.ts) and carry no licence (AGENTS.md): a count of products is never typed, and no line claims that
+   data (lib/family.ts) and carry no licence (AGENTS.md): a count of products is never typed, and no line claims that
    everything, or every repository, is open source. (The messages join this guard once the Krizaka UI block page has left,
    krizaka-internal#2804 slice F: its history line counts the products of 2025.) */
 const CODE_AND_CONTENT = sources.filter((f) => !/^content\/films\//.test(f));
@@ -128,20 +107,18 @@ test("licence words are true to the repositories: the products are never said to
   }
 });
 
-test("Folioviv is for studios, salons and the self-employed, one short human line, never « compliant » (until a lawyer validates)", () => {
-  const LINE = {
-    en: /Your appointments, invoices and taxes, sorted/,
-    fr: /Vos rendez-vous, vos factures et vos taxes, réglés/,
-  };
+test("Folioviv's line speaks to local businesses, never « compliant », never of restaurants or bakeries", async () => {
+  await import("./helpers/render.mjs");
+  const { PRODUCTS, sentenceOf } = await import("@/lib/family");
+  const folioviv = PRODUCTS.find(({ id }) => id === "folioviv");
   for (const lang of ["en", "fr"]) {
-    const m = JSON.parse(read(`messages/${lang}.json`));
-    const text = JSON.stringify(m);
-    const folioviv = [...text.matchAll(/"folioviv":\{[^{}]*\}|"folioviv":"[^"]*"/g)].map(([said]) => said).join(" ");
-    assert.doesNotMatch(folioviv, /conforme|conformité|compliant|compliance|complies/i, lang);
-    assert.doesNotMatch(folioviv, /bakeries|boulangeries/i, `${lang}: no on-site consumption businesses`);
+    const text = read(`messages/${lang}.json`);
+    const said = [...text.matchAll(/"folioviv":\s*(\{[^{}]*\}|"[^"]*")/g)].map(([match]) => match);
+    const words = [sentenceOf(folioviv, lang), ...said].join(" ");
+    assert.doesNotMatch(words, /conforme|conformité|compliant|compliance|complies/i, lang);
+    assert.doesNotMatch(words, /bakeries|boulangeries/i, `${lang}: no on-site consumption businesses`);
     // It speaks to the customer's day: no law as a headline, never an « OS » (Oussama, 2026-10-22).
-    assert.doesNotMatch(folioviv, /Loi 25|Loi 96|\bOS\b/, lang);
-    assert.match(text, LINE[lang]);
+    assert.doesNotMatch(words, /Loi 25|Loi 96|\bOS\b/, lang);
   }
 });
 
@@ -149,9 +126,7 @@ test("the accessibility claim is WCAG 2.1 AA, what the guard checks, never 2.2",
   for (const l of ["en", "fr"]) {
     const all = read(`messages/${l}.json`);
     assert.doesNotMatch(all, /WCAG 2\.2(?![.\d])/, `${l}: WCAG 2.2 is claimed`);
-    assert.match(JSON.parse(all).site.openSource.hub.quality, /WCAG 2\.1 AA/, `${l}: /docs carries the line`);
   }
-  assert.match(read("app/[locale]/docs/page.tsx"), /h\.quality/, "/docs renders the line");
 });
 
 // krizaka-internal#4112: the site makes no compliance claim. Any legal page that must quote the word goes in ALLOWED, with its reason.

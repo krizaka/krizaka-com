@@ -3,15 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CRITERIA } from "../scripts/dev-preview-lib.mjs";
-import * as prettier from "prettier";
-import {
-  formatSnapshot,
-  shopUrls,
-  staleSnapshot,
-  statusFindings,
-  urlFindings,
-  verdict,
-} from "../scripts/drift-lib.mjs";
+import { shopUrls, statusFindings, urlFindings, verdict } from "../scripts/drift-lib.mjs";
 
 // The weekly drift check (scripts/check-drift.mjs): a changed source changes the finding; a missing source fails.
 const TODAY = "2026-10-31";
@@ -47,12 +39,6 @@ test("devPreview over an incomplete checklist is a drift; an unreadable checklis
   );
 });
 
-test("a snapshot older than the limit is a drift, a fresh one is not, a bad date is missing", () => {
-  assert.equal(staleSnapshot("2026-10-30", { today: TODAY }).length, 0);
-  assert.equal(staleSnapshot("2026-10-15", { today: TODAY })[0].kind, "drift");
-  assert.equal(staleSnapshot("nope", { today: TODAY })[0].kind, "missing");
-});
-
 test("a video or a poster that does not answer is missing, and the verdict fails loudly", () => {
   const url = "https://cdn.example/sites/www/brand-films/relay.0123456789.mp4";
   const f = urlFindings("media", { [url]: 404, "https://cdn.example/ok": 200, "https://cdn.example/down": null });
@@ -62,27 +48,16 @@ test("a video or a poster that does not answer is missing, and the verdict fails
   assert.equal(v.missing, 2);
 });
 
-test("drift alone passes (the update PR fixes it) unless strict", () => {
-  const f = staleSnapshot("2026-10-01", { today: TODAY });
+test("drift alone passes (the log says what to correct) unless strict", () => {
+  const f = statusFindings({ verikora: "development" }, { verikora: checklist("verikora") }, { today: TODAY });
   assert.equal(verdict(f).ok, true);
   assert.equal(verdict(f, { strict: true }).ok, false);
 });
 
-test("the update PR names its branch: persist-credentials is off, so gh cannot infer it", () => {
-  const wf = readFileSync(new URL("../.github/workflows/drift.yml", import.meta.url), "utf8");
-  const create = wf.split("\n").find((l) => l.includes("gh pr create"));
-  assert.match(create, /--head "\$branch"/);
-  assert.match(wf, /branch="chore\/drift-[^"]*\$\{GITHUB_RUN_ID\}"/, "one branch per run, so a rerun never collides");
-});
-
-test("the products' manifests snapshot is written the way prettier formats it (format:check never fails on a drift PR)", async () => {
-  const snapshot = {
-    readAt: "2026-11-02",
-    products: { folioviv: { sources: ["a:package.json"], npm: ["@krizaka/ui"], maven: [], evidence: [] } },
-  };
-  const text = await formatSnapshot(snapshot);
-  assert.equal(await prettier.check(text, { parser: "json" }), true);
-  assert.deepEqual(JSON.parse(text), snapshot);
+test("the weekly check writes nothing: it reads, and holds no token that writes", () => {
+  const workflow = readFileSync(new URL("../.github/workflows/drift.yml", import.meta.url), "utf8");
+  assert.match(workflow, /^permissions:\n {2}contents: read\n(?! )/m);
+  assert.doesNotMatch(workflow, /: write|secrets\.|git push|gh pr/);
 });
 
 test("every demo-shop address a public page links is found, once, so the weekly check can fetch it (A4)", () => {

@@ -29,9 +29,10 @@ export interface Redirect {
   has?: { type: "header"; key: string; value: string }[];
 }
 
-/** A browser that asks for English and never French (the rule of lib/locale-negotiation.ts, as a header regex). */
+/** A browser that asks for English and never French (the rule of lib/locale-negotiation.ts, as a header regex). Next.js matches the
+    whole header: the value ends with what may follow the language (`en-US,en;q=0.9`). */
 const ENGLISH_ONLY = [
-  { type: "header", key: "accept-language", value: String.raw`^(?!.*\bfr).*\ben` },
+  { type: "header", key: "accept-language", value: String.raw`(?!.*\bfr).*\ben.*` },
 ] as Redirect["has"];
 
 /** An address that moved on this site, in ONE hop: without a locale it answers in the visitor's language (the locale proxy would
@@ -81,10 +82,13 @@ export function productRedirects(): Redirect[] {
     ...moved("/products", "#products"),
     // « Notre histoire » is « À propos » (krizaka-internal#8104). This address only: what was under it answers 404.
     ...moved("/story", "/about"),
+    // The documentation hub and the old open-source page → the libraries of the home, each with its own site (krizaka-internal#8108).
+    ...moved("/docs", "#libraries"),
+    ...moved("/open-source", "#libraries"),
     // The product pages, their demos, galleries, journeys and use cases.
     ...(Object.entries(PRODUCT_SITES) as [string, string][]).map(([id, site]) => to(`/products/${id}/:path*`, site)),
     ...RETIRED_PRODUCT_IDS.map(([old, id]) => to(`/products/${old}/:path*`, PRODUCT_SITES[id])),
-    // The products' documentation (Krizaka UI and Krizaka Java stay here), at the commercial id and at the retired one.
+    // The products' documentation (Krizaka UI and Krizaka Java have their own rules), at the commercial id and at the retired one.
     ...[...Object.keys(PRODUCT_SITES), ...RETIRED_PRODUCT_IDS.map(([old]) => old)].flatMap((id) => docsRedirects(id)),
     // Any other old product page (a product that left, krizaka/.github#413) → the products section, never a dead site.
     ...moved("/products/:path*", "#products"),
@@ -104,9 +108,5 @@ export function productRedirects(): Redirect[] {
     product that left, krizaka/.github#413) goes to the products section, never a 404 and never a dead site. It names no
     product: whatever is under /docs/ and is not Krizaka UI, Krizaka Java or a presented product lands there. */
 export function lastResortRedirects(): Redirect[] {
-  return [
-    ...moved("/docs/:path+", "#products").filter((rule) => rule.source === "/docs/:path+"),
-    // …except the hub's own share image, /<locale>/docs/opengraph-image (krizaka-internal#2833).
-    { source: "/:locale(fr|en)/docs/:path((?!opengraph-image).+)", destination: "/:locale#products", statusCode: 308 },
-  ];
+  return moved("/docs/:path+", "#products");
 }

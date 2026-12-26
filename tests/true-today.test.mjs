@@ -2,11 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { org } from "@krizaka/org";
-import { PRODUCTS } from "../lib/products.ts";
+import "./helpers/render.mjs";
+
+const { PRODUCTS } = await import("@/lib/family");
 
 const root = new URL("../", import.meta.url).pathname;
 const messages = (l) => JSON.parse(readFileSync(`${root}messages/${l}.json`, "utf8"));
-const WHERE = { fr: "notre propre dépôt Maven", en: "our own Maven repository" };
 
 test("the home never denies the visit counter the privacy page describes", () => {
   for (const l of ["fr", "en"]) {
@@ -24,15 +25,5 @@ test("Kridoc has one stage: read from @krizaka/org, never typed in the « later 
   for (const l of ["fr", "en"]) {
     const later = JSON.stringify(messages(l).site.about.next);
     assert.doesNotMatch(later, /kridoc/i, `${l}: Kridoc's stage is the org's, not a typed second one`);
-  }
-});
-
-test("the Java artefacts are said to be in our own Maven repository, never on Maven Central, on the docs", () => {
-  for (const l of ["fr", "en"]) {
-    const s = messages(l).site;
-    for (const text of [s.openSource.packages.caption, s.openSource.packages.lead, s.openSource.lead]) {
-      assert.ok(text.includes(WHERE[l]), `${l}: ${text}`);
-      assert.doesNotMatch(text, /Maven Central/);
-    }
   }
 });

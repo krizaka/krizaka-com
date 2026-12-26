@@ -10,7 +10,7 @@ export const CONTACT_KINDS = ["business", "privacy", "other"] as const;
 export type ContactKind = (typeof CONTACT_KINDS)[number];
 
 /* What it is about, by COMMERCIAL id (the building blocks are the stack's libraries). */
-/** In the site's order (`productOrder`, lib/home-sections.ts), then the building blocks (tests/contact-order.test.mjs). */
+/** In the order of the family (lib/family.ts), then the building blocks (tests/contact-order.test.mjs). */
 export const CONTACT_PRODUCTS = ["sovkora", "verikora", "folioviv", "kridoc", "blocks"] as const;
 export type ContactProduct = (typeof CONTACT_PRODUCTS)[number];
 

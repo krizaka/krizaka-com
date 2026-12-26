@@ -4,14 +4,19 @@
    can check it); here the address (`?produit=`) chooses what shows. The
    chips are real links: without JavaScript they reload the page with the filter. */
 
-import Link from "next/link";
 import type { MouseEvent } from "react";
 import { ChangelogPage, type ChangelogEntry } from "@krizaka/ui/changelog-page";
 import { ChipLink } from "@krizaka/ui/chip-link";
 import { FILTER_IDS, FILTER_PARAM, filterHref, filterOf, visibleEntries, type FilterId } from "@/lib/changelog-filter";
+import { READING_HERO } from "./ReadingPage";
 import { setSearch, useSearchParam } from "./useSearchParam";
 
-type Props = Omit<React.ComponentProps<typeof ChangelogPage>, "entries" | "linkAs" | "actions"> & {
+/* The template draws a ground behind its title and sets its labels in monospace: neither exists on the site's other pages. Stand-in
+   until the library offers them plain (krizaka-internal#8094). */
+const PLAIN =
+  "[&_[data-backdrop-layer]]:hidden [&_time]:font-sans! [&_.kz-fact]:font-sans! [&_.kz-tpl-log-kind]:font-sans!";
+
+type Props = Omit<React.ComponentProps<typeof ChangelogPage>, "entries" | "linkAs" | "actions" | "back" | "eyebrow"> & {
   entries: readonly (ChangelogEntry & { product: string })[];
   /** The RSS feed: a chip of the same row, at its end — one size for everything the row offers (krizaka-com#357). */
   feed: { href: string; label: string };
@@ -39,7 +44,8 @@ export default function ChangelogView({ entries, feed, filterLabel, allLabel, fi
     <>
       <ChangelogPage
         {...page}
-        linkAs={Link}
+        className={PLAIN}
+        style={READING_HERO}
         entries={shown}
         actions={
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem", width: "100%" }}>
