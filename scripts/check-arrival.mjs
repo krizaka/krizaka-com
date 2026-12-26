@@ -42,7 +42,7 @@ try {
       );
     }
 
-    for (const from of ["/en", "/en/story"]) {
+    for (const from of ["/en", "/en/about"]) {
       await page.goto(base + from, { waitUntil: "load", timeout: 60_000 });
       const links = await page.evaluate(() =>
         [...document.querySelectorAll("footer a[href^='/']")].map((a) => ({

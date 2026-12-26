@@ -1,6 +1,6 @@
 /* The words of each page's share image (krizaka-internal#2833): its section (the eyebrow the page wears, or the footer's
    word for the legal pages) and its title (the page's h1), read from the messages the page itself reads, so the card and
-   the page never disagree. One entry per page of the sitemap that draws its own card (the film's card is its poster). */
+   the page never disagree. One entry per page of the sitemap that draws its own card. */
 
 import { getDictionary, type TranslationDictionary } from "./i18n";
 
@@ -26,11 +26,6 @@ const PAGES = {
     section: site.about.eyebrow,
     title: site.about.title,
     path: "/about",
-  }),
-  story: ({ site }: TranslationDictionary): Words => ({
-    section: site.story.intro.eyebrow,
-    title: site.story.intro.title,
-    path: "/story",
   }),
   changelog: ({ site }: TranslationDictionary): Words => ({
     section: site.changelog.eyebrow,

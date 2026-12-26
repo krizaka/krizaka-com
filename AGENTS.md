@@ -4,7 +4,7 @@
 
 ## Project context
 
-- krizaka.com: the company's public Next.js (App Router, static-first) showcase: home (products as rows), Docs, Services, `/story`, changelog, contact, legal. French is the default language, EN/FR.
+- krizaka.com: the company's public Next.js (App Router, static-first) showcase: home (products as rows), Docs, Services, About, changelog, contact, legal. French is the default language, EN/FR.
 - It is the read side: product, version and architecture facts come from published packages and generated data, never hand-written. No product page, demo or documentation lives here.
 - Kind: `site` · team: `krizaka` · registry entry: [repos.json](https://github.com/krizaka/.github/blob/main/repos.json).
 - Read this file first, then the section of [docs/agents.md](docs/agents.md) for what you touch.
@@ -49,7 +49,7 @@ npm run seo:check      # seo-family audit against a running container (CI)
 - Changing `lib/services.ts` means `npm run services:sign` (vault key, never printed), then publish the Bunny copy after deploy; `issuedAt` only grows.
 - Never commit media, screenshots or captures: site media go to Bunny with `cdn-assets upload` and `lib/cdn-manifest.json` is committed; PR captures go through `scripts/pr-assets.mjs`.
 - Never hard-code a default avatar/banner/logo URL; read `@krizaka/org`.
-- Never write prices, « on quote », founder or personal names, or an em dash in public text (services, changelog); `/story` never links the founder's blog.
+- Never write prices, « on quote », founder or personal names, or an em dash in public text (services, changelog).
 - A Departed product is named nowhere (`no-departed-product`); a code name in messages or `content/` fails lint and build.
 - Use `?.` and `??`, not `&&` chains; a closed set is an `as const` object, never `enum`, never a string compared by hand.
 - Start a fix with a failing test; every bug gets its guard; a feature ships with its tests in the same PR; never skip, weaken or delete a test.

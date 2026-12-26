@@ -32,11 +32,9 @@ test("the llms files, built or rendered, carry no founder name", () => {
   }
 });
 
-test("the company is « founded in Montréal », not founded by a person", () => {
+test("no page says that the company was founded by a person", () => {
   for (const l of ["en", "fr"]) {
     const t = readFileSync(new URL(`../messages/${l}.json`, import.meta.url), "utf8");
     assert.doesNotMatch(t, /fondée par|founded by|fondé par/i, `${l}: no « founded by »`);
   }
-  assert.match(readFileSync(new URL("../messages/en.json", import.meta.url), "utf8"), /founded in Montréal/);
-  assert.match(readFileSync(new URL("../messages/fr.json", import.meta.url), "utf8"), /fondée à Montréal/);
 });

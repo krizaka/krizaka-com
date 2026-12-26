@@ -183,7 +183,7 @@ test("the committed manifest names every media the site draws", () => {
   ];
   for (const path of need) assert.match(files[path] ?? "", /^[0-9a-f]{10}$/, path);
   // The products carry their own media on their own sites, except the areas www.sovkora.com reads from this manifest under sites/sovkora/ (home, web steps, mobile, films, video, gallery, gallery-video, compare, cinema, showcase; krizaka-internal#7455, #7687): no product page recording, gallery or doc screenshot is left —
-  // but the recordings www.sovkora.com plays (its home take and web steps: sovkora-web-client reads this manifest) and the real takes /story plays in its lightbox (lib/story-takes.ts: the engine's Old Port render) the film and clips www.sovkora.com plays (products/sovkora/films/) and the phone clips of Orazaka's mobile app as the demo persona (products/sovkora/mobile/, sovkora-web-client#245).
+  // but the recordings www.sovkora.com plays (its home take and web steps: sovkora-web-client reads this manifest) and the film and clips www.sovkora.com plays (products/sovkora/films/) and the phone clips of Orazaka's mobile app as the demo persona (products/sovkora/mobile/, sovkora-web-client#245).
   const gone = Object.keys(files).filter((path) =>
     /^(docs\/sovkora\/|home\/backdrop\/|home\/kit-native\/|home\/kit\/(frames|reel)|products\/sovkora\/(?!home\/|web\/step-|mobile\/|films\/|video\/|gallery\/|gallery-video\/|compare\/|cinema\/|showcase\/))/.test(
       path,

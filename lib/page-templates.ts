@@ -32,8 +32,6 @@ export const PAGE_TEMPLATES = {
   "/contact": "contact",
   "/privacy": "legal",
   "/terms": "legal",
-  "/story": "longform",
-  "/films/[id]": "gallery",
   "/[...missing]": "error",
 } as const satisfies Record<string, PageTemplate>;
 

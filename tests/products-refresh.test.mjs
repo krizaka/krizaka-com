@@ -7,19 +7,13 @@ import { isOperatedPackage, packageRows } from "../lib/package-catalogue.ts";
 import { howItFits } from "../lib/how-it-fits.ts";
 
 // 2026-10-26 (Oussama): /open-source lists only what is open source — the products are operated by Krizaka. The home names the
-// four libraries in one line each (krizaka-internal#8102); their cards stay on /story.
+// four libraries in one line each (krizaka-internal#8102).
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const PRODUCTS = ["sovkora", "verikora", "folioviv"];
 
-test("the home has no library card: the stack rows are gone, /story carries the cards", () => {
+test("the home has no library card: the stack rows are gone", () => {
   const home = read("app/[locale]/page.tsx");
   assert.doesNotMatch(home, /OpenStack|StackCards|StackRow/);
-  assert.ok(
-    !/export default/.test(read("app/components/home/OpenStack.tsx")),
-    "OpenStack keeps only the cards of /open-source and /story",
-  );
-  assert.ok(!existsSync(new URL("../app/components/home/stack", import.meta.url)), "the rows' visuals are gone");
-  assert.match(read("app/[locale]/story/page.tsx"), /<StackTiles locale=\{locale\} \/>/);
   assert.doesNotMatch(read("lib/home.ts"), /"stack"/);
 });
 
@@ -91,20 +85,6 @@ test("the open-source page and its tables name no product, claim no licence for 
       assert.doesNotMatch(words, new RegExp(name), `${lang}: ${name}`);
   }
   assert.match(JSON.parse(read("messages/en.json")).site.openSource.lead, /operated by Krizaka/);
-});
-
-test("the visuals show what the apps do: the finding with its passage and law, the booking's paid invoice, said as demo", () => {
-  const visuals = read("app/components/home/visuals/ProductVisuals.tsx");
-  for (const k of ["v.title", "v.badge", "v.passage", "v.law", "v.paid", "v.gst", "v.qst", "receipt("])
-    assert.ok(visuals.includes(k), k);
-  const css = read("app/components/home/visuals/visuals.css");
-  assert.match(css, /aspect-ratio: 16 \/ 9/, "a fixed box");
-  assert.match(css, /prefers-reduced-motion: reduce/);
-  for (const lang of ["en", "fr"]) {
-    const v = JSON.parse(read(`messages/${lang}.json`)).site.home.visuals;
-    assert.match(v.verikora.demo, /demo|démo/i, lang);
-    assert.match(v.folioviv.demo, /demo|démo/i, lang);
-  }
 });
 
 test("a package published before the renames still names its repository by the retired id: it stays an operated product's, out of the open-source list", () => {
