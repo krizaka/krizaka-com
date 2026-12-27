@@ -44,7 +44,7 @@ export default async function Contact({ params }: Readonly<Props>) {
           <div className="grid min-w-0 content-start gap-14">
             <section aria-labelledby="next">
               <SectionHeading id="next" size="sm" title={page.nextTitle} />
-              <Sentences ordered rows={page.steps} label={page.nextTitle} />
+              <Sentences rows={page.steps} label={page.nextTitle} />
             </section>
             <section aria-labelledby="libraries">
               <SectionHeading id="libraries" size="sm" title={page.librariesTitle} lead={page.librariesLead} />

@@ -7,7 +7,7 @@ import { cn } from "@krizaka/ui/cn";
 import { DescriptionList } from "@krizaka/ui/description-list";
 import { Section } from "@krizaka/ui/page";
 import { PageHero } from "@krizaka/ui/page-hero";
-import { Action, READING_PAIRS, Sentences, Split, State, TEXT_LINK, TwoLines } from "@/app/components/PageParts";
+import { Action, READING_PAIRS, Split, State, TEXT_LINK, TwoLines } from "@/app/components/PageParts";
 import { contactHref } from "@/lib/contact";
 import { LIBRARIES, PRODUCTS, sentenceOf, stateOf } from "@/lib/family";
 import { HOME_OFFERS, HOME_SECTIONS, spokenHostOf, type HomeSection } from "@/lib/home";
@@ -89,8 +89,8 @@ function Hero({ locale, site }: Part) {
       aside={
         <div className="grid w-full max-w-120 gap-4">
           <p className="m-0 text-body-lg text-fg-secondary">{hero.lead}</p>
-          <State sentences={state} />
           <ContactAction locale={locale} site={site} />
+          <State sentences={state} />
         </div>
       }
     />
@@ -170,15 +170,6 @@ function Services({ locale, site }: Part) {
   );
 }
 
-function Ways({ site }: Part) {
-  const { title, rows } = site.home.ways;
-  return (
-    <Split id="ways" title={title}>
-      <Sentences rows={rows} label={title} />
-    </Split>
-  );
-}
-
 function Closing({ locale, site }: Part) {
   const { closing, state } = site.home;
   return (
@@ -196,7 +187,6 @@ const PARTS: Record<HomeSection, (props: Part) => ReactNode> = {
   products: Products,
   libraries: Libraries,
   services: Services,
-  ways: Ways,
   closing: Closing,
 };
 

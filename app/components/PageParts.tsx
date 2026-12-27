@@ -47,22 +47,17 @@ export function State({ sentences }: Readonly<{ sentences: readonly string[] }>)
   );
 }
 
-/** A list of whole sentences, with a hairline between them. An empty marker, not `list-none`: Safari drops the role of a
+/** Steps in order, each a whole sentence, with a hairline between them. An empty marker, not `list-none`: Safari drops the role of a
     list that has none. */
-export function Sentences({
-  rows,
-  label,
-  ordered = false,
-}: Readonly<{ rows: readonly string[]; label: string; ordered?: boolean }>) {
-  const Tag = ordered ? "ol" : "ul";
+export function Sentences({ rows, label }: Readonly<{ rows: readonly string[]; label: string }>) {
   return (
-    <Tag aria-label={label} className="m-0 list-[''] divide-y divide-border-default border-y border-border-default p-0">
+    <ol aria-label={label} className="m-0 list-[''] divide-y divide-border-default border-y border-border-default p-0">
       {rows.map((row) => (
         <li key={row} className="py-5 text-body-lg text-fg">
           <span className="block max-w-[58ch]">{row}</span>
         </li>
       ))}
-    </Tag>
+    </ol>
   );
 }
 
