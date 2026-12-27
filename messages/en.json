@@ -1,7 +1,7 @@
 {
   "site": {
     "manifest": {
-      "description": "For property managers and small businesses."
+      "description": "We make our own products, and we build custom software for your business."
     },
     "menu": {
       "skip": "Skip to content",
@@ -44,7 +44,7 @@
       "metaTitle": "Krizaka: software for local businesses",
       "hero": {
         "title": ["Software for local businesses.", "Made in Montréal."],
-        "lead": "For property managers and small businesses.",
+        "lead": "We make our own products, and we build custom software for your business.",
         "action": "Contact us"
       },
       "state": ["Our products are in development.", "Sign-up is closed."],
@@ -72,15 +72,6 @@
             "line": "Updates and fixes, by the team that built it."
           }
         }
-      },
-      "ways": {
-        "title": "How we work.",
-        "rows": [
-          "Krizaka is a Montréal company, subject to Québec's Law 25.",
-          "Every word exists in French and English.",
-          "This site and Verikora run on servers in Canada.",
-          "Verikora reads facts off the file, with no score and no verdict on a person."
-        ]
       },
       "closing": {
         "title": "Tell us what you want to build.",
@@ -172,7 +163,7 @@
     "about": {
       "metaTitle": "About Krizaka",
       "title": "About Krizaka.",
-      "lead": "Krizaka makes software for property managers and small businesses.",
+      "lead": "Krizaka makes its own products and builds custom software for businesses.",
       "company": {
         "title": "The company.",
         "legalName": "Legal name",

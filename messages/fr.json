@@ -1,7 +1,7 @@
 {
   "site": {
     "manifest": {
-      "description": "Pour les gestionnaires d'immeubles et les petites entreprises."
+      "description": "Nous créons nos propres produits, et nous bâtissons des logiciels sur mesure pour votre entreprise."
     },
     "menu": {
       "skip": "Aller au contenu",
@@ -44,7 +44,7 @@
       "metaTitle": "Krizaka : des logiciels pour les entreprises d'ici",
       "hero": {
         "title": ["Des logiciels pour les entreprises d'ici.", "Faits à Montréal."],
-        "lead": "Pour les gestionnaires d'immeubles et les petites entreprises.",
+        "lead": "Nous créons nos propres produits, et nous bâtissons des logiciels sur mesure pour votre entreprise.",
         "action": "Nous contacter"
       },
       "state": ["Nos produits sont en développement.", "Les inscriptions sont fermées."],
@@ -72,15 +72,6 @@
             "line": "Mises à jour et correctifs, par l'équipe qui l'a construit."
           }
         }
-      },
-      "ways": {
-        "title": "Notre façon de travailler.",
-        "rows": [
-          "Krizaka est une entreprise montréalaise, soumise à la Loi 25.",
-          "Chaque mot existe en français et en anglais.",
-          "Ce site et Verikora tournent sur des serveurs au Canada.",
-          "Verikora lit des faits dans le fichier, sans score et sans verdict sur une personne."
-        ]
       },
       "closing": {
         "title": "Dites-nous ce que vous voulez construire.",
@@ -172,7 +163,7 @@
     "about": {
       "metaTitle": "À propos de Krizaka",
       "title": "À propos de Krizaka.",
-      "lead": "Krizaka fait des logiciels pour les gestionnaires d'immeubles et les petites entreprises.",
+      "lead": "Krizaka crée ses propres produits et bâtit des logiciels sur mesure pour les entreprises.",
       "company": {
         "title": "L'entreprise.",
         "legalName": "Nom légal",

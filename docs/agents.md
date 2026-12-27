@@ -89,12 +89,13 @@
   **Socials** (founder, 2026-11-06, krizaka-internal#365): `SiteFooter.tsx` passes `org.links.social` of `@krizaka/org`, drawn on the
   last line, and the Organization JSON-LD `sameAs` reads the same list. The Instagram address is never typed here.
   The product ids are the brand ids of `@krizaka/org` 1.x themselves (no bridge); the repositories are the renamed ones.
-- **The home's order** (krizaka-internal#8102) is `HOME_SECTIONS` of `lib/home.ts`, and the page only maps it: the hero (for whom, the
-  state, **one action**, the contact form), the products (the org's, in its order), the open-source libraries (each with its site
-  and its source; the licence read from `@krizaka/org`), Krizaka Entreprise in two parts, four sentences on how we work, and the
-  closing, which repeats the action and the state. The words are `site.home`; no figure is counted there, no name or address is
-  typed (`tests/home-page.test.mjs`). « Ce site et Verikora tournent sur des serveurs au Canada » is held by the same tests, which
-  read the region in the two deployment files. `llms.txt`, the JSON-LD and the contact form keep the same order,
+- **The home's order** (krizaka-internal#8102) is `HOME_SECTIONS` of `lib/home.ts`, and the page only maps it: the hero (what
+  Krizaka makes, **one action**, the contact form, then the state of the products), the products (the org's, in its order), the
+  open-source libraries (each with its site and its source; the licence read from `@krizaka/org`), Krizaka Entreprise in two parts,
+  and the closing, which repeats the action and the state. The words are `site.home`; no figure is counted there, no name or address
+  is typed, and the company is never described by the audience of one product (`tests/home-page.test.mjs`,
+  `tests/about-page.test.mjs`). The privacy policy says the site runs in Toronto: a test reads the region of the deployment file.
+  `llms.txt`, the JSON-LD and the contact form keep the same order,
   the org's.
 - **`/about`, « À propos »** (krizaka-internal#8103), answers « who are you » in one minute: `ABOUT_SECTIONS` of `lib/about.ts` is its
   order, the legal name, the NEQ and the place are `@krizaka/org`'s (`COMPANY_FACTS`), « État des produits » is the home's two

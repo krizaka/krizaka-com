@@ -5,7 +5,6 @@ import { family, org } from "@krizaka/org";
 
 import { importsOf, read } from "./helpers/source.mjs";
 import { linksOf, renderAt, textOf } from "./helpers/render.mjs";
-import { createFetcher } from "../scripts/registry-fetch-lib.mjs";
 
 const { HOME_SECTIONS } = await import("@/lib/home");
 const { LIBRARIES, PRODUCTS, sentenceOf } = await import("@/lib/family");
@@ -22,12 +21,12 @@ const messagesOf = (locale) => JSON.parse(read(`messages/${locale}.json`)).site.
 
 /** The words the home says. */
 const spoken = (locale) => {
-  const { hero, state, products, libraries, services, ways, closing } = messagesOf(locale);
+  const { hero, state, products, libraries, services, closing } = messagesOf(locale);
   const own = {
     hero: [hero.eyebrow, hero.title, hero.lead, hero.action],
     products: [products.title, products.label],
   };
-  return JSON.stringify({ ...own, state, libraries, services, ways, closing });
+  return JSON.stringify({ ...own, state, libraries, services, closing });
 };
 
 /** The home cut at the headings: the first screen, then one piece per section title. */
@@ -39,21 +38,19 @@ const rowsOf = (html, label) => {
   return list.split("<li").slice(1);
 };
 
-test("the home has its six sections in the order of the board", async () => {
-  assert.deepEqual([...HOME_SECTIONS], ["hero", "products", "libraries", "services", "ways", "closing"]);
+test("the home has its five sections in the order of the board", async () => {
+  assert.deepEqual([...HOME_SECTIONS], ["hero", "products", "libraries", "services", "closing"]);
   const titles = {
     fr: [
       "Nos produits.",
       "Ce qui nous porte est ouvert.",
       "Pour les entreprises : Krizaka Entreprise.",
-      "Notre façon de travailler.",
       "Dites-nous ce que vous voulez construire.",
     ],
     en: [
       "Our products.",
       "What we stand on is open.",
       "For companies: Krizaka Entreprise.",
-      "How we work.",
       "Tell us what you want to build.",
     ],
   };
@@ -67,16 +64,16 @@ test("the home has its six sections in the order of the board", async () => {
   }
 });
 
-test("the first screen says for whom, and that sign-up is closed", async () => {
+test("the first screen says what Krizaka makes, and that sign-up is closed", async () => {
   const board = {
     fr: {
       title: ["Des logiciels pour les entreprises d'ici.", "Faits à Montréal."],
-      lead: "Pour les gestionnaires d'immeubles et les petites entreprises.",
+      lead: "Nous créons nos propres produits, et nous bâtissons des logiciels sur mesure pour votre entreprise.",
       state: ["Nos produits sont en développement.", "Les inscriptions sont fermées."],
     },
     en: {
       title: ["Software for local businesses.", "Made in Montréal."],
-      lead: "For property managers and small businesses.",
+      lead: "We make our own products, and we build custom software for your business.",
       state: ["Our products are in development.", "Sign-up is closed."],
     },
   };
@@ -88,6 +85,15 @@ test("the first screen says for whom, and that sign-up is closed", async () => {
     const said = textOf(first);
     for (const sentence of [...words.hero.title, words.hero.lead, ...words.state])
       assert.ok(said.includes(sentence), `${locale}: the first screen says « ${sentence} »`);
+  }
+});
+
+test("the lead leads to the contact button, the state of the products comes after it", async () => {
+  for (const locale of LOCALES) {
+    const { hero, state } = wordsOf(locale);
+    const said = textOf(partsOf(await home(locale))[0]);
+    const at = [hero.lead, hero.action, state[0]].map((words) => said.indexOf(words));
+    assert.ok(at[0] >= 0 && at[0] < at[1] && at[1] < at[2], `${locale}: lead, button, state (${at.join(", ")})`);
   }
 });
 
@@ -176,26 +182,17 @@ test("the home counts nothing", async () => {
     const said = spoken(locale);
     assert.doesNotMatch(said, /\{(?:count|npm|downloads|repositories)\}/, `${locale}: no figure read at build`);
     assert.doesNotMatch(said, /téléchargements|downloads|dépôts|repositories|paquets|packages/i, locale);
-    const digits = said.replace(/Loi 25|Law 25/, "").match(/\d+/g);
-    assert.equal(digits, null, `${locale}: no number but the law's`);
+    const digits = said.match(/\d+/g);
+    assert.equal(digits, null, `${locale}: no number`);
   }
   const loads = importsOf(PAGE).map((i) => i.from);
   for (const figures of ["@/lib/package-catalogue", "@/lib/ui-facts", "@krizaka/ui/number-ticker"])
     assert.ok(!loads.includes(figures), `the page loads ${figures}`);
 });
 
-test("the servers are in Canada, as the deployment files say", async () => {
-  const sentence = {
-    fr: "Ce site et Verikora tournent sur des serveurs au Canada.",
-    en: "This site and Verikora run on servers in Canada.",
-  };
-  for (const locale of LOCALES)
-    assert.ok(messagesOf(locale).ways.rows.includes(sentence[locale]), `${locale}: the sentence this test holds`);
-  const region = (yaml) => yaml.match(/^region:\s*(\S+)/m)?.[1];
-  assert.equal(region(read("deploy/digitalocean/app.yaml")), "tor", "krizaka-com leaves Canada");
-  const url = "https://raw.githubusercontent.com/krizaka/verikora/main/deploy/digitalocean/dev.app.yaml";
-  // GitHub answers 503 now and then: the site's own reader asks again, and throws when the file is really gone.
-  assert.equal(region(await createFetcher({ baseDelayMs: 500 })(url, "text")), "tor", "verikora leaves Canada");
+test("the site runs in Toronto, as the privacy policy says", () => {
+  assert.equal(read("deploy/digitalocean/app.yaml").match(/^region:\s*(\S+)/m)?.[1], "tor", "the site leaves Canada");
+  for (const locale of LOCALES) assert.match(read(`messages/${locale}.json`), /DigitalOcean[^"]*\(Toronto, Canada\)/);
 });
 
 test("the old products address lands on the products section", async () => {
@@ -204,28 +201,6 @@ test("the old products address lands on the products section", async () => {
   for (const { destination } of rules) {
     const [, anchor] = destination.split("#");
     for (const locale of LOCALES) assert.match(await home(locale), new RegExp(`\\bid="${anchor}"`), destination);
-  }
-});
-
-test("the four sentences of our way are the board's", async () => {
-  const rows = {
-    fr: [
-      "Krizaka est une entreprise montréalaise, soumise à la Loi 25.",
-      "Chaque mot existe en français et en anglais.",
-      "Ce site et Verikora tournent sur des serveurs au Canada.",
-      "Verikora lit des faits dans le fichier, sans score et sans verdict sur une personne.",
-    ],
-    en: [
-      "Krizaka is a Montréal company, subject to Québec's Law 25.",
-      "Every word exists in French and English.",
-      "This site and Verikora run on servers in Canada.",
-      "Verikora reads facts off the file, with no score and no verdict on a person.",
-    ],
-  };
-  for (const locale of LOCALES) {
-    assert.deepEqual(messagesOf(locale).ways.rows, rows[locale], locale);
-    const drawn = textOf(partOf(await home(locale), wordsOf(locale).ways.title));
-    for (const sentence of wordsOf(locale).ways.rows) assert.ok(drawn.includes(sentence), `${locale}: ${sentence}`);
   }
 });
 

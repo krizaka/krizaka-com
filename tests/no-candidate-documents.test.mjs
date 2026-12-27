@@ -21,10 +21,4 @@ for (const locale of ["fr", "en"]) {
     walk(messages, locale);
     assert.deepEqual(hits, []);
   });
-
-  test(`${locale}: the home says Verikora gives no score and no verdict on a person`, () => {
-    const messages = JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), "utf8"));
-    const said = messages.site.home.ways.rows.find((row) => row.startsWith("Verikora"));
-    assert.match(said, locale === "fr" ? /sans score et sans verdict/ : /no score and no verdict/);
-  });
 }

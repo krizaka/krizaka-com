@@ -2,7 +2,7 @@
    the products and the libraries are the org's (lib/family.ts), the words are messages (site.home). */
 import type { OFFERS } from "./services-page.ts";
 
-export const HOME_SECTIONS = ["hero", "products", "libraries", "services", "ways", "closing"] as const;
+export const HOME_SECTIONS = ["hero", "products", "libraries", "services", "closing"] as const;
 export type HomeSection = (typeof HOME_SECTIONS)[number];
 
 /** The parts of Krizaka Entreprise the home names. */

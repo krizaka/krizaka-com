@@ -92,6 +92,14 @@ test("the state of the products is the org's", async () => {
   }
 });
 
+test("the company is not described by the audience of one product", () => {
+  for (const locale of LOCALES) {
+    const { site } = getDictionary(locale);
+    for (const words of [site.about.lead, site.manifest.description, site.home.hero.lead])
+      assert.doesNotMatch(words, /immeuble|property|building manager/i, `${locale}: « ${words} »`);
+  }
+});
+
 test("the page says no person's name, in both languages", async () => {
   assert.deepEqual(keysOf(messagesOf("en")), keysOf(messagesOf("fr")), "the same lines in both languages");
   for (const locale of LOCALES) {
