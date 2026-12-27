@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.49.1](https://github.com/krizaka/krizaka-com/compare/v0.49.0...v0.49.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **home:** the first screen says what Krizaka makes and builds ([#900](https://github.com/krizaka/krizaka-com/issues/900)) ([7c623b0](https://github.com/krizaka/krizaka-com/commit/7c623b0e2fa36496795e4045ad913f805ebd3993))
+
 ## [0.49.0](https://github.com/krizaka/krizaka-com/compare/v0.48.0...v0.49.0) (2026-12-26)
 
 
