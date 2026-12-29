@@ -31,7 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /* HOME (landing): who Krizaka works for, its products, the open libraries, the offer for companies, how we work, and the
    contact form (krizaka-internal#8102). The order is lib/home.ts, the family is @krizaka/org's (lib/family.ts), the words are
-   messages (site.home). Static: no figure, no film, no timer, no script of its own. */
+   messages (site.home). No figure, no film, no timer, no script of its own: the sections below the first screen appear once,
+   softly, by the library's motion (`reveal="section"`, krizaka-internal#8566). The hero and the products are there at once. */
 
 type Part = Readonly<{ locale: Locale; site: TranslationDictionary["site"] }>;
 
@@ -131,7 +132,7 @@ function Products({ locale, site }: Part) {
 function Libraries({ locale, site }: Part) {
   const { title, lead, label, source } = site.home.libraries;
   return (
-    <Section id="libraries" title={title} lead={format(lead, { license: org.company.license })}>
+    <Section id="libraries" title={title} lead={format(lead, { license: org.company.license })} reveal="section">
       <ul aria-label={label} className={LEDGER}>
         {LIBRARIES.map((member) => (
           <Row
@@ -156,7 +157,7 @@ function Libraries({ locale, site }: Part) {
 function Services({ locale, site }: Part) {
   const { title, lead, cta, parts } = site.home.services;
   return (
-    <Split id="services" title={title} lead={lead}>
+    <Split id="services" title={title} lead={lead} reveal="section">
       <DescriptionList
         className={READING_PAIRS}
         items={HOME_OFFERS.map((id) => ({ term: parts[id].title, details: parts[id].line }))}
@@ -173,7 +174,7 @@ function Services({ locale, site }: Part) {
 function Closing({ locale, site }: Part) {
   const { closing, state } = site.home;
   return (
-    <Section id="contact" title={closing.title} lead={closing.lead}>
+    <Section id="contact" title={closing.title} lead={closing.lead} reveal="section">
       <ContactAction locale={locale} site={site} />
       <div className="mt-5">
         <State sentences={state} />

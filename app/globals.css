@@ -217,14 +217,3 @@ html::view-transition-new(.kz-page) {
     navigation: auto;
   }
 }
-
-/* Reduced motion: still, and everything readable. */
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal],
-  [data-reveal="soft"] {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
-  }
-}

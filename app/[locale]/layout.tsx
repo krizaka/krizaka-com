@@ -113,10 +113,6 @@ export default async function RootLayout({
         {/* Sitewide linked @graph: Organization, WebSite, the products and the libraries.
             Page-scoped schema (Service, AboutPage) is emitted per page. */}
         <JsonLd data={buildSiteGraph(validatedLocale)} />
-        {/* Without JavaScript nothing waits to be revealed (@krizaka/ui motion.css, MotionObserver). */}
-        <noscript>
-          <style>{"[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}"}</style>
-        </noscript>
       </head>
       <body className="flex min-h-dvh flex-col">
         <ThemeProvider defaultMode="system">
