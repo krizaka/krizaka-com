@@ -39,17 +39,22 @@ test("each section below the first screen appears once", () => {
   );
 });
 
-test("the first screen is never animated", () => {
-  for (const name of ["Hero", "Products"]) assert.doesNotMatch(partOf(name), /reveal/, name);
+test("the first screen plays once and is whole soon after", () => {
   assert.deepEqual(
     firstScreenProblems("phone", [section("hero", { onScreen: true }), section("contact", { opacity: 0 })]),
     [],
   );
-  assert.match(firstScreenProblems("phone", [section("hero", { onScreen: true, opacity: 0.4 })])[0], /animated: hero/);
-  assert.match(
-    firstScreenProblems("phone", [section("hero", { onScreen: true, animated: true })])[0],
-    /animated: hero/,
-  );
+  assert.match(firstScreenProblems("phone", [section("hero", { onScreen: true, opacity: 0.4 })])[0], /whole.*: hero/);
+  assert.match(firstScreenProblems("phone", [section("hero", { onScreen: true, animated: true })])[0], /whole.*: hero/);
+});
+
+test("the motion plays only for who accepts motion, and is held neither by the settling page nor off the screen", () => {
+  const css = read("app/[locale]/home-motion.css")
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .trim();
+  assert.match(css, /^@media \(prefers-reduced-motion: no-preference\) \{/);
+  assert.doesNotMatch(css.split("@keyframes")[0].split("\n}\n")[1] ?? "", /animation/);
+  assert.match(css, /animation-play-state: running !important/);
 });
 
 test("every section is visible without the script or under reduced motion", async () => {

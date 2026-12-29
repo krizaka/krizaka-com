@@ -14,6 +14,7 @@ import { HOME_OFFERS, HOME_SECTIONS, spokenHostOf, type HomeSection } from "@/li
 import { asLocale, format, getDictionary, type Locale, type TranslationDictionary } from "@/lib/i18n";
 import { localized } from "@/lib/nav";
 import { localizedMetadata } from "@/lib/seo";
+import "./home-motion.css";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -31,8 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /* HOME (landing): who Krizaka works for, its products, the open libraries, the offer for companies, how we work, and the
    contact form (krizaka-internal#8102). The order is lib/home.ts, the family is @krizaka/org's (lib/family.ts), the words are
-   messages (site.home). No figure, no film, no timer, no script of its own: the sections below the first screen appear once,
-   softly, by the library's motion (`reveal="section"`, krizaka-internal#8566). The hero and the products are there at once. */
+   messages (site.home). No figure, no film, no timer, no script of its own: the title is written, the rows and the sections
+   rise into place once, when they are reached (home-motion.css, a trial of krizaka-internal#8566). */
 
 type Part = Readonly<{ locale: Locale; site: TranslationDictionary["site"] }>;
 
@@ -50,11 +51,16 @@ function Row({
   name,
   line,
   size,
+  order,
   children,
-}: Readonly<{ name: ReactNode; line: string; size: keyof typeof ROW; children: ReactNode }>) {
+}: Readonly<{ name: ReactNode; line: string; size: keyof typeof ROW; order: number; children: ReactNode }>) {
   const { item, links } = ROW[size];
   return (
-    <li className={cn("grid gap-x-16 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]", item)}>
+    <li
+      data-reveal="row"
+      style={{ "--order": order } as CSSProperties}
+      className={cn("grid gap-x-16 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]", item)}
+    >
       {name}
       <div className="min-w-0">
         <p className="m-0 max-w-[58ch] text-body-lg text-fg">{line}</p>
@@ -107,10 +113,11 @@ function Products({ locale, site }: Part) {
         {title}
       </h2>
       <ul aria-label={label} className={LEDGER}>
-        {PRODUCTS.map((member) => (
+        {PRODUCTS.map((member, order) => (
           <Row
             key={member.id}
             size="product"
+            order={order}
             line={sentenceOf(member, locale)}
             name={
               <h3 className="m-0 flex items-center gap-3 self-start font-display text-title-lg font-semibold text-fg">
@@ -134,10 +141,11 @@ function Libraries({ locale, site }: Part) {
   return (
     <Section id="libraries" title={title} lead={format(lead, { license: org.company.license })} reveal="section">
       <ul aria-label={label} className={LEDGER}>
-        {LIBRARIES.map((member) => (
+        {LIBRARIES.map((member, order) => (
           <Row
             key={member.id}
             size="library"
+            order={order}
             line={sentenceOf(member, locale)}
             name={<h3 className="m-0 self-start font-display text-title-md text-fg">{member.name}</h3>}
           >
@@ -195,7 +203,7 @@ export default async function Home({ params }: Readonly<Props>) {
   const locale = asLocale((await params).locale);
   const { site } = getDictionary(locale);
   return (
-    <main className="kz-site-main">
+    <main className="kz-site-main home-motion">
       {HOME_SECTIONS.map((id) => {
         const Drawn = PARTS[id];
         return <Drawn key={id} locale={locale} site={site} />;

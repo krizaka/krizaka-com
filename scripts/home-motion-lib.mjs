@@ -11,10 +11,13 @@ export const MAX_SHIFT = 0.02;
 
 const hidden = (sections) => sections.filter((s) => s.opacity < 1).map((s) => s.id);
 
-/** On arrival: what is on the screen is there, with no fade running. */
+/** The most the first screen may take to be whole, from the start of the page. */
+export const MAX_ARRIVAL_MS = 3000;
+
+/** On arrival: what is on the screen plays once and is whole soon after. */
 export function firstScreenProblems(where, sections) {
   const late = sections.filter((s) => s.onScreen && (s.opacity < 1 || s.animated)).map((s) => s.id);
-  return late.length ? [`${where}: the first screen is animated: ${late.join(", ")}`] : [];
+  return late.length ? [`${where}: the first screen is not whole after ${MAX_ARRIVAL_MS} ms: ${late.join(", ")}`] : [];
 }
 
 /** Down the page and back up: each section waited, appeared, and is still there. `waited` is asked only of what was below the screen. */
