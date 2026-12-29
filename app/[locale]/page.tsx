@@ -14,7 +14,6 @@ import { HOME_OFFERS, HOME_SECTIONS, spokenHostOf, type HomeSection } from "@/li
 import { asLocale, format, getDictionary, type Locale, type TranslationDictionary } from "@/lib/i18n";
 import { localized } from "@/lib/nav";
 import { localizedMetadata } from "@/lib/seo";
-import "./home-motion.css";
 
 interface Props {
   params: Promise<{ locale: string }>;
@@ -33,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /* HOME (landing): who Krizaka works for, its products, the open libraries, the offer for companies, how we work, and the
    contact form (krizaka-internal#8102). The order is lib/home.ts, the family is @krizaka/org's (lib/family.ts), the words are
    messages (site.home). No figure, no film, no timer, no script of its own: the title is written, the rows and the sections
-   rise into place once, when they are reached (home-motion.css, a trial of krizaka-internal#8566). */
+   rise into place once, when they are reached: the arrival of @krizaka/ui (`data-arrive`, `reveal`, krizaka-internal#8566). */
 
 type Part = Readonly<{ locale: Locale; site: TranslationDictionary["site"] }>;
 
@@ -57,8 +56,8 @@ function Row({
   const { item, links } = ROW[size];
   return (
     <li
-      data-reveal="row"
-      style={{ "--order": order } as CSSProperties}
+      data-reveal="rise"
+      style={{ "--kz-delay": `calc(var(--lead, 0ms) + ${order * 90}ms)` } as CSSProperties}
       className={cn("grid gap-x-16 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]", item)}
     >
       {name}
@@ -90,6 +89,7 @@ function Hero({ locale, site }: Part) {
   return (
     <PageHero
       className="site-hero"
+      data-arrive=""
       backdrop="none"
       style={HERO}
       title={<TwoLines sentences={hero.title} />}
@@ -112,7 +112,8 @@ function Products({ locale, site }: Part) {
       <h2 id="products" className="sr-only">
         {title}
       </h2>
-      <ul aria-label={label} className={LEDGER}>
+      {/* On a wide screen the rows share the first screen with the title: they wait for it. */}
+      <ul aria-label={label} className={cn(LEDGER, "lg:[--lead:500ms]")}>
         {PRODUCTS.map((member, order) => (
           <Row
             key={member.id}
@@ -121,7 +122,9 @@ function Products({ locale, site }: Part) {
             line={sentenceOf(member, locale)}
             name={
               <h3 className="m-0 flex items-center gap-3 self-start font-display text-title-lg font-semibold text-fg">
-                <ProductLogo id={member.id} size={32} animated={false} />
+                <span data-reveal-mark="" className="inline-flex">
+                  <ProductLogo id={member.id} size={32} animated={false} />
+                </span>
                 {member.name}
               </h3>
             }
@@ -203,7 +206,7 @@ export default async function Home({ params }: Readonly<Props>) {
   const locale = asLocale((await params).locale);
   const { site } = getDictionary(locale);
   return (
-    <main className="kz-site-main home-motion">
+    <main className="kz-site-main">
       {HOME_SECTIONS.map((id) => {
         const Drawn = PARTS[id];
         return <Drawn key={id} locale={locale} site={site} />;

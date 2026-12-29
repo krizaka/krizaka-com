@@ -48,13 +48,12 @@ test("the first screen plays once and is whole soon after", () => {
   assert.match(firstScreenProblems("phone", [section("hero", { onScreen: true, animated: true })])[0], /whole.*: hero/);
 });
 
-test("the motion plays only for who accepts motion, and is held neither by the settling page nor off the screen", () => {
-  const css = read("app/[locale]/home-motion.css")
-    .replace(/\/\*[\s\S]*?\*\//g, "")
-    .trim();
-  assert.match(css, /^@media \(prefers-reduced-motion: no-preference\) \{/);
-  assert.doesNotMatch(css.split("@keyframes")[0].split("\n}\n")[1] ?? "", /animation/);
-  assert.match(css, /animation-play-state: running !important/);
+test("the home asks the library for its motion and writes none", () => {
+  assert.match(partOf("Hero"), /data-arrive=""/);
+  assert.match(partOf("Row"), /data-reveal="rise"/);
+  assert.match(partOf("Products"), /data-reveal-mark=""/);
+  // An arrival is never held half-way: nothing on the first screen loops, so the site pauses nothing.
+  assert.doesNotMatch(read("app/globals.css"), /animation-play-state/);
 });
 
 test("every section is visible without the script or under reduced motion", async () => {

@@ -86,7 +86,9 @@ export function Split({
           <SectionHeading id={id} title={title} lead={lead} />
           {aside}
         </div>
-        <div className="min-w-0">{children}</div>
+        <div data-rise={reveal ? "" : undefined} className="min-w-0">
+          {children}
+        </div>
       </div>
     </Section>
   );
