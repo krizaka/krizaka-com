@@ -2,7 +2,7 @@
    (www.verikora.com, www.folioviv.com, www.sovkora.com), from @krizaka/org (`brandOf(id).domains.site`) through
    lib/product-sites.json (scripts/gen-product-sites.mjs; next.config.ts's CommonJS loader cannot import the ESM-only package),
    kept equal to the package by tests/product-sites.test.mjs. Until a product opens there (`siteLive` of its org member), its www address is its
-   waiting face (krizaka/krizaka-coming-soon). Every link, the sitemap, llms.txt and the JSON-LD use it — never a
+   waiting face, built from the product's own repository. Every link, the sitemap, llms.txt and the JSON-LD use it — never a
    code-name host (www.<code>.com, dev.<code>.com stay the products' development addresses). Pure: tests and scripts share it. */
 
 import sites from "./product-sites.json" with { type: "json" };
