@@ -64,7 +64,9 @@ if (!process.argv.includes("--media-only")) {
   const statuses = readProductStatuses();
   const checklists = await readChecklists(Object.keys(statuses));
   findings.push(...statusFindings(statuses, checklists, { today }));
-  const repos = org.members.flatMap((m) => (m.visibility === "public" && m.urls.repo ? [m.urls.repo] : []));
+  const repos = org.members.flatMap((m) =>
+    m.kind !== "product" && m.visibility === "public" && m.urls.repo ? [m.urls.repo] : [],
+  );
   findings.push(...urlFindings("repositories of the family", await answersOf(repos)));
   const published = ["lib", "app", "messages", "content"].flatMap((d) =>
     readdirSync(new URL(`../${d}/`, import.meta.url), { recursive: true, withFileTypes: true })
