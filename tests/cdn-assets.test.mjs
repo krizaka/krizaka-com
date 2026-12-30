@@ -651,6 +651,15 @@ test("the manifest holds the three pictures Sovkora's home was missing", () => {
   }
 });
 
+test("the manifest holds the silent loops of Sovkora's home, each with its poster (krizaka-internal#8608)", () => {
+  const { files } = readManifest();
+  for (const film of ["la-meme-scene", "karine", "jules", "tous-dehors", "flamant"]) {
+    for (const end of [".mp4", ".webm", "-poster.webp"]) {
+      assert.match(files[`products/sovkora/films/loop-${film}${end}`] ?? "", /^[0-9a-f]{10}$/, `${film}${end}`);
+    }
+  }
+});
+
 test("the registry is rebuilt in its own process, never imported while the upload's top-level await is pending", () => {
   const calls = [];
   const file = writeSiteRegistry((cmd, args) => calls.push([cmd, args]));
