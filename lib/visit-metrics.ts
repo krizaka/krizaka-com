@@ -8,7 +8,6 @@
  * refused push is one warning; nothing here ever throws into a page. A second push the same day replaces the first.
  */
 import type { Query } from "@krizaka/visits";
-import { stripTrailingSlashes } from "./trim.ts";
 import { visitQuery } from "./visits.ts";
 
 /** The metrics' `site` label of each `site` of the visits table; a site not listed here is not pushed. */
@@ -22,6 +21,7 @@ const WINDOWS = ["1d", "7d", "30d"] as const;
 type Window = (typeof WINDOWS)[number];
 
 export interface PushCredentials {
+  /** The full Influx write URL, as krizaka-infra hands it out: used as given. */
   url: string;
   user: string;
   token: string;
@@ -113,7 +113,7 @@ export async function pushVisitMetrics(args: {
     const rows = await query<SourceRow>(AGGREGATE_SQL, [w.last, w.from7, w.from30]);
     const body = `${influxLines(rows).join("\n")}\n`;
     const auth = Buffer.from(`${creds.user}:${creds.token}`).toString("base64");
-    const res = await args.fetch(`${stripTrailingSlashes(creds.url)}/api/v1/push/influx/write`, {
+    const res = await args.fetch(creds.url, {
       method: "POST",
       headers: { Authorization: `Basic ${auth}`, "Content-Type": "text/plain" },
       body,
@@ -131,13 +131,13 @@ export async function pushVisitMetrics(args: {
 
 let pushedDay: string | null = null;
 let retryAt: Date | null = null;
-let skipLogged = false;
+const skipsLogged = new Set<string>();
 
 /** For the tests: forget what this process already pushed. */
 export function resetVisitMetricsState(): void {
   pushedDay = null;
   retryAt = null;
-  skipLogged = false;
+  skipsLogged.clear();
 }
 
 function envCredentials(): PushCredentials | null {
@@ -152,10 +152,10 @@ const consoleLog: VisitMetricsLog = {
   warn: (m) => process.stderr.write(`${m}\n`),
 };
 
-function logSkipOnce(log: VisitMetricsLog): void {
-  if (!skipLogged) {
-    skipLogged = true;
-    log.info("visit metrics: push skipped: no Grafana credentials");
+function logSkipOnce(log: VisitMetricsLog, missing: string): void {
+  if (!skipsLogged.has(missing)) {
+    skipsLogged.add(missing);
+    log.info(`visit metrics: push skipped: no ${missing}`);
   }
 }
 
@@ -167,12 +167,16 @@ export async function pushVisitMetricsIfDue(now: Date, deps: Partial<VisitMetric
   const log = deps.log ?? consoleLog;
   const creds = deps.creds === undefined ? envCredentials() : deps.creds;
   if (!creds) {
-    logSkipOnce(log);
+    logSkipOnce(log, "Grafana credentials");
     return false;
   }
   const query = deps.query === undefined ? visitQuery() : deps.query;
+  if (!query) {
+    logSkipOnce(log, "visits database");
+    return false;
+  }
   const day = iso(now);
-  if (!query || pushedDay === day || (retryAt !== null && now < retryAt)) {
+  if (pushedDay === day || (retryAt !== null && now < retryAt)) {
     return false;
   }
   // Claimed before the await: concurrent requests do not push twice.

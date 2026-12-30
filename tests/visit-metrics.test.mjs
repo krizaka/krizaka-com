@@ -12,7 +12,11 @@ import {
 } from "../lib/visit-metrics.ts";
 
 const NOW = new Date("2026-11-18T03:00:00Z");
-const CREDS = { url: "https://prometheus-prod.example.net/api/prom", user: "12345", token: "glc_secret" };
+const CREDS = {
+  url: "https://prometheus-prod.example.net/api/v1/push/influx/write",
+  user: "12345",
+  token: "glc_secret",
+};
 
 const fakeFetch = (status = 204) => {
   const calls = [];
@@ -82,7 +86,7 @@ test("a site that is not krizaka.com's own is left out, and a label never holds 
   assert.ok(lines.some((l) => l.includes("source=we\\ ird\\,x\\=y,")));
 });
 
-test("push: POST to the influx endpoint with basic auth, the lines as the body", async () => {
+test("push: POST to the credentials' Influx write URL as given, with basic auth, the lines as the body", async () => {
   const f = fakeFetch(204);
   const log = logger();
   const ok = await push(log, {
@@ -91,7 +95,7 @@ test("push: POST to the influx endpoint with basic auth, the lines as the body",
   });
   assert.equal(ok, true);
   assert.equal(f.calls.length, 1);
-  assert.equal(f.calls[0].url, "https://prometheus-prod.example.net/api/prom/api/v1/push/influx/write");
+  assert.equal(f.calls[0].url, "https://prometheus-prod.example.net/api/v1/push/influx/write");
   assert.equal(f.calls[0].init.method, "POST");
   assert.equal(f.calls[0].init.headers.Authorization, `Basic ${Buffer.from("12345:glc_secret").toString("base64")}`);
   assert.match(f.calls[0].init.body, /krizaka_site,site=krizaka\.com,source=direct,window=30d visits=3/);
@@ -132,6 +136,18 @@ test("absent credentials skip with one log line, once, and nothing is read or se
   assert.equal(f.calls.length, 0);
 });
 
+test("no visits database skips with one log line, once, and nothing is sent", async () => {
+  resetVisitMetricsState();
+  const f = fakeFetch();
+  const log = logger();
+  const deps = { query: null, creds: CREDS, fetch: f.fn, log };
+  assert.equal(await pushVisitMetricsIfDue(NOW, deps), false);
+  assert.equal(await pushVisitMetricsIfDue(NOW, deps), false);
+  assert.deepEqual(log.lines.info, ["visit metrics: push skipped: no visits database"]);
+  assert.deepEqual(log.lines.warn, []);
+  assert.equal(f.calls.length, 0);
+});
+
 test("due once per UTC day; a failure waits an hour before trying again", async () => {
   resetVisitMetricsState();
   const f = fakeFetch(204);
@@ -164,4 +180,13 @@ test("the proxy hands the push to waitUntil, after the count, and the credential
   ]) {
     assert.match(spec, new RegExp(`key: ${k}\\n\\s+scope: RUN_TIME\\n\\s+type: SECRET`));
   }
+});
+
+test("the push URL is declared as the full Influx write URL, the one krizaka-infra hands out", () => {
+  const declared = /full Influx write URL[^\n]*`…\/api\/v1\/push\/influx\/write`, the one krizaka-infra hands out/;
+  const env = readFileSync(new URL("../lib/env.ts", import.meta.url), "utf8");
+  assert.match(env, declared);
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const row = readme.split("\n").find((l) => l.startsWith("| `OBSERVABILITY_METRICS_PUSH_URL` |"));
+  assert.match(row ?? "", declared);
 });

@@ -109,7 +109,7 @@ export const ENV_VARS: readonly EnvVar[] = [
     [
       [
         "URL",
-        "Metrics endpoint of the Grafana Cloud stack (the daily push of the visit aggregates adds `/api/v1/push/influx/write`). Any of the three unset: the push is skipped with one log line, nothing else changes (krizaka-internal#4256).",
+        "The full Influx write URL of the Grafana Cloud stack (`…/api/v1/push/influx/write`, the one krizaka-infra hands out), used as given by the daily push of the visit aggregates. Any of the three unset: the push is skipped with one log line, nothing else changes (krizaka-internal#4256).",
       ],
       ["USER", "Metrics instance id of the stack (basic-auth user of the push)."],
       ["TOKEN", "Access policy token with `metrics:write` only (basic-auth password of the push)."],
