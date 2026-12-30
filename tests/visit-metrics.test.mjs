@@ -43,6 +43,51 @@ test("windows end with the last finished UTC day", () => {
   assert.deepEqual(windowsOf(NOW), { last: "2026-11-17", from7: "2026-11-11", from30: "2026-10-19" });
 });
 
+test("the statement reads both bounds included: 7 days in 7d, 30 days in 30d", async () => {
+  const sent = [];
+  const query = async (sql, params) => {
+    sent.push({ sql, params });
+    return [];
+  };
+  assert.equal(await push(logger(), { query }), true);
+  const [{ sql, params }] = sent;
+  assert.match(sql, /day >= \$2::date/);
+  assert.match(sql, /day >= \$3::date/);
+  assert.match(sql, /day <= \$1::date/);
+  const daysIncluded = (from) => (Date.parse(params[0]) - Date.parse(from)) / 86_400_000 + 1;
+  assert.equal(daysIncluded(params[1]), 7);
+  assert.equal(daysIncluded(params[2]), 30);
+});
+
+test("an IP address is never a source label: its visits are summed in other, none is lost", () => {
+  const rows = [
+    { site: "www", referrer_domain: "", d1: 1, d7: 2, d30: 3 },
+    { site: "www", referrer_domain: "203.0.113.5", d1: 4, d7: 40, d30: 400 },
+    { site: "www", referrer_domain: "[2001:db8::1]", d1: 0, d7: 5, d30: 50 },
+    ...Array.from({ length: 21 }, (_, i) => ({
+      site: "www",
+      referrer_domain: `h${i}.example`,
+      d1: 0,
+      d7: 0,
+      d30: 30 - i,
+    })),
+  ];
+  const lines = influxLines(rows);
+  assert.ok(!lines.some((l) => /203\.0\.113\.5|2001:db8/.test(l)));
+  const other = (window, n) => `krizaka_site,site=krizaka.com,source=other,window=${window} visits=${n}`;
+  assert.ok(lines.includes(other("1d", 4)));
+  assert.ok(lines.includes(other("7d", 45)));
+  // 30d: h0..h19 (30..11) are the top 20; direct (3) and h20 (10) fall in other, with the two addresses (400 + 50)
+  assert.ok(lines.includes(other("30d", 463)));
+  const total = lines
+    .filter((l) => l.includes("window=30d"))
+    .reduce((sum, l) => sum + Number(l.split("visits=")[1]), 0);
+  assert.equal(
+    total,
+    rows.reduce((sum, r) => sum + r.d30, 0),
+  );
+});
+
 test("lines: one per site, source and window; top 20 plus other; direct when no referrer", () => {
   const rows = [
     { site: "www", referrer_domain: "", d1: 5, d7: 30, d30: 100 },

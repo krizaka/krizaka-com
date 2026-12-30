@@ -7,13 +7,14 @@
  * domains leave: no path, no query string, nothing about one person. Without credentials the push skips with one log line; a
  * refused push is one warning; nothing here ever throws into a page. A second push the same day replaces the first.
  */
+import { isIP } from "node:net";
 import type { Query } from "@krizaka/visits";
 import { visitQuery } from "./visits.ts";
 
 /** The metrics' `site` label of each `site` of the visits table; a site not listed here is not pushed. */
 const SITE_HOSTS: Readonly<Record<string, string>> = { www: "krizaka.com" };
 
-/** The twenty largest referrer hosts per site and window, the rest summed as `other` (bounded series). */
+/** The twenty largest referrer hosts per site and window, the rest summed as `other` with every IP address (bounded series). */
 const TOP_SOURCES = 20;
 // @fixed: a failed push waits an hour before the next request may retry it (one warning an hour at most)
 const RETRY_AFTER_HOURS = 1;
@@ -61,14 +62,21 @@ const tag = (value: string): string => value.replace(/[ ,=\\]/g, (c) => `\\${c}`
 
 const FIELD_OF: Readonly<Record<Window, "d1" | "d7" | "d30">> = { "1d": "d1", "7d": "d7", "30d": "d30" };
 
-/** The sources of one site over one window: top twenty, the rest as `other`, `direct` at zero when nothing came. */
+/** A referrer that is an address (IPv4, or IPv6 in brackets) and not a domain: it never leaves as a label. */
+const isAddress = (host: string): boolean => isIP(host.replace(/^\[|\]$/g, "")) !== 0;
+
+/** The sources of one site over one window: top twenty, the rest and the IP addresses as `other`, `direct` at zero when nothing came. */
 function sourcesOf(rows: readonly SourceRow[], window: Window): { source: string; n: number }[] {
   const sources = rows
     .map((r) => ({ source: r.referrer_domain === "" ? "direct" : r.referrer_domain, n: Number(r[FIELD_OF[window]]) }))
     .filter((s) => s.n > 0)
     .sort((a, b) => b.n - a.n || a.source.localeCompare(b.source));
-  const shown = sources.slice(0, TOP_SOURCES);
-  const rest = sources.slice(TOP_SOURCES).reduce((sum, s) => sum + s.n, 0);
+  const named = sources.filter((s) => !isAddress(s.source));
+  const shown = named.slice(0, TOP_SOURCES);
+  const rest = [...named.slice(TOP_SOURCES), ...sources.filter((s) => isAddress(s.source))].reduce(
+    (sum, s) => sum + s.n,
+    0,
+  );
   if (rest > 0) {
     shown.push({ source: "other", n: rest });
   }
@@ -93,10 +101,10 @@ const line = (host: string, source: string, window: Window, n: number): string =
 /** One statement: the visits of each (site, referrer domain) over the three windows ending with the last finished day. */
 const AGGREGATE_SQL = `SELECT site, referrer_domain,
   COALESCE(SUM(count) FILTER (WHERE day = $1::date), 0) AS d1,
-  COALESCE(SUM(count) FILTER (WHERE day > $2::date), 0) AS d7,
+  COALESCE(SUM(count) FILTER (WHERE day >= $2::date), 0) AS d7,
   COALESCE(SUM(count), 0) AS d30
 FROM visits.visit_counts
-WHERE day > $3::date AND day <= $1::date
+WHERE day >= $3::date AND day <= $1::date
 GROUP BY site, referrer_domain`;
 
 /** Reads the aggregates and pushes them. Never throws; returns whether Grafana accepted the push. */
