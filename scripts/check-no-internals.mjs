@@ -28,8 +28,11 @@ export const internalsOf = (text) => {
 function* files(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
-    if (statSync(p).isDirectory()) yield* files(p);
-    else if (TEXT.test(name)) yield p;
+    if (statSync(p).isDirectory()) {
+      yield* files(p);
+    } else if (TEXT.test(name)) {
+      yield p;
+    }
   }
 }
 
