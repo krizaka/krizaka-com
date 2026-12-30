@@ -52,7 +52,7 @@ test("the terms and the privacy policy share one reading layout", async () => {
 
 /** A note, « * … », is set in small print under the paragraph it belongs to. */
 const openingOf = (paragraph) =>
-  paragraph.startsWith("* ") ? '<p class="-mt-2 text-body-sm text-fg-secondary">' : "<p>";
+  paragraph.startsWith("* ") ? '<p class="-mt-2! text-body-sm text-fg-secondary">' : "<p>";
 const escaped = (text) =>
   text
     .replaceAll("&", "&amp;")

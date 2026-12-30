@@ -44,7 +44,7 @@ export default function LegalPage({ locale, page }: Readonly<{ locale: string; p
         title: section.title,
         children: [
           ...section.paragraphs.map((p) => (
-            <p key={p} className={isNote(p) ? "-mt-2 text-body-sm text-fg-secondary" : undefined}>
+            <p key={p} className={isNote(p) ? "-mt-2! text-body-sm text-fg-secondary" : undefined}>
               {format(p, COMPANY)}
             </p>
           )),
