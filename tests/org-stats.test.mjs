@@ -19,11 +19,12 @@ test("the fallback lists no product repository", () => {
   for (const locale of ["en", "fr"]) {
     const listed = familyNodes(locale).flatMap((node) => (node.codeRepository ? [node.codeRepository] : []));
     assert.ok(listed.length > 0, `${locale}: the libraries' repositories are listed`);
-    for (const repo of listed) assert.ok(!productRepos.includes(repo.toLowerCase()), `${locale} JSON-LD lists ${repo}`);
+    for (const repo of listed)
+      assert.ok(!productRepos.some((p) => repo.toLowerCase().startsWith(p)), `${locale} JSON-LD lists ${repo}`);
   }
   for (const file of LLMS_FILES) {
     const listed = sourcesOf(renderLlms(file));
     assert.ok(listed.length > 0, `${file}: the libraries' sources are listed`);
-    for (const repo of listed) assert.ok(!productRepos.includes(repo), `${file} lists ${repo}`);
+    for (const repo of listed) assert.ok(!productRepos.some((p) => repo.startsWith(p)), `${file} lists ${repo}`);
   }
 });

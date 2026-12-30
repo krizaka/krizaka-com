@@ -1,35 +1,24 @@
 // The built site (every page, both languages, layout, JSON-LD, feeds, llms files) shows no product's repository nor internals
-// (krizaka-internal#8029). Runs on `.next/` when a build exists (npm run build, CI); skipped on a bare checkout.
+// (krizaka-internal#8029). The scan is scripts/check-no-internals.mjs, chained in `npm run build` after `next build`;
+// here it runs on fixture folders, so the guard itself is proved in CI's test step.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
-import { org } from "@krizaka/org";
+import { internalsOf, productRepos, products, scan } from "../scripts/check-no-internals.mjs";
 
-const BUILD = fileURLToPath(new URL("../.next/server/app", import.meta.url));
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
-const TEXT = /\.(html|rsc|segment\.rsc|body|txt|xml)$/;
 
-const products = org.members.filter((m) => m.kind === "product");
-const productRepos = products.flatMap((m) => (m.urls.repo ? [m.urls.repo.toLowerCase()] : []));
-// What a product keeps private: its repository, and the names of its modules, ports, workers and runtimes (`sovkora-worker-media`,
-// `verikora-api`…): the product's id, a dash, and a technical part. The product's site address is not matched.
-const MODULE = /-(?:worker|packs|core|gateway|api|engine|job-service|edge-service|contracts|web|desktop|mobile)\b/;
-const internalsOf = (text) => {
-  const found = products.flatMap(({ id }) =>
-    [...text.matchAll(new RegExp(`\\b${id}-[a-z-]+`, "g"))].map((m) => m[0]).filter((name) => MODULE.test(name)),
-  );
-  return [...found, ...(text.match(/\bports? and adapters\b/gi) ?? [])];
-};
-
-function* files(dir) {
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) yield* files(p);
-    else if (TEXT.test(name)) yield p;
+function site(pages) {
+  const dir = mkdtempSync(join(tmpdir(), "no-internals-"));
+  for (const [name, text] of Object.entries(pages)) {
+    mkdirSync(join(dir, name, ".."), { recursive: true });
+    writeFileSync(join(dir, name), text);
   }
+  return dir;
 }
 
 test("the internals matcher knows a product's modules and lets a library through", () => {
@@ -43,21 +32,32 @@ test("the internals matcher knows a product's modules and lets a library through
   ]) {
     assert.deepEqual(internalsOf(`the ${name} runs`), [name]);
   }
+  assert.deepEqual(internalsOf("the Sovkora-Worker runs"), ["sovkora-worker"]);
   assert.deepEqual(internalsOf("krizaka-spring-boot-starter-rabbitmq and Flyway"), []);
 });
 
-test("no page shows a product's internals or code", { skip: !existsSync(BUILD) }, () => {
-  const all = [...files(BUILD)];
-  assert.ok(
-    all.some((f) => f.includes("fr")),
-    "the French pages are in the build",
+test("no page shows a product's internals or code", () => {
+  const clean = scan(site({ "en.html": "<p>Sovkora, by Krizaka</p>", "fr/index.html": "<p>Krizaka</p>" }));
+  assert.equal(clean.files.length, 2);
+  assert.deepEqual(clean.problems, []);
+
+  const repo = productRepos[0];
+  const bad = scan(
+    site({
+      "en.html": `<a href="${repo}">code</a>`,
+      "fr/index.html": "<p>le sovkora-worker-media</p>",
+      "feed.xml": "<p>ports and adapters</p>",
+    }),
   );
-  for (const f of all) {
-    const text = readFileSync(f, "utf8");
-    const lower = text.toLowerCase();
-    for (const repo of productRepos) assert.ok(!lower.includes(repo), `${f} holds ${repo}`);
-    assert.deepEqual(internalsOf(text), [], `${f} names a product internal`);
-  }
+  assert.equal(bad.problems.length, 3);
+  assert.match(bad.problems.join("\n"), /holds/);
+  assert.match(bad.problems.join("\n"), /sovkora-worker-media/);
+  assert.match(bad.problems.join("\n"), /ports and adapters/);
+});
+
+test("the build chains the built-pages scan", () => {
+  const build = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")).scripts.build;
+  assert.match(build, /next build && .*check-no-internals\.mjs \.next\/server\/app/);
 });
 
 test("no product architecture data is kept", () => {
@@ -68,7 +68,7 @@ test("no product architecture data is kept", () => {
   })
     .toString()
     .split("\0")
-    .filter((f) => /\.(json|ts|tsx|mjs|md)$/.test(f) && f !== "tests/public-no-internals.test.mjs");
+    .filter((f) => /\.(json|ts|tsx|mjs|md)$/.test(f));
   for (const f of tracked) {
     assert.doesNotMatch(readFileSync(join(ROOT, f), "utf8"), /generated from code by scripts\/generate-docs\.mjs/, f);
   }
