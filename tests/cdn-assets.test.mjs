@@ -674,7 +674,10 @@ test("the manifest holds the films of Sovkora's home in 1920 pixels too, each wi
   const names = ["la-meme-scene", "karine", "jules", "tous-dehors", "flamant"].flatMap((film) =>
     [".mp4", ".webm", "-poster.webp"].map((end) => `products/sovkora/films/loop-${film}-1920${end}`),
   );
-  assert.deepEqual(names.filter((name) => !/^[0-9a-f]{10}$/.test(files[name] ?? "")), []);
+  assert.deepEqual(
+    names.filter((name) => !/^[0-9a-f]{10}$/.test(files[name] ?? "")),
+    [],
+  );
 });
 
 test("the registry is rebuilt in its own process, never imported while the upload's top-level await is pending", () => {
