@@ -105,6 +105,26 @@ test("the page says that no visit is counted, as production runs today (krizaka-
   }
 });
 
+/* The contact form loads Cloudflare's script: the exception is a note right under the sentence it corrects (krizaka-internal#8625). */
+test("the sentence on scripts carries its note right under it: the bot check comes from Cloudflare", () => {
+  const expected = {
+    en: [
+      "Fonts and scripts are served by krizaka.com itself.*",
+      "* Except the contact form's bot-check script, which comes from Cloudflare.",
+    ],
+    fr: [
+      "Les polices et scripts sont servis par krizaka.com lui-même.*",
+      "* Sauf le script anti-robot du formulaire de contact, qui vient de Cloudflare.",
+    ],
+  };
+  for (const [l, [sentence, note]] of Object.entries(expected)) {
+    const { paragraphs } = section(l, "technical");
+    const at = paragraphs.findIndex((p) => p.endsWith(sentence));
+    assert.ok(at >= 0, l);
+    assert.equal(paragraphs[at + 1], note, l);
+  }
+});
+
 /* Cloudflare stands in front of the site and sets __cf_bm on every answer (krizaka-internal#8625). */
 test("the page names the security cookie of Cloudflare, and says that the website's traffic goes through it", () => {
   const expected = {

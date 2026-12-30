@@ -43,13 +43,16 @@ test("the terms and the privacy policy share one reading layout", async () => {
       // Every paragraph is there, whole.
       for (const paragraph of sections.flatMap((section) => section.paragraphs))
         assert.ok(
-          html.includes(`<p>${escaped(format(paragraph, COMPANY))}</p>`),
+          html.includes(`${openingOf(paragraph)}${escaped(format(paragraph, COMPANY))}</p>`),
           `${where}: « ${paragraph.slice(0, 40)} »`,
         );
     }
   assert.match(read("app/components/LegalPage.tsx"), /<ReadingPage\b/);
 });
 
+/** A note, « * … », is set in small print under the paragraph it belongs to. */
+const openingOf = (paragraph) =>
+  paragraph.startsWith("* ") ? '<p class="-mt-2 text-body-sm text-fg-secondary">' : "<p>";
 const escaped = (text) =>
   text
     .replaceAll("&", "&amp;")
@@ -64,11 +67,11 @@ const escaped = (text) =>
 const DIGESTS = {
   fr: {
     terms: "f0361acaaefee841f34547eec7135f6b29721d0713ed61f997f3c9970833a249",
-    privacy: "e8ce0768e4e93ca6747bca3101c9ccf5e0bc9cf38f487be312d93c0438c7a4c5",
+    privacy: "0583ebb9a8d511e83e079ab5d38febebef728cc223578387438b94bb774611bb",
   },
   en: {
     terms: "816041e3f97a7f8e8f26556e250a94d9b232df7bb7063946abfde4ec54e82470",
-    privacy: "106466c67d378ebd12a716eebe0e17ae38acb9c80c53d8c64edb4dc1d85a5734",
+    privacy: "743e57ae3a1d0669c9e724a5934f1094653c8552b1c5b4d849d9a759dfd5eba3",
   },
 };
 
