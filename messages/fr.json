@@ -282,8 +282,8 @@
             "id": "cookies",
             "title": "Témoins et stockage local",
             "paragraphs": [
-              "Un seul témoin fonctionnel, NEXT_LOCALE, retient la langue que vous avez choisie (un an). Votre préférence de thème (sombre ou clair) est gardée dans le stockage local de votre navigateur, sous le nom kz-theme.",
-              "Aucun témoin de mesure, aucun témoin publicitaire, aucun témoin tiers. Comme ces deux éléments retiennent seulement un choix que vous avez fait, aucune bannière de consentement n'est affichée."
+              "Un témoin fonctionnel, NEXT_LOCALE, retient la langue que vous avez choisie (un an). Un témoin de sécurité, __cf_bm, est déposé par Cloudflare, par qui passe le trafic de ce site, pour le protéger contre les robots ; il expire après 30 minutes d'inactivité. Votre préférence de thème (sombre ou clair) est gardée dans le stockage local de votre navigateur, sous le nom kz-theme.",
+              "Aucun témoin de mesure, aucun témoin publicitaire. La langue et le thème retiennent seulement un choix que vous avez fait, et le témoin de sécurité sert seulement à protéger le site : aucune bannière de consentement n'est affichée."
             ]
           },
           {
@@ -323,7 +323,7 @@
               "DigitalOcean — héberge ce site, la liste de l'infolettre du blogue et l'environnement de développement (Toronto, Canada).",
               "Bunny.net — sert les médias (images, vidéos, enregistrements) de ce site, et les vidéos de l'environnement de développement.",
               "Mailgun — achemine les courriels du formulaire de contact, ceux de l'infolettre du blogue et ceux de l'environnement de développement.",
-              "Cloudflare — vérifie, avec Turnstile, que le formulaire de contact et celui de l'infolettre du blogue sont envoyés par une personne.",
+              "Cloudflare — achemine le trafic de ce site et le protège contre les robots ; vérifie, avec Turnstile, que le formulaire de contact et celui de l'infolettre du blogue sont envoyés par une personne.",
               "GitHub et npm — hébergent notre code et nos paquets. Ils n'interviennent pas quand vous lisez ce site ; ils reçoivent ce que vous leur donnez si vous suivez un lien et les utilisez, selon leurs propres politiques.",
               "Où ces données se trouvent, et l'évaluation que la loi demande avant qu'elles quittent le Québec, sont dans la section suivante. La liste est complète à la date ci-dessus."
             ]
@@ -333,7 +333,7 @@
             "title": "Hors du Québec : où vont vos renseignements",
             "paragraphs": [
               "Selon l'article 17 de la Loi sur la protection des renseignements personnels dans le secteur privé, une entreprise doit évaluer les facteurs relatifs à la vie privée avant de communiquer un renseignement personnel hors du Québec : sa sensibilité, la finalité de son utilisation, les mesures qui le protègent, y compris contractuelles, et le régime juridique du lieu où il va. La communication doit aussi faire l'objet d'une entente écrite.",
-              "Aujourd'hui, ce que vous nous confiez par ce site quitte le Québec. Le serveur de ce site est chez DigitalOcean, à Toronto, en Ontario : au Canada, mais hors du Québec. Les courriels du formulaire passent par Mailgun, aux États-Unis. La vérification anti-robot passe par Cloudflare, qui reçoit votre adresse IP. Les médias sont servis par Bunny, un réseau de diffusion dont les serveurs sont répartis dans le monde ; nous préparons leur déménagement chez DigitalOcean, à Toronto.",
+              "Aujourd'hui, ce que vous nous confiez par ce site quitte le Québec. Le serveur de ce site est chez DigitalOcean, à Toronto, en Ontario : au Canada, mais hors du Québec. Les courriels du formulaire passent par Mailgun, aux États-Unis. Le trafic de ce site et la vérification anti-robot passent par Cloudflare, qui reçoit votre adresse IP. Les médias sont servis par Bunny, un réseau de diffusion dont les serveurs sont répartis dans le monde ; nous préparons leur déménagement chez DigitalOcean, à Toronto.",
               "L'infolettre du blogue quitte aussi le Québec. La liste est chez DigitalOcean, à Toronto, en Ontario. Les courriels sont envoyés par Mailgun, aux États-Unis, qui reçoit votre adresse à chaque envoi.",
               "L'évaluation demandée par la loi n'est pas terminée, ni pour ce site ni pour l'infolettre. Cette page dira quand elle le sera.",
               "Nos produits ne reçoivent rien par ce site : les données qu'ils traitent ne sont pas couvertes par cette page."

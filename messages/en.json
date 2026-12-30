@@ -282,8 +282,8 @@
             "id": "cookies",
             "title": "Cookies and local storage",
             "paragraphs": [
-              "One functional cookie, NEXT_LOCALE, remembers the language you chose (one year). Your theme preference (dark or light) is kept in your browser's local storage, under the name kz-theme.",
-              "No analytics cookie, no advertising cookie, no third-party cookie. Because both items only remember a choice you made, no consent banner is shown."
+              "One functional cookie, NEXT_LOCALE, remembers the language you chose (one year). One security cookie, __cf_bm, is set by Cloudflare, which carries this website's traffic, to protect it against bots; it expires after 30 minutes of inactivity. Your theme preference (dark or light) is kept in your browser's local storage, under the name kz-theme.",
+              "No analytics cookie, no advertising cookie. The language and the theme only remember a choice you made, and the security cookie only protects the website: no consent banner is shown."
             ]
           },
           {
@@ -323,7 +323,7 @@
               "DigitalOcean — hosts this website, the list of the blog's newsletter and the development environment (Toronto, Canada).",
               "Bunny.net — serves media (images, videos, recordings) of this website, and videos of the development environment.",
               "Mailgun — delivers the contact-form e-mails, those of the blog's newsletter and those of the development environment.",
-              "Cloudflare — checks, with Turnstile, that a person sends the contact form and the blog's newsletter form.",
+              "Cloudflare — carries this website's traffic and protects it against bots; checks, with Turnstile, that a person sends the contact form and the blog's newsletter form.",
               "GitHub and npm — host our code and packages. They are not involved when you read this site; they receive the data you give them if you follow a link and use them, under their own policies.",
               "Where this data is, and the assessment the law requires before it leaves Québec, are in the next section. The list is complete as of the date above."
             ]
@@ -333,7 +333,7 @@
             "title": "Outside Québec: where your information goes",
             "paragraphs": [
               "Under section 17 of Québec's Act respecting the protection of personal information in the private sector, a business must assess the privacy factors before it communicates personal information outside Québec: how sensitive it is, what it will be used for, what protects it, contracts included, and the legal framework of the place it goes to. The communication must also be covered by a written agreement.",
-              "Today, what you give us through this website leaves Québec. This website's server is at DigitalOcean, in Toronto, Ontario: in Canada, but outside Québec. The contact form's e-mails go through Mailgun, in the United States. The bot check goes through Cloudflare, which receives your IP address. Media are served by Bunny, a content delivery network whose servers are spread around the world; we are preparing their move to DigitalOcean, in Toronto.",
+              "Today, what you give us through this website leaves Québec. This website's server is at DigitalOcean, in Toronto, Ontario: in Canada, but outside Québec. The contact form's e-mails go through Mailgun, in the United States. This website's traffic and the bot check go through Cloudflare, which receives your IP address. Media are served by Bunny, a content delivery network whose servers are spread around the world; we are preparing their move to DigitalOcean, in Toronto.",
               "The blog's newsletter leaves Québec too. The list is at DigitalOcean, in Toronto, Ontario. The e-mails are sent by Mailgun, in the United States, which receives your address each time.",
               "The assessment the law requires is not finished, neither for this website nor for the newsletter. This page will say when it is.",
               "Our products receive nothing through this website: the data they process is not covered by this page."

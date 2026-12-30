@@ -60,15 +60,15 @@ const escaped = (text) =>
 
 /* The digests of the title, the date and the sections, taken on `main` (baf5c09) before the new layout. Laying a legal text out
    again changes none of its words: only a ticket that changes the words may change a line here, and it says so.
-   privacy: krizaka-internal#8625, the newsletter of the blog, and no visit counted. */
+   privacy: krizaka-internal#8625, the newsletter of the blog, no visit counted, and the security cookie of Cloudflare. */
 const DIGESTS = {
   fr: {
     terms: "f0361acaaefee841f34547eec7135f6b29721d0713ed61f997f3c9970833a249",
-    privacy: "b488eb18f6c7f16caedf1c40716379900cde6f01b4481a40343f0c24c9e91b37",
+    privacy: "e8ce0768e4e93ca6747bca3101c9ccf5e0bc9cf38f487be312d93c0438c7a4c5",
   },
   en: {
     terms: "816041e3f97a7f8e8f26556e250a94d9b232df7bb7063946abfde4ec54e82470",
-    privacy: "be9f3f746513540f23a2488aeb3f0ed36b3adbf1e286e4fe8d55ef97e236eb19",
+    privacy: "106466c67d378ebd12a716eebe0e17ae38acb9c80c53d8c64edb4dc1d85a5734",
   },
 };
 

@@ -105,6 +105,33 @@ test("the page says that no visit is counted, as production runs today (krizaka-
   }
 });
 
+/* Cloudflare stands in front of the site and sets __cf_bm on every answer (krizaka-internal#8625). */
+test("the page names the security cookie of Cloudflare, and says that the website's traffic goes through it", () => {
+  const expected = {
+    en: {
+      cookie: /__cf_bm, is set by Cloudflare.*expires after 30 minutes of inactivity/,
+      traffic: /^Cloudflare — carries this website's traffic and protects it against bots/,
+      outside: /This website's traffic and the bot check go through Cloudflare/,
+      denied: /no third-party cookie|both items/,
+    },
+    fr: {
+      cookie: /__cf_bm, est déposé par Cloudflare.*expire après 30 minutes d'inactivité/,
+      traffic: /^Cloudflare — achemine le trafic de ce site et le protège contre les robots/,
+      outside: /Le trafic de ce site et la vérification anti-robot passent par Cloudflare/,
+      denied: /aucun témoin tiers|un seul témoin|ces deux éléments/i,
+    },
+  };
+  for (const [l, { cookie, traffic, outside, denied }] of Object.entries(expected)) {
+    assert.match(text(l, "cookies"), cookie, l);
+    assert.ok(
+      section(l, "processors").paragraphs.some((p) => traffic.test(p)),
+      l,
+    );
+    assert.match(text(l, "outside-quebec"), outside, l);
+    assert.doesNotMatch(JSON.stringify(privacy(l)), denied, l);
+  }
+});
+
 test("the privacy page's date follows this change, and the page reads it before the shared date", () => {
   assert.match(privacy("en").updated, /December 30, 2026/);
   assert.match(privacy("fr").updated, /30 décembre 2026/);
