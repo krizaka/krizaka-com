@@ -43,7 +43,9 @@ export const readSeed = (keyId, { env = process.env, run = execFileSync } = {}) 
     throw new Error(missing.message, { cause });
   }
   const tool = join(tools, "secret.sh");
-  if (!tools || !existsSync(tool)) throw missing;
+  if (!tools || !existsSync(tool)) {
+    throw missing;
+  }
   return run(tool, ["@org", name], { encoding: "utf8" }).trim();
 };
 
