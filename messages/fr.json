@@ -230,7 +230,7 @@
           "form": "Ou écrire par le formulaire de contact"
         },
         "metaTitle": "Politique de confidentialité de krizaka.com",
-        "metaDescription": "Ce que krizaka.com collecte (le formulaire de contact seulement), pourquoi, où cela va, qui le traite, et vos droits selon la Loi 25 du Québec, la LPRPDE et le RGPD.",
+        "metaDescription": "Ce que collectent krizaka.com (le formulaire de contact) et l'infolettre du blogue, pourquoi, où cela va, qui le traite, et vos droits selon la Loi 25 du Québec, la LPRPDE et le RGPD.",
         "title": "Politique de confidentialité",
         "updated": "Dernière mise à jour : 30 décembre 2026",
         "sections": [
@@ -262,9 +262,9 @@
             "id": "collected",
             "title": "Ce que ce site collecte",
             "paragraphs": [
-              "Le formulaire de contact est la seule façon de nous confier des renseignements personnels. Nous recevons votre nom, votre courriel, votre organisation si vous l'indiquez, le sujet, l'échéance si vous l'indiquez, votre profil (propriétaire, locataire, commerce ou PME) quand une demande de démonstration le demande, votre message, la langue de la page et la page d'où vous venez (pour savoir de quel produit vous parlez).",
+              "Sur krizaka.com, le formulaire de contact est la seule façon de nous confier des renseignements personnels. Nous recevons votre nom, votre courriel, votre organisation si vous l'indiquez, le sujet, l'échéance si vous l'indiquez, votre profil (propriétaire, locataire, commerce ou PME) quand une demande de démonstration le demande, votre message, la langue de la page et la page d'où vous venez (pour savoir de quel produit vous parlez).",
               "Avant que le message nous parvienne, deux vérifications protègent le formulaire : Cloudflare Turnstile vérifie qu'il est envoyé par une personne (il reçoit pour cela votre adresse IP), et un code à six chiffres, valable 15 minutes, est envoyé à votre adresse courriel ; le message part seulement quand vous entrez ce code.",
-              "Nous les utilisons seulement pour vous répondre. En envoyant le formulaire, vous acceptez cet usage. Nous ne les vendons pas, ne les partageons pas à des fins de marketing, ne vous profilons pas et ne vous envoyons rien que vous n'ayez demandé : il n'y a aucune liste d'envoi.",
+              "Nous les utilisons seulement pour vous répondre. En envoyant le formulaire, vous acceptez cet usage. Nous ne les vendons pas, ne les partageons pas à des fins de marketing, ne vous profilons pas et ne vous envoyons rien que vous n'ayez demandé. Écrire par ce formulaire ne vous inscrit à aucune liste d'envoi. L'infolettre du blogue est à part : voir la section « Infolettre du blogue ».",
               "Le message est remis à l'équipe par courriel, par notre fournisseur Mailgun, et peut aussi être publié dans un canal de messagerie privé de l'équipe. Nous le gardons le temps que la conversation l'exige, puis nous le supprimons.",
               "Pour limiter les abus, le serveur compte en mémoire les messages par adresse IP (cinq par dix minutes). Ce compte n'est écrit nulle part et disparaît au redémarrage du serveur."
             ]
@@ -284,6 +284,17 @@
             "paragraphs": [
               "Un seul témoin fonctionnel, NEXT_LOCALE, retient la langue que vous avez choisie (un an). Votre préférence de thème (sombre ou clair) est gardée dans le stockage local de votre navigateur, sous le nom kz-theme.",
               "Aucun témoin de mesure, aucun témoin publicitaire, aucun témoin tiers : le comptage des visites ci-dessus n'en utilise aucun. Comme ces deux éléments retiennent seulement un choix que vous avez fait, aucune bannière de consentement n'est affichée."
+            ]
+          },
+          {
+            "id": "newsletter",
+            "title": "Infolettre du blogue (blog.krizaka.com)",
+            "paragraphs": [
+              "L'infolettre est facultative. Si vous vous inscrivez, vous recevez un courriel quand un nouveau billet paraît.",
+              "Votre adresse entre dans la liste seulement quand vous ouvrez le lien de confirmation reçu par courriel. Nous gardons alors votre adresse, la langue choisie, et la date et la source de votre consentement.",
+              "La liste est gardée dans notre base de données, chez DigitalOcean, à Toronto (Ontario). Les courriels sont envoyés par Mailgun (Sinch), dont les serveurs sont aux États-Unis et qui reçoit votre adresse à chaque envoi.",
+              "Cloudflare Turnstile vérifie qu'une personne remplit le formulaire. Il reçoit pour cela votre adresse IP.",
+              "Nous ne suivons ni les ouvertures ni les clics. Chaque courriel qui annonce un billet a un lien de désinscription en un clic. Se désinscrire supprime votre adresse de la liste."
             ]
           },
           {
@@ -309,10 +320,10 @@
             "id": "processors",
             "title": "Qui traite des données pour nous",
             "paragraphs": [
-              "DigitalOcean — héberge ce site et l'environnement de développement (Toronto, Canada).",
+              "DigitalOcean — héberge ce site, la liste de l'infolettre du blogue et l'environnement de développement (Toronto, Canada).",
               "Bunny.net — sert les médias (images, vidéos, enregistrements) de ce site, et les vidéos de l'environnement de développement.",
-              "Mailgun — achemine les courriels du formulaire de contact et ceux de l'environnement de développement.",
-              "Cloudflare — vérifie, avec Turnstile, que le formulaire de contact est envoyé par une personne.",
+              "Mailgun — achemine les courriels du formulaire de contact, ceux de l'infolettre du blogue et ceux de l'environnement de développement.",
+              "Cloudflare — vérifie, avec Turnstile, que le formulaire de contact et celui de l'infolettre du blogue sont envoyés par une personne.",
               "Grafana Cloud — reçoit une fois par jour les totaux de visites de ce site (Canada).",
               "GitHub et npm — hébergent notre code et nos paquets. Ils n'interviennent pas quand vous lisez ce site ; ils reçoivent ce que vous leur donnez si vous suivez un lien et les utilisez, selon leurs propres politiques.",
               "Où ces données se trouvent, et l'évaluation que la loi demande avant qu'elles quittent le Québec, sont dans la section suivante. La liste est complète à la date ci-dessus."
@@ -324,7 +335,8 @@
             "paragraphs": [
               "Selon l'article 17 de la Loi sur la protection des renseignements personnels dans le secteur privé, une entreprise doit évaluer les facteurs relatifs à la vie privée avant de communiquer un renseignement personnel hors du Québec : sa sensibilité, la finalité de son utilisation, les mesures qui le protègent, y compris contractuelles, et le régime juridique du lieu où il va. La communication doit aussi faire l'objet d'une entente écrite.",
               "Aujourd'hui, ce que vous nous confiez par ce site quitte le Québec. Le serveur de ce site est chez DigitalOcean, à Toronto, en Ontario : au Canada, mais hors du Québec. Les courriels du formulaire passent par Mailgun, aux États-Unis. La vérification anti-robot passe par Cloudflare, qui reçoit votre adresse IP. Les médias sont servis par Bunny, un réseau de diffusion dont les serveurs sont répartis dans le monde ; nous préparons leur déménagement chez DigitalOcean, à Toronto.",
-              "Cette évaluation est en préparation : elle n'est pas terminée, et cette page dira quand elle le sera.",
+              "L'infolettre du blogue quitte aussi le Québec. La liste est chez DigitalOcean, à Toronto, en Ontario. Les courriels sont envoyés par Mailgun, aux États-Unis, qui reçoit votre adresse à chaque envoi.",
+              "L'évaluation demandée par la loi n'est pas terminée, ni pour ce site ni pour l'infolettre. Cette page dira quand elle le sera.",
               "Nos produits ne reçoivent rien par ce site : les données qu'ils traitent ne sont pas couvertes par cette page."
             ]
           },

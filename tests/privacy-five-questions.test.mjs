@@ -66,10 +66,24 @@ test("question 5: the legal duty is stated, and the register is said to be in pr
   assert.doesNotMatch(text("fr", "incidents"), /nous tenons un registre|de garde|dans les \d+ (?:heures|jours)/i);
 });
 
-test("s. 17: where the information goes outside Québec, and the assessment said to be in preparation, never done", () => {
+test("s. 17: where the information goes outside Québec, and the assessment said to be unfinished, never done", () => {
   const expected = {
-    en: [/section 17/, /Toronto/, /Ontario/, /United States/, /Cloudflare/, /assessment is being prepared/],
-    fr: [/article 17/, /Toronto/, /Ontario/, /États-Unis/, /Cloudflare/, /évaluation est en préparation/],
+    en: [
+      /section 17/,
+      /Toronto/,
+      /Ontario/,
+      /United States/,
+      /Cloudflare/,
+      /assessment the law requires is not finished/,
+    ],
+    fr: [
+      /article 17/,
+      /Toronto/,
+      /Ontario/,
+      /États-Unis/,
+      /Cloudflare/,
+      /évaluation demandée par la loi n'est pas terminée/,
+    ],
   };
   for (const [l, patterns] of Object.entries(expected))
     for (const p of patterns) assert.match(text(l, "outside-quebec"), p, l);
@@ -139,4 +153,54 @@ test("the list of providers names Grafana Cloud, which receives the visit totals
     text("fr", "processors"),
     /Grafana Cloud — reçoit une fois par jour les totaux de visites de ce site \(Canada\)\./,
   );
+});
+
+/* The blog has a newsletter: the page once said « there is no mailing list » (krizaka-internal#8625). */
+test("the newsletter section says what is kept, where, who sends and how to leave, and no line denies the list", () => {
+  const expected = {
+    en: [
+      /only when you open the confirmation link/,
+      /your address, the language you chose, and the date and source of your consent/,
+      /kept in our own database, hosted by DigitalOcean in Toronto/,
+      /sent by Mailgun \(Sinch\), whose servers are in the United States/,
+      /Unsubscribing deletes your address from the list/,
+    ],
+    fr: [
+      /seulement quand vous ouvrez le lien de confirmation/,
+      /votre adresse, la langue choisie, et la date et la source de votre consentement/,
+      /gardée dans notre base de données, chez DigitalOcean, à Toronto/,
+      /envoyés par Mailgun \(Sinch\), dont les serveurs sont aux États-Unis/,
+      /Se désinscrire supprime votre adresse de la liste/,
+    ],
+  };
+  for (const [l, patterns] of Object.entries(expected)) {
+    assert.ok(section(l, "newsletter"), `${l}: #newsletter`);
+    for (const p of patterns) assert.match(text(l, "newsletter"), p, l);
+    assert.doesNotMatch(JSON.stringify(privacy(l)), /there is no mailing list|il n'y a aucune liste d'envoi/, l);
+  }
+});
+
+test("the form, the summary, the providers and « Outside Québec » name the newsletter where it is concerned", () => {
+  const expected = {
+    en: {
+      form: /^On krizaka\.com, the only way/,
+      newsletter: /the blog's newsletter/i,
+      assessment: /not finished, neither for this website nor for the newsletter/,
+    },
+    fr: {
+      form: /^Sur krizaka\.com, le formulaire de contact est la seule façon/,
+      newsletter: /l'infolettre du blogue/i,
+      assessment: /n'est pas terminée, ni pour ce site ni pour l'infolettre/,
+    },
+  };
+  for (const [l, { form, newsletter, assessment }] of Object.entries(expected)) {
+    assert.match(text(l, "collected"), form, l);
+    assert.match(privacy(l).metaDescription, newsletter, l);
+    for (const name of ["DigitalOcean", "Mailgun", "Cloudflare"]) {
+      const line = section(l, "processors").paragraphs.find((p) => p.startsWith(`${name} —`));
+      assert.match(line, newsletter, `${l}: ${name}`);
+    }
+    assert.match(text(l, "outside-quebec"), newsletter, l);
+    assert.match(text(l, "outside-quebec"), assessment, l);
+  }
 });

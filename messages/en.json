@@ -230,7 +230,7 @@
           "form": "Or write through the contact form"
         },
         "metaTitle": "Privacy policy of krizaka.com",
-        "metaDescription": "What krizaka.com collects (the contact form only), why, where it goes, who processes it, and your rights under Québec's Law 25, PIPEDA and the GDPR.",
+        "metaDescription": "What krizaka.com (the contact form) and the blog's newsletter collect, why, where it goes, who processes it, and your rights under Québec's Law 25, PIPEDA and the GDPR.",
         "title": "Privacy Policy",
         "updated": "Last updated: December 30, 2026",
         "sections": [
@@ -262,9 +262,9 @@
             "id": "collected",
             "title": "What this website collects",
             "paragraphs": [
-              "The only way you give us personal information is the contact form. We receive your name, your e-mail address, your organisation if you give it, the topic, the timing if you give it, your profile (owner, tenant, shop or small business) when a demo request asks for it, your message, the language of the page and the page you came from (so we know which product you asked about).",
+              "On krizaka.com, the only way you give us personal information is the contact form. We receive your name, your e-mail address, your organisation if you give it, the topic, the timing if you give it, your profile (owner, tenant, shop or small business) when a demo request asks for it, your message, the language of the page and the page you came from (so we know which product you asked about).",
               "Before the message reaches us, two checks protect the form: Cloudflare Turnstile checks that a person sends it (it receives your IP address for that), and a six-digit code, valid for 15 minutes, is sent to your e-mail address; the message leaves only once you enter that code.",
-              "We use them only to reply to you. By sending the form you agree that we use them for that. We do not sell them, share them for marketing, use them to profile you or send you anything you did not ask for: there is no mailing list.",
+              "We use them only to reply to you. By sending the form you agree that we use them for that. We do not sell them, share them for marketing, use them to profile you or send you anything you did not ask for. Writing through this form does not add you to any mailing list. The blog's newsletter is separate: see the section “Blog newsletter”.",
               "The message is delivered to the team by e-mail, through our e-mail provider Mailgun, and may also be posted to a private team messaging channel. We keep it as long as the conversation needs it, then delete it.",
               "To limit abuse, the server counts messages per IP address in memory (five every ten minutes). That count is not written anywhere and disappears when the server restarts."
             ]
@@ -284,6 +284,17 @@
             "paragraphs": [
               "One functional cookie, NEXT_LOCALE, remembers the language you chose (one year). Your theme preference (dark or light) is kept in your browser's local storage, under the name kz-theme.",
               "No analytics cookie, no advertising cookie, no third-party cookie: the visit count above uses none. Because both items only remember a choice you made, no consent banner is shown."
+            ]
+          },
+          {
+            "id": "newsletter",
+            "title": "Blog newsletter (blog.krizaka.com)",
+            "paragraphs": [
+              "The newsletter is optional. If you subscribe, you receive an e-mail when a new post is published.",
+              "Your address joins the list only when you open the confirmation link sent to you by e-mail. We then keep your address, the language you chose, and the date and source of your consent.",
+              "The list is kept in our own database, hosted by DigitalOcean in Toronto, Ontario. The e-mails are sent by Mailgun (Sinch), whose servers are in the United States and which receives your address each time.",
+              "Cloudflare Turnstile checks that a person fills in the form. It receives your IP address for that.",
+              "We do not track opens or clicks. Every e-mail that announces a post has a one-click unsubscribe link. Unsubscribing deletes your address from the list."
             ]
           },
           {
@@ -309,10 +320,10 @@
             "id": "processors",
             "title": "Who handles data for us",
             "paragraphs": [
-              "DigitalOcean — hosts this website and the development environment (Toronto, Canada).",
+              "DigitalOcean — hosts this website, the list of the blog's newsletter and the development environment (Toronto, Canada).",
               "Bunny.net — serves media (images, videos, recordings) of this website, and videos of the development environment.",
-              "Mailgun — delivers the contact-form e-mails and those of the development environment.",
-              "Cloudflare — checks, with Turnstile, that a person sends the contact form.",
+              "Mailgun — delivers the contact-form e-mails, those of the blog's newsletter and those of the development environment.",
+              "Cloudflare — checks, with Turnstile, that a person sends the contact form and the blog's newsletter form.",
               "Grafana Cloud — receives this website's visit totals once a day (Canada).",
               "GitHub and npm — host our code and packages. They are not involved when you read this site; they receive the data you give them if you follow a link and use them, under their own policies.",
               "Where this data is, and the assessment the law requires before it leaves Québec, are in the next section. The list is complete as of the date above."
@@ -324,7 +335,8 @@
             "paragraphs": [
               "Under section 17 of Québec's Act respecting the protection of personal information in the private sector, a business must assess the privacy factors before it communicates personal information outside Québec: how sensitive it is, what it will be used for, what protects it, contracts included, and the legal framework of the place it goes to. The communication must also be covered by a written agreement.",
               "Today, what you give us through this website leaves Québec. This website's server is at DigitalOcean, in Toronto, Ontario: in Canada, but outside Québec. The contact form's e-mails go through Mailgun, in the United States. The bot check goes through Cloudflare, which receives your IP address. Media are served by Bunny, a content delivery network whose servers are spread around the world; we are preparing their move to DigitalOcean, in Toronto.",
-              "That assessment is being prepared: it is not finished, and this page will say when it is.",
+              "The blog's newsletter leaves Québec too. The list is at DigitalOcean, in Toronto, Ontario. The e-mails are sent by Mailgun, in the United States, which receives your address each time.",
+              "The assessment the law requires is not finished, neither for this website nor for the newsletter. This page will say when it is.",
               "Our products receive nothing through this website: the data they process is not covered by this page."
             ]
           },

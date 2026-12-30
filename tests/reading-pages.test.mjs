@@ -60,15 +60,16 @@ const escaped = (text) =>
 
 /* The digests of the title, the date and the sections, taken on `main` (baf5c09) before the new layout. Laying a legal text out
    again changes none of its words: only a ticket that changes the words may change a line here, and it says so.
-   privacy: krizaka-internal#4794, the daily visit totals sent to Grafana Cloud (text approved by the founder, 2026-12-30). */
+   privacy: krizaka-internal#4794, the daily visit totals sent to Grafana Cloud, then krizaka-internal#8625, the newsletter
+   of the blog (texts approved by the founder, 2026-12-30). */
 const DIGESTS = {
   fr: {
     terms: "f0361acaaefee841f34547eec7135f6b29721d0713ed61f997f3c9970833a249",
-    privacy: "ec6c42b543b219c59ea2183e5fef86da7dfd39dc81e251f858ed4708b737593f",
+    privacy: "a491ac168e968db54923620d24743be4ffc1d5025bb70d9ceb28b02ca80d0954",
   },
   en: {
     terms: "816041e3f97a7f8e8f26556e250a94d9b232df7bb7063946abfde4ec54e82470",
-    privacy: "1ce360e8f79db01e0805699f120ab1580ef4fa89c44f974c86cb780679c2a087",
+    privacy: "6c24d1fef4d26a38a8eac70c0b9d8fb98aea53ebf7e69147d6bb1641b249a318",
   },
 };
 
