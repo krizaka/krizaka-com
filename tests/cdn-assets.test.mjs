@@ -651,18 +651,9 @@ test("the manifest holds the three pictures Sovkora's home was missing", () => {
   }
 });
 
-test("the manifest holds the four silent loops of Sovkora's home, each with its poster (krizaka-internal#8608)", () => {
+test("the manifest holds the silent loops of Sovkora's home, each with its poster (krizaka-internal#8608)", () => {
   const { files } = readManifest();
-  for (const film of ["la-meme-scene", "nadia", "sam", "theo"]) {
-    for (const end of [".mp4", ".webm", "-poster.webp"]) {
-      assert.match(files[`products/sovkora/films/loop-${film}${end}`] ?? "", /^[0-9a-f]{10}$/, `${film}${end}`);
-    }
-  }
-});
-
-test("the manifest holds the three street loops of Sovkora's home, each with its poster", () => {
-  const { files } = readManifest();
-  for (const film of ["karine", "jules", "flamant"]) {
+  for (const film of ["la-meme-scene", "karine", "jules", "tous-dehors", "flamant"]) {
     for (const end of [".mp4", ".webm", "-poster.webp"]) {
       assert.match(files[`products/sovkora/films/loop-${film}${end}`] ?? "", /^[0-9a-f]{10}$/, `${film}${end}`);
     }
