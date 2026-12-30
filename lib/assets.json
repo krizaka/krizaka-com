@@ -6226,7 +6226,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-1280.340facdfc9.webp",
+      "location": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-1200.485d04d60e.webp",
       "owner": "blog",
       "origin": "design",
       "kind": "image",
@@ -6235,7 +6235,53 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-480.e67c0f05eb.webp",
+      "location": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-1200.76046319cd.avif",
+      "owner": "blog",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "https://blog.krizaka.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-1280.850f70a21e.webp",
+      "owner": "blog",
+      "origin": "design",
+      "kind": "cover",
+      "pages": [
+        "https://blog.krizaka.com/"
+      ],
+      "variant480": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-480.f44424c42a.webp"
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-1280.9b1fea44c0.avif",
+      "owner": "blog",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "https://blog.krizaka.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-480.dbf96e0a29.avif",
+      "owner": "blog",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "https://blog.krizaka.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-768.04fc329519.avif",
+      "owner": "blog",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "https://blog.krizaka.com/"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/blog/posts/series/series-41-we-moved-the-factory-in-three-days-768.247ea6d71b.webp",
       "owner": "blog",
       "origin": "design",
       "kind": "image",
