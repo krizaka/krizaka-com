@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { CRITERIA } from "../scripts/dev-preview-lib.mjs";
-import { shopUrls, statusFindings, urlFindings, verdict } from "../scripts/drift-lib.mjs";
+import { publicRepositories, shopUrls, statusFindings, urlFindings, verdict } from "../scripts/drift-lib.mjs";
 
 // The weekly drift check (scripts/check-drift.mjs): a changed source changes the finding; a missing source fails.
 const TODAY = "2026-10-31";
@@ -81,4 +81,14 @@ test("no public source links a *.folioviv.shop address today (its TLS handshake 
   );
   const found = files.flatMap((f) => shopUrls(readFileSync(f, "utf8")));
   assert.deepEqual(found, []);
+});
+
+test("the drift check lists the public repositories of the organisation, never a product's", () => {
+  const members = [
+    { id: "ui", kind: "library", visibility: "public", urls: { repo: "https://github.com/krizaka/krizaka-ui" } },
+    { id: "hidden", kind: "library", visibility: "private", urls: { repo: "https://github.com/krizaka/hidden" } },
+    { id: "norepo", kind: "library", visibility: "public", urls: {} },
+    { id: "sov", kind: "product", visibility: "public", urls: { repo: "https://github.com/krizaka/sovkora" } },
+  ];
+  assert.deepEqual(publicRepositories(members), ["https://github.com/krizaka/krizaka-ui"]);
 });

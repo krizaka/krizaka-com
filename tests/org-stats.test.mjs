@@ -1,24 +1,29 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { test } from "node:test";
 import { org } from "@krizaka/org";
 
-const ROOT = new URL("../", import.meta.url).pathname;
-const SOURCES = ["lib", "app", "scripts"];
-const filesOf = (dir) =>
-  readdirSync(join(ROOT, dir), { recursive: true, withFileTypes: true })
-    .filter((e) => e.isFile() && /\.(ts|tsx|mjs)$/.test(e.name))
-    .map((e) => join(e.parentPath, e.name));
+import "./helpers/render.mjs";
 
-// Without the GitHub snapshot the site lists the organisation's repositories only: no fallback reads a generated product list.
+const { familyNodes } = await import("@/lib/family-nodes");
+const { LLMS_FILES, renderLlms } = await import("@/lib/llms");
+
+// Without the GitHub snapshot the site lists the organisation's repositories only: every repository it lists (the JSON-LD
+// `codeRepository`, the `Source:` lines of llms.txt) is a library's, never a product's.
+const productRepos = org.members
+  .filter((m) => m.kind === "product" && m.urls.repo)
+  .map((m) => m.urls.repo.toLowerCase());
+const sourcesOf = (text) => [...text.matchAll(/Source: (\S+)/g)].map((match) => match[1].toLowerCase());
+
 test("the fallback lists no product repository", () => {
-  assert.equal(existsSync(join(ROOT, "lib/org-stats.ts")), false, "no org-stats fallback");
-  for (const file of SOURCES.flatMap(filesOf)) {
-    assert.doesNotMatch(readFileSync(file, "utf8"), /architecture\.json/, `${file} reads product architecture data`);
+  assert.ok(productRepos.length > 0);
+  for (const locale of ["en", "fr"]) {
+    const listed = familyNodes(locale).flatMap((node) => (node.codeRepository ? [node.codeRepository] : []));
+    assert.ok(listed.length > 0, `${locale}: the libraries' repositories are listed`);
+    for (const repo of listed) assert.ok(!productRepos.includes(repo.toLowerCase()), `${locale} JSON-LD lists ${repo}`);
   }
-  const products = org.members.filter((m) => m.kind === "product");
-  assert.ok(products.length > 0);
-  const drift = readFileSync(join(ROOT, "scripts/check-drift.mjs"), "utf8");
-  assert.match(drift, /m\.kind !== "product"/, "the drift check lists no product repository");
+  for (const file of LLMS_FILES) {
+    const listed = sourcesOf(renderLlms(file));
+    assert.ok(listed.length > 0, `${file}: the libraries' sources are listed`);
+    for (const repo of listed) assert.ok(!productRepos.includes(repo), `${file} lists ${repo}`);
+  }
 });
