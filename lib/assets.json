@@ -7832,6 +7832,33 @@
       ]
     },
     {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-1920-poster.2aee21f14e.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-1920.23a2d1a3ca.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-1920.2474f198c6.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-poster.44dac535be.webp",
       "owner": "sovkora",
       "origin": "design",
@@ -7851,6 +7878,33 @@
     },
     {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant.8f9876096c.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules-1920-poster.84f4028c5c.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules-1920.a16ab0cddf.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules-1920.e65dfff9e3.webm",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -7886,6 +7940,33 @@
       ]
     },
     {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-1920-poster.30fff6d5f3.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-1920.1ccfa7cd05.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-1920.d323539f15.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-poster.5c94b397b3.webp",
       "owner": "sovkora",
       "origin": "design",
@@ -7905,6 +7986,33 @@
     },
     {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine.e31a3c325a.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene-1920-poster.04aaa9d104.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene-1920.15fdc27dd1.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene-1920.654ab67055.mp4",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -8013,6 +8121,33 @@
     },
     {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-theo.e6bbd2cf3c.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors-1920-poster.2f534d9076.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors-1920.205d1caf82.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors-1920.463d5c8361.mp4",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
