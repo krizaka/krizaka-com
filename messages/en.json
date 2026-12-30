@@ -275,7 +275,7 @@
             "paragraphs": [
               "Like any web host, the platform that serves this website keeps technical logs — IP address, time, page requested, browser — for security and abuse prevention, under its own policy.",
               "Images, videos and recordings are served from a content delivery network (Bunny). Your browser contacts it directly when a page loads them, so it sees your IP address and the request, as any server does. Fonts and scripts are served by krizaka.com itself.",
-              "This website counts its visits with its own servers, and nothing else measures them: no analytics tool, no advertising, no tracking pixel and no social-network widget. For each page read, it adds one to a counter kept per page, per day and per referring website domain (for example « google.com », never the full address you came from). It does not store a cookie, an identifier, your IP address, your browser's description, the full address with its parameters, or anything that could single you out; visits by known robots are not counted. The counts live in Krizaka's database on DigitalOcean (Toronto), at most a few thousand lines a day, and tell us which pages are read, not who reads them. Once a day, the visit totals per referring website (last day, last 7 and 30 days) go to Grafana Cloud, our dashboard service, hosted in Canada. That transfer holds no page read, no IP address and no identifier. Nothing is shared with any other third party. The blog (blog.krizaka.com) does not count its visits."
+              "This website does not count its visits today, and nothing else measures them: no analytics tool, no advertising, no tracking pixel and no social-network widget. The blog (blog.krizaka.com) does not count its visits either."
             ]
           },
           {
@@ -283,7 +283,7 @@
             "title": "Cookies and local storage",
             "paragraphs": [
               "One functional cookie, NEXT_LOCALE, remembers the language you chose (one year). Your theme preference (dark or light) is kept in your browser's local storage, under the name kz-theme.",
-              "No analytics cookie, no advertising cookie, no third-party cookie: the visit count above uses none. Because both items only remember a choice you made, no consent banner is shown."
+              "No analytics cookie, no advertising cookie, no third-party cookie. Because both items only remember a choice you made, no consent banner is shown."
             ]
           },
           {
@@ -324,7 +324,6 @@
               "Bunny.net — serves media (images, videos, recordings) of this website, and videos of the development environment.",
               "Mailgun — delivers the contact-form e-mails, those of the blog's newsletter and those of the development environment.",
               "Cloudflare — checks, with Turnstile, that a person sends the contact form and the blog's newsletter form.",
-              "Grafana Cloud — receives this website's visit totals once a day (Canada).",
               "GitHub and npm — host our code and packages. They are not involved when you read this site; they receive the data you give them if you follow a link and use them, under their own policies.",
               "Where this data is, and the assessment the law requires before it leaves Québec, are in the next section. The list is complete as of the date above."
             ]

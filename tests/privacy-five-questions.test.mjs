@@ -91,46 +91,18 @@ test("s. 17: where the information goes outside Québec, and the assessment said
   assert.doesNotMatch(text("fr", "outside-quebec"), /évaluation (?:est|a été) (?:faite|terminée|réalisée)/i);
 });
 
-test("the audience paragraph says what the cookieless count keeps and what it never keeps (krizaka-internal#4122)", () => {
-  for (const [l, kept, never] of [
-    [
-      "en",
-      /one to a counter kept per page, per day and per referring website domain/,
-      /does not store a cookie, an identifier, your IP address, your browser's description/,
-    ],
-    [
-      "fr",
-      /ajoute un à un compteur tenu par page, par jour et par domaine/,
-      /ne conserve ni témoin, ni identifiant, ni votre adresse IP, ni la description de votre navigateur/,
-    ],
-  ]) {
-    assert.match(text(l, "technical"), kept, l);
-    assert.match(text(l, "technical"), never, l);
+test("the page says that no visit is counted, as production runs today (krizaka-internal#8625)", () => {
+  const expected = {
+    en: "This website does not count its visits today, and nothing else measures them: no analytics tool, no advertising, no tracking pixel and no social-network widget. The blog (blog.krizaka.com) does not count its visits either.",
+    fr: "Ce site ne compte pas ses visites aujourd'hui, et rien d'autre ne les mesure : ni outil d'analyse, ni publicité, ni pixel de suivi, ni gadget de réseau social. Le blogue (blog.krizaka.com) ne compte pas les siennes non plus.",
+  };
+  // A visit counter that starts changes this text in the same pull request.
+  const counted =
+    /Grafana|visit count|visit totals|comptage|totaux de visites|counter|compteur|counts live|comptes sont dans/i;
+  for (const l of LOCALES) {
+    assert.ok(section(l, "technical").paragraphs.includes(expected[l]), l);
+    assert.doesNotMatch(JSON.stringify(privacy(l)), counted, l);
   }
-  // The text the founder approved on 2026-12-30: the daily totals go to Grafana Cloud, and the blog counts nothing.
-  for (const [l, sent] of [
-    [
-      "en",
-      "Once a day, the visit totals per referring website (last day, last 7 and 30 days) go to Grafana Cloud, our dashboard service, hosted in Canada. That transfer holds no page read, no IP address and no identifier. Nothing is shared with any other third party. The blog (blog.krizaka.com) does not count its visits.",
-    ],
-    [
-      "fr",
-      "Une fois par jour, les totaux de visites par site d'origine (dernier jour, 7 et 30 derniers jours) partent vers Grafana Cloud, notre service de tableaux de bord, hébergé au Canada. Cet envoi ne contient ni page lue, ni adresse IP, ni identifiant. Rien n'est transmis à un autre tiers. Le blogue (blog.krizaka.com) ne compte pas ses visites.",
-    ],
-  ]) {
-    assert.ok(text(l, "technical").includes(sent), l);
-  }
-  assert.match(
-    text("en", "technical"),
-    /This website counts its visits with its own servers, and nothing else measures them:/,
-  );
-  assert.match(
-    text("fr", "technical"),
-    /Ce site compte ses visites avec ses propres serveurs, et rien d'autre ne les mesure :/,
-  );
-  assert.doesNotMatch(text("en", "technical"), /shared with a third party/);
-  assert.doesNotMatch(text("fr", "technical"), /transmis à un tiers/);
-  assert.doesNotMatch(text("en", "technical"), /measures no audience today/);
 });
 
 test("the privacy page's date follows this change, and the page reads it before the shared date", () => {
@@ -142,17 +114,6 @@ test("the privacy page's date follows this change, and the page reads it before 
 
 test("the privacy page claims no conformity or certification", () => {
   for (const l of LOCALES) assert.doesNotMatch(JSON.stringify(privacy(l)), /conforme|compliant|compliance|certifi/i, l);
-});
-
-test("the list of providers names Grafana Cloud, which receives the visit totals (krizaka-internal#4794)", () => {
-  assert.match(
-    text("en", "processors"),
-    /Grafana Cloud — receives this website's visit totals once a day \(Canada\)\./,
-  );
-  assert.match(
-    text("fr", "processors"),
-    /Grafana Cloud — reçoit une fois par jour les totaux de visites de ce site \(Canada\)\./,
-  );
 });
 
 /* The blog has a newsletter: the page once said « there is no mailing list » (krizaka-internal#8625). */
