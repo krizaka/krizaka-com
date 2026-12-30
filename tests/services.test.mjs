@@ -1,7 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   KRIZAKA_HOST_SUFFIXES,
   KRIZAKA_MANIFEST_URLS,
@@ -249,4 +252,53 @@ test("the addresses are on the commercial dev hosts, never on a code-name domain
     "verikora.com",
   ]);
   assert.doesNotMatch(signedRaw(), /(orazaka|yomizaka|akinaza|kachizaka)\.com/);
+});
+
+test("signing reads its key from the environment, else through kz-config's secret.sh, never a home path", async () => {
+  const { readSeed } = await import("../scripts/sign-services.mjs");
+  const name = "APP_DISCOVERY_SIGNING_KEY_K1";
+  assert.equal(
+    readSeed("k1", { env: { [name]: "from-env" }, run: () => assert.fail("the runner must not be called") }),
+    "from-env",
+  );
+  const dir = mkdtempSync(join(tmpdir(), "kz-tools-"));
+  writeFileSync(join(dir, "secret.sh"), "");
+  const calls = [];
+  const run = (cmd, args) => {
+    calls.push([cmd, args]);
+    return cmd === "kz-config" ? `${dir}\n` : " the-seed \n";
+  };
+  assert.equal(readSeed("k1", { env: {}, run }), "the-seed");
+  assert.deepEqual(calls[0], ["kz-config", ["tools"]]);
+  assert.deepEqual(calls[1], [join(dir, "secret.sh"), ["@org", name]]);
+});
+
+test("signing without the key and without kz-config's secret.sh says which variable to set", async () => {
+  const { readSeed } = await import("../scripts/sign-services.mjs");
+  const name = "APP_DISCOVERY_SIGNING_KEY_K1";
+  const ran = [];
+  const missingCommand = (cmd) => {
+    ran.push(cmd);
+    throw new Error("spawn kz-config ENOENT");
+  };
+  assert.throws(() => readSeed("k1", { env: {}, run: missingCommand }), new RegExp(name));
+  const empty = mkdtempSync(join(tmpdir(), "kz-tools-"));
+  const noScript = (cmd) => {
+    ran.push(cmd);
+    return empty;
+  };
+  assert.throws(() => readSeed("k1", { env: {}, run: noScript }), new RegExp(name));
+  assert.ok(ran.every((cmd) => !cmd.startsWith(homedir())));
+});
+
+test("no tracked file names a place the HQ move removed", () => {
+  const places = [
+    [".krizaka", "-worktrees"],
+    ["krizaka-work", "space/"],
+    [".krizaka", "-index"],
+    ["krizaka-", "hq/"],
+  ];
+  const pattern = places.map((parts) => parts.join("").replaceAll(".", "\\.")).join("|");
+  const found = spawnSync("git", ["grep", "-niE", pattern, "--", ".", ":!CHANGELOG.md"], { encoding: "utf8" });
+  assert.equal(found.stdout, "");
 });

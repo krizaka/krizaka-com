@@ -9,7 +9,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { KRIZAKA_MANIFEST_URLS } from "@krizaka/discovery";
@@ -32,10 +31,21 @@ export function publishPaths(urls = KRIZAKA_MANIFEST_URLS) {
   return [assertWritable(BUNNY_PATH), ...(legacy ? [LEGACY_BUNNY_PATH] : [])];
 }
 
-const readSeed = (keyId, { env = process.env, run = execFileSync } = {}) => {
+/** The signing seed: the environment first, else the vault tool of the folder `kz-config tools` names. */
+export const readSeed = (keyId, { env = process.env, run = execFileSync } = {}) => {
   const name = `APP_DISCOVERY_SIGNING_KEY_${keyId.toUpperCase()}`;
   if (env[name]) return env[name];
-  const tool = join(homedir(), ".krizaka-worktrees/tools/secret.sh");
+  const missing = new Error(`no signing key: set ${name}, or make kz-config tools name a folder holding secret.sh`);
+  let tools;
+  try {
+    tools = run("kz-config", ["tools"], { encoding: "utf8" }).trim();
+  } catch (cause) {
+    throw new Error(missing.message, { cause });
+  }
+  const tool = join(tools, "secret.sh");
+  if (!tools || !existsSync(tool)) {
+    throw missing;
+  }
   return run(tool, ["@org", name], { encoding: "utf8" }).trim();
 };
 
