@@ -7832,7 +7832,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-poster.75eaed788d.webp",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-poster.44dac535be.webp",
       "owner": "sovkora",
       "origin": "design",
       "kind": "image",
@@ -7841,7 +7841,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant.396332326e.mp4",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant.87600e06fb.webm",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -7850,7 +7850,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant.8779438038.webm",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant.8f9876096c.mp4",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -7859,7 +7859,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules-poster.9b701ec4c6.webp",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules-poster.5fd75f86e8.webp",
       "owner": "sovkora",
       "origin": "design",
       "kind": "image",
@@ -7868,7 +7868,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules.7ad6be7659.webm",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules.41429d30e3.mp4",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -7877,7 +7877,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules.8a1237eaa1.mp4",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules.eab9564283.webm",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -7886,7 +7886,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-poster.406da80d33.webp",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-poster.5c94b397b3.webp",
       "owner": "sovkora",
       "origin": "design",
       "kind": "image",
@@ -7913,7 +7913,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene-poster.91b076593b.webp",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene-poster.ede2e94c87.webp",
       "owner": "sovkora",
       "origin": "design",
       "kind": "image",
@@ -7922,7 +7922,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene.052e95d76c.mp4",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene.38053f2697.mp4",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -7931,7 +7931,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene.1633b31b6a.webm",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene.cdee8e52fd.webm",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -8013,6 +8013,33 @@
     },
     {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-theo.e6bbd2cf3c.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors-poster.8352868d98.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors.75bdf3e2b9.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors.a7165a4fb8.mp4",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
