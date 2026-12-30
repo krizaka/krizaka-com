@@ -313,6 +313,7 @@
               "Bunny.net — serves media (images, videos, recordings) of this website, and videos of the development environment.",
               "Mailgun — delivers the contact-form e-mails and those of the development environment.",
               "Cloudflare — checks, with Turnstile, that a person sends the contact form.",
+              "Grafana Cloud — receives this website's visit totals once a day (Canada).",
               "GitHub and npm — host our code and packages. They are not involved when you read this site; they receive the data you give them if you follow a link and use them, under their own policies.",
               "Where this data is, and the assessment the law requires before it leaves Québec, are in the next section. The list is complete as of the date above."
             ]

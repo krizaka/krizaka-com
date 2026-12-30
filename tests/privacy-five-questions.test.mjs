@@ -129,3 +129,14 @@ test("the privacy page's date follows this change, and the page reads it before 
 test("the privacy page claims no conformity or certification", () => {
   for (const l of LOCALES) assert.doesNotMatch(JSON.stringify(privacy(l)), /conforme|compliant|compliance|certifi/i, l);
 });
+
+test("the list of providers names Grafana Cloud, which receives the visit totals (krizaka-internal#4794)", () => {
+  assert.match(
+    text("en", "processors"),
+    /Grafana Cloud — receives this website's visit totals once a day \(Canada\)\./,
+  );
+  assert.match(
+    text("fr", "processors"),
+    /Grafana Cloud — reçoit une fois par jour les totaux de visites de ce site \(Canada\)\./,
+  );
+});
