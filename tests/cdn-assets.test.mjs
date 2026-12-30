@@ -680,6 +680,27 @@ test("the manifest holds the films of Sovkora's home in 1920 pixels too, each wi
   );
 });
 
+/** The names of the manifest that hold no recorded file. */
+const unrecorded = (names) => {
+  const { files } = readManifest();
+  return names.filter((name) => !/^[0-9a-f]{10}$/.test(files[`products/sovkora/films/${name}`] ?? ""));
+};
+
+test("the manifest holds the loops of Sovkora's home in the shape of a phone, each with its poster", () => {
+  const names = ["la-meme-scene", "karine", "jules", "tous-dehors", "flamant"].flatMap((film) =>
+    [".mp4", ".webm", "-poster.webp"].map((end) => `loop-${film}-phone${end}`),
+  );
+  assert.deepEqual(unrecorded(names), []);
+});
+
+test("the manifest holds the light copies of the films of Sovkora's home, each with its poster", () => {
+  const scene = ["fr", "en"].flatMap((lang) =>
+    ["9x16-720", "horizontal-1280"].map((size) => `la-meme-scene-${lang}-${size}`),
+  );
+  const names = [...scene, "tous-dehors-2-9x16-720"].flatMap((film) => [`${film}.mp4`, `${film}-poster.webp`]);
+  assert.deepEqual(unrecorded(names), []);
+});
+
 test("the registry is rebuilt in its own process, never imported while the upload's top-level await is pending", () => {
   const calls = [];
   const file = writeSiteRegistry((cmd, args) => calls.push([cmd, args]));

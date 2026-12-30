@@ -7941,6 +7941,78 @@
       ]
     },
     {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/la-meme-scene-en-9x16-720-poster.d150a395bc.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/la-meme-scene-en-9x16-720.8de9fdfa0e.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/la-meme-scene-en-horizontal-1280-poster.f8d76297bb.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/la-meme-scene-en-horizontal-1280.2bb23425bf.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/la-meme-scene-fr-9x16-720-poster.0b85dd75aa.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/la-meme-scene-fr-9x16-720.da2e5fd163.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/la-meme-scene-fr-horizontal-1280-poster.d65e23d9a0.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/la-meme-scene-fr-horizontal-1280.826c08afb7.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-1920-poster.2aee21f14e.webp",
       "owner": "sovkora",
       "origin": "design",
@@ -7960,6 +8032,33 @@
     },
     {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-1920.2474f198c6.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-phone-poster.b5fcc6206c.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-phone.3ea55931d2.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-flamant-phone.ff95c6e6cb.webm",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -8022,6 +8121,33 @@
       ]
     },
     {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules-phone-poster.ca115ecdb3.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules-phone.3ffa970049.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules-phone.e1555f1d03.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-jules-poster.5fd75f86e8.webp",
       "owner": "sovkora",
       "origin": "design",
@@ -8049,7 +8175,7 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-1920-poster.30fff6d5f3.webp",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-1920-poster.bc080e76b1.webp",
       "owner": "sovkora",
       "origin": "design",
       "kind": "image",
@@ -8076,7 +8202,34 @@
       ]
     },
     {
-      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-poster.5c94b397b3.webp",
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-phone-poster.501a000fa4.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-phone.07a6c663a7.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-phone.a76683b94a.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-karine-poster.de575fc1e3.webp",
       "owner": "sovkora",
       "origin": "design",
       "kind": "image",
@@ -8122,6 +8275,33 @@
     },
     {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene-1920.654ab67055.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene-phone-poster.99f4a9632e.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene-phone.9fb8b8eb5e.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-la-meme-scene-phone.b4542043b8.webm",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
@@ -8265,6 +8445,33 @@
       ]
     },
     {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors-phone-poster.05f0f73fcc.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors-phone.612127facf.mp4",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors-phone.fa522a9559.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/loop-tous-dehors-poster.8352868d98.webp",
       "owner": "sovkora",
       "origin": "design",
@@ -8365,6 +8572,24 @@
     },
     {
       "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/shot-ink-drop.aa70dad2df.webm",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "video",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/tous-dehors-2-9x16-720-poster.64fb046ebd.webp",
+      "owner": "sovkora",
+      "origin": "design",
+      "kind": "image",
+      "pages": [
+        "content/films/home-showcase.json"
+      ]
+    },
+    {
+      "location": "https://krizaka-assets.b-cdn.net/sites/sovkora/films/tous-dehors-2-9x16-720.0ba3433084.mp4",
       "owner": "sovkora",
       "origin": "design",
       "kind": "video",
