@@ -3,7 +3,7 @@
 // here it runs on fixture folders, so the guard itself is proved in CI's test step.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,22 +37,38 @@ test("the internals matcher knows a product's modules and lets a library through
 });
 
 test("no page shows a product's internals or code", () => {
-  const clean = scan(site({ "en.html": "<p>Sovkora, by Krizaka</p>", "fr/index.html": "<p>Krizaka</p>" }));
-  assert.equal(clean.files.length, 2);
-  assert.deepEqual(clean.problems, []);
+  const dirs = [];
+  const fixture = (pages) => {
+    const dir = site(pages);
+    dirs.push(dir);
+    return dir;
+  };
+  try {
+    const clean = scan(fixture({ "en.html": "<p>Sovkora, by Krizaka</p>", "fr/index.html": "<p>Krizaka</p>" }));
+    assert.equal(clean.files.length, 2);
+    assert.deepEqual(clean.problems, []);
 
-  const repo = productRepos[0];
-  const bad = scan(
-    site({
-      "en.html": `<a href="${repo}">code</a>`,
-      "fr/index.html": "<p>le sovkora-worker-media</p>",
-      "feed.xml": "<p>ports and adapters</p>",
-    }),
-  );
-  assert.equal(bad.problems.length, 3);
-  assert.match(bad.problems.join("\n"), /holds/);
-  assert.match(bad.problems.join("\n"), /sovkora-worker-media/);
-  assert.match(bad.problems.join("\n"), /ports and adapters/);
+    assert.ok(productRepos.length > 0, "a product repository is known: the repository check has something to guard");
+    const bad = scan(
+      fixture({
+        "en.html": `<a href="${productRepos[0]}">code</a>`,
+        "fr/index.html": "<p>le sovkora-worker-media</p>",
+        "feed.xml": "<p>ports and adapters</p>",
+      }),
+    );
+    assert.equal(bad.problems.length, 3);
+    assert.match(bad.problems.join("\n"), /holds/);
+    assert.match(bad.problems.join("\n"), /sovkora-worker-media/);
+    assert.match(bad.problems.join("\n"), /ports and adapters/);
+
+    const noFrench = scan(fixture({ "en.html": "<p>Krizaka</p>" }));
+    assert.deepEqual(
+      noFrench.problems.map((p) => p.replace(/^.*: /, "")),
+      ["no built page in fr"],
+    );
+  } finally {
+    for (const dir of dirs) rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("the build chains the built-pages scan", () => {

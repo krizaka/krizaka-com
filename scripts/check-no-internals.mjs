@@ -4,10 +4,12 @@
      node scripts/check-no-internals.mjs <dir>   (exit 1 on a hit) */
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { org } from "@krizaka/org";
 
+// "In English and French" holds only while both languages are prerendered.
+const LOCALES = ["en", "fr"];
 const TEXT = /\.(html|rsc|segment\.rsc|body|txt|xml)$/;
 
 export const products = org.members.filter((m) => m.kind === "product");
@@ -47,7 +49,10 @@ export function scan(dir) {
       ...internalsOf(text).map((name) => `${f}: names ${name}`),
     ];
   });
-  return { files: all, problems };
+  const missing = LOCALES.filter(
+    (l) => !all.some((f) => new RegExp(`(?:^|[/.])${l}(?:[/.]|$)`).test(relative(dir, f))),
+  );
+  return { files: all, problems: [...problems, ...missing.map((l) => `${dir}: no built page in ${l}`)] };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
