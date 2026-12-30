@@ -12,7 +12,11 @@ import {
 } from "../lib/visit-metrics.ts";
 
 const NOW = new Date("2026-11-18T03:00:00Z");
-const CREDS = { url: "https://prometheus-prod.example.net/api/prom", user: "12345", token: "glc_secret" };
+const CREDS = {
+  url: "https://prometheus-prod.example.net/api/v1/push/influx/write",
+  user: "12345",
+  token: "glc_secret",
+};
 
 const fakeFetch = (status = 204) => {
   const calls = [];
@@ -37,6 +41,51 @@ const push = (log, over = {}) =>
 
 test("windows end with the last finished UTC day", () => {
   assert.deepEqual(windowsOf(NOW), { last: "2026-11-17", from7: "2026-11-11", from30: "2026-10-19" });
+});
+
+test("the statement reads both bounds included: 7 days in 7d, 30 days in 30d", async () => {
+  const sent = [];
+  const query = async (sql, params) => {
+    sent.push({ sql, params });
+    return [];
+  };
+  assert.equal(await push(logger(), { query }), true);
+  const [{ sql, params }] = sent;
+  assert.match(sql, /day >= \$2::date/);
+  assert.match(sql, /day >= \$3::date/);
+  assert.match(sql, /day <= \$1::date/);
+  const daysIncluded = (from) => (Date.parse(params[0]) - Date.parse(from)) / 86_400_000 + 1;
+  assert.equal(daysIncluded(params[1]), 7);
+  assert.equal(daysIncluded(params[2]), 30);
+});
+
+test("an IP address is never a source label: its visits are summed in other, none is lost", () => {
+  const rows = [
+    { site: "www", referrer_domain: "", d1: 1, d7: 2, d30: 3 },
+    { site: "www", referrer_domain: "203.0.113.5", d1: 4, d7: 40, d30: 400 },
+    { site: "www", referrer_domain: "[2001:db8::1]", d1: 0, d7: 5, d30: 50 },
+    ...Array.from({ length: 21 }, (_, i) => ({
+      site: "www",
+      referrer_domain: `h${i}.example`,
+      d1: 0,
+      d7: 0,
+      d30: 30 - i,
+    })),
+  ];
+  const lines = influxLines(rows);
+  assert.ok(!lines.some((l) => /203\.0\.113\.5|2001:db8/.test(l)));
+  const other = (window, n) => `krizaka_site,site=krizaka.com,source=other,window=${window} visits=${n}`;
+  assert.ok(lines.includes(other("1d", 4)));
+  assert.ok(lines.includes(other("7d", 45)));
+  // 30d: h0..h19 (30..11) are the top 20; direct (3) and h20 (10) fall in other, with the two addresses (400 + 50)
+  assert.ok(lines.includes(other("30d", 463)));
+  const total = lines
+    .filter((l) => l.includes("window=30d"))
+    .reduce((sum, l) => sum + Number(l.split("visits=")[1]), 0);
+  assert.equal(
+    total,
+    rows.reduce((sum, r) => sum + r.d30, 0),
+  );
 });
 
 test("lines: one per site, source and window; top 20 plus other; direct when no referrer", () => {
@@ -82,7 +131,7 @@ test("a site that is not krizaka.com's own is left out, and a label never holds 
   assert.ok(lines.some((l) => l.includes("source=we\\ ird\\,x\\=y,")));
 });
 
-test("push: POST to the influx endpoint with basic auth, the lines as the body", async () => {
+test("push: POST to the credentials' Influx write URL as given, with basic auth, the lines as the body", async () => {
   const f = fakeFetch(204);
   const log = logger();
   const ok = await push(log, {
@@ -91,7 +140,7 @@ test("push: POST to the influx endpoint with basic auth, the lines as the body",
   });
   assert.equal(ok, true);
   assert.equal(f.calls.length, 1);
-  assert.equal(f.calls[0].url, "https://prometheus-prod.example.net/api/prom/api/v1/push/influx/write");
+  assert.equal(f.calls[0].url, "https://prometheus-prod.example.net/api/v1/push/influx/write");
   assert.equal(f.calls[0].init.method, "POST");
   assert.equal(f.calls[0].init.headers.Authorization, `Basic ${Buffer.from("12345:glc_secret").toString("base64")}`);
   assert.match(f.calls[0].init.body, /krizaka_site,site=krizaka\.com,source=direct,window=30d visits=3/);
@@ -132,6 +181,18 @@ test("absent credentials skip with one log line, once, and nothing is read or se
   assert.equal(f.calls.length, 0);
 });
 
+test("no visits database skips with one log line, once, and nothing is sent", async () => {
+  resetVisitMetricsState();
+  const f = fakeFetch();
+  const log = logger();
+  const deps = { query: null, creds: CREDS, fetch: f.fn, log };
+  assert.equal(await pushVisitMetricsIfDue(NOW, deps), false);
+  assert.equal(await pushVisitMetricsIfDue(NOW, deps), false);
+  assert.deepEqual(log.lines.info, ["visit metrics: push skipped: no visits database"]);
+  assert.deepEqual(log.lines.warn, []);
+  assert.equal(f.calls.length, 0);
+});
+
 test("due once per UTC day; a failure waits an hour before trying again", async () => {
   resetVisitMetricsState();
   const f = fakeFetch(204);
@@ -164,4 +225,13 @@ test("the proxy hands the push to waitUntil, after the count, and the credential
   ]) {
     assert.match(spec, new RegExp(`key: ${k}\\n\\s+scope: RUN_TIME\\n\\s+type: SECRET`));
   }
+});
+
+test("the push URL is declared as the full Influx write URL, the one krizaka-infra hands out", () => {
+  const declared = /full Influx write URL[^\n]*`…\/api\/v1\/push\/influx\/write`, the one krizaka-infra hands out/;
+  const env = readFileSync(new URL("../lib/env.ts", import.meta.url), "utf8");
+  assert.match(env, declared);
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const row = readme.split("\n").find((l) => l.startsWith("| `OBSERVABILITY_METRICS_PUSH_URL` |"));
+  assert.match(row ?? "", declared);
 });

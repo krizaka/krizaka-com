@@ -93,18 +93,50 @@ test("the audience paragraph says what the cookieless count keeps and what it ne
     assert.match(text(l, "technical"), kept, l);
     assert.match(text(l, "technical"), never, l);
   }
-  assert.match(text("en", "technical"), /and the blog \(blog\.krizaka\.com\)/);
-  assert.match(text("fr", "technical"), /et le blogue \(blog\.krizaka\.com\)/);
+  // The text the founder approved on 2026-12-30: the daily totals go to Grafana Cloud, and the blog counts nothing.
+  for (const [l, sent] of [
+    [
+      "en",
+      "Once a day, the visit totals per referring website (last day, last 7 and 30 days) go to Grafana Cloud, our dashboard service, hosted in Canada. That transfer holds no page read, no IP address and no identifier. Nothing is shared with any other third party. The blog (blog.krizaka.com) does not count its visits.",
+    ],
+    [
+      "fr",
+      "Une fois par jour, les totaux de visites par site d'origine (dernier jour, 7 et 30 derniers jours) partent vers Grafana Cloud, notre service de tableaux de bord, hébergé au Canada. Cet envoi ne contient ni page lue, ni adresse IP, ni identifiant. Rien n'est transmis à un autre tiers. Le blogue (blog.krizaka.com) ne compte pas ses visites.",
+    ],
+  ]) {
+    assert.ok(text(l, "technical").includes(sent), l);
+  }
+  assert.match(
+    text("en", "technical"),
+    /This website counts its visits with its own servers, and nothing else measures them:/,
+  );
+  assert.match(
+    text("fr", "technical"),
+    /Ce site compte ses visites avec ses propres serveurs, et rien d'autre ne les mesure :/,
+  );
+  assert.doesNotMatch(text("en", "technical"), /shared with a third party/);
+  assert.doesNotMatch(text("fr", "technical"), /transmis à un tiers/);
   assert.doesNotMatch(text("en", "technical"), /measures no audience today/);
 });
 
 test("the privacy page's date follows this change, and the page reads it before the shared date", () => {
-  assert.match(privacy("en").updated, /November 17, 2026/);
-  assert.match(privacy("fr").updated, /17 novembre 2026/);
+  assert.match(privacy("en").updated, /December 30, 2026/);
+  assert.match(privacy("fr").updated, /30 décembre 2026/);
   const page = readFileSync(new URL("../app/components/LegalPage.tsx", import.meta.url), "utf8");
   assert.match(page, /"updated" in doc/, "LegalPage reads site.legal.<page>.updated first");
 });
 
 test("the privacy page claims no conformity or certification", () => {
   for (const l of LOCALES) assert.doesNotMatch(JSON.stringify(privacy(l)), /conforme|compliant|compliance|certifi/i, l);
+});
+
+test("the list of providers names Grafana Cloud, which receives the visit totals (krizaka-internal#4794)", () => {
+  assert.match(
+    text("en", "processors"),
+    /Grafana Cloud — receives this website's visit totals once a day \(Canada\)\./,
+  );
+  assert.match(
+    text("fr", "processors"),
+    /Grafana Cloud — reçoit une fois par jour les totaux de visites de ce site \(Canada\)\./,
+  );
 });

@@ -7,14 +7,14 @@
  * domains leave: no path, no query string, nothing about one person. Without credentials the push skips with one log line; a
  * refused push is one warning; nothing here ever throws into a page. A second push the same day replaces the first.
  */
+import { isIP } from "node:net";
 import type { Query } from "@krizaka/visits";
-import { stripTrailingSlashes } from "./trim.ts";
 import { visitQuery } from "./visits.ts";
 
 /** The metrics' `site` label of each `site` of the visits table; a site not listed here is not pushed. */
 const SITE_HOSTS: Readonly<Record<string, string>> = { www: "krizaka.com" };
 
-/** The twenty largest referrer hosts per site and window, the rest summed as `other` (bounded series). */
+/** The twenty largest referrer hosts per site and window, the rest summed as `other` with every IP address (bounded series). */
 const TOP_SOURCES = 20;
 // @fixed: a failed push waits an hour before the next request may retry it (one warning an hour at most)
 const RETRY_AFTER_HOURS = 1;
@@ -22,6 +22,7 @@ const WINDOWS = ["1d", "7d", "30d"] as const;
 type Window = (typeof WINDOWS)[number];
 
 export interface PushCredentials {
+  /** The full Influx write URL, as krizaka-infra hands it out: used as given. */
   url: string;
   user: string;
   token: string;
@@ -61,14 +62,21 @@ const tag = (value: string): string => value.replace(/[ ,=\\]/g, (c) => `\\${c}`
 
 const FIELD_OF: Readonly<Record<Window, "d1" | "d7" | "d30">> = { "1d": "d1", "7d": "d7", "30d": "d30" };
 
-/** The sources of one site over one window: top twenty, the rest as `other`, `direct` at zero when nothing came. */
+/** A referrer that is an address (IPv4, or IPv6 in brackets) and not a domain: it never leaves as a label. */
+const isAddress = (host: string): boolean => isIP(host.replace(/^\[|\]$/g, "")) !== 0;
+
+/** The sources of one site over one window: top twenty, the rest and the IP addresses as `other`, `direct` at zero when nothing came. */
 function sourcesOf(rows: readonly SourceRow[], window: Window): { source: string; n: number }[] {
   const sources = rows
     .map((r) => ({ source: r.referrer_domain === "" ? "direct" : r.referrer_domain, n: Number(r[FIELD_OF[window]]) }))
     .filter((s) => s.n > 0)
     .sort((a, b) => b.n - a.n || a.source.localeCompare(b.source));
-  const shown = sources.slice(0, TOP_SOURCES);
-  const rest = sources.slice(TOP_SOURCES).reduce((sum, s) => sum + s.n, 0);
+  const named = sources.filter((s) => !isAddress(s.source));
+  const shown = named.slice(0, TOP_SOURCES);
+  const rest = [...named.slice(TOP_SOURCES), ...sources.filter((s) => isAddress(s.source))].reduce(
+    (sum, s) => sum + s.n,
+    0,
+  );
   if (rest > 0) {
     shown.push({ source: "other", n: rest });
   }
@@ -93,10 +101,10 @@ const line = (host: string, source: string, window: Window, n: number): string =
 /** One statement: the visits of each (site, referrer domain) over the three windows ending with the last finished day. */
 const AGGREGATE_SQL = `SELECT site, referrer_domain,
   COALESCE(SUM(count) FILTER (WHERE day = $1::date), 0) AS d1,
-  COALESCE(SUM(count) FILTER (WHERE day > $2::date), 0) AS d7,
+  COALESCE(SUM(count) FILTER (WHERE day >= $2::date), 0) AS d7,
   COALESCE(SUM(count), 0) AS d30
 FROM visits.visit_counts
-WHERE day > $3::date AND day <= $1::date
+WHERE day >= $3::date AND day <= $1::date
 GROUP BY site, referrer_domain`;
 
 /** Reads the aggregates and pushes them. Never throws; returns whether Grafana accepted the push. */
@@ -113,7 +121,7 @@ export async function pushVisitMetrics(args: {
     const rows = await query<SourceRow>(AGGREGATE_SQL, [w.last, w.from7, w.from30]);
     const body = `${influxLines(rows).join("\n")}\n`;
     const auth = Buffer.from(`${creds.user}:${creds.token}`).toString("base64");
-    const res = await args.fetch(`${stripTrailingSlashes(creds.url)}/api/v1/push/influx/write`, {
+    const res = await args.fetch(creds.url, {
       method: "POST",
       headers: { Authorization: `Basic ${auth}`, "Content-Type": "text/plain" },
       body,
@@ -131,13 +139,13 @@ export async function pushVisitMetrics(args: {
 
 let pushedDay: string | null = null;
 let retryAt: Date | null = null;
-let skipLogged = false;
+const skipsLogged = new Set<string>();
 
 /** For the tests: forget what this process already pushed. */
 export function resetVisitMetricsState(): void {
   pushedDay = null;
   retryAt = null;
-  skipLogged = false;
+  skipsLogged.clear();
 }
 
 function envCredentials(): PushCredentials | null {
@@ -152,10 +160,10 @@ const consoleLog: VisitMetricsLog = {
   warn: (m) => process.stderr.write(`${m}\n`),
 };
 
-function logSkipOnce(log: VisitMetricsLog): void {
-  if (!skipLogged) {
-    skipLogged = true;
-    log.info("visit metrics: push skipped: no Grafana credentials");
+function logSkipOnce(log: VisitMetricsLog, missing: string): void {
+  if (!skipsLogged.has(missing)) {
+    skipsLogged.add(missing);
+    log.info(`visit metrics: push skipped: no ${missing}`);
   }
 }
 
@@ -167,12 +175,16 @@ export async function pushVisitMetricsIfDue(now: Date, deps: Partial<VisitMetric
   const log = deps.log ?? consoleLog;
   const creds = deps.creds === undefined ? envCredentials() : deps.creds;
   if (!creds) {
-    logSkipOnce(log);
+    logSkipOnce(log, "Grafana credentials");
     return false;
   }
   const query = deps.query === undefined ? visitQuery() : deps.query;
+  if (!query) {
+    logSkipOnce(log, "visits database");
+    return false;
+  }
   const day = iso(now);
-  if (!query || pushedDay === day || (retryAt !== null && now < retryAt)) {
+  if (pushedDay === day || (retryAt !== null && now < retryAt)) {
     return false;
   }
   // Claimed before the await: concurrent requests do not push twice.
