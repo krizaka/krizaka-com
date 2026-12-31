@@ -19,6 +19,9 @@ const shareOf = (locale: Locale, page: LegalKind) => {
   return { title, description };
 };
 
+/** « * … » is a note: small print, right under the paragraph that carries the asterisk. */
+const isNote = (paragraph: string) => paragraph.startsWith("* ");
+
 /** The metadata of a legal page, from site.legal.<page>. */
 export async function legalMetadata({ params }: LegalPageProps, page: LegalKind): Promise<Metadata> {
   const { locale } = await params;
@@ -40,7 +43,11 @@ export default function LegalPage({ locale, page }: Readonly<{ locale: string; p
         id: "id" in section && typeof section.id === "string" ? section.id : `section-${i + 1}`,
         title: section.title,
         children: [
-          ...section.paragraphs.map((p) => <p key={p}>{format(p, COMPANY)}</p>),
+          ...section.paragraphs.map((p) => (
+            <p key={p} className={isNote(p) ? "-mt-2! text-body-sm text-fg-secondary" : undefined}>
+              {format(p, COMPANY)}
+            </p>
+          )),
           // The privacy officer's address is revealed by a click, never written in the HTML (lib/privacy-officer.ts).
           ...(page === "privacy" && "id" in section && section.id === "privacy-officer"
             ? [<PrivacyOfficer key="officer" />]

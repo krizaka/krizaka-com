@@ -66,10 +66,24 @@ test("question 5: the legal duty is stated, and the register is said to be in pr
   assert.doesNotMatch(text("fr", "incidents"), /nous tenons un registre|de garde|dans les \d+ (?:heures|jours)/i);
 });
 
-test("s. 17: where the information goes outside Québec, and the assessment said to be in preparation, never done", () => {
+test("s. 17: where the information goes outside Québec, and the assessment said to be unfinished, never done", () => {
   const expected = {
-    en: [/section 17/, /Toronto/, /Ontario/, /United States/, /Cloudflare/, /assessment is being prepared/],
-    fr: [/article 17/, /Toronto/, /Ontario/, /États-Unis/, /Cloudflare/, /évaluation est en préparation/],
+    en: [
+      /section 17/,
+      /Toronto/,
+      /Ontario/,
+      /United States/,
+      /Cloudflare/,
+      /assessment the law requires is not finished/,
+    ],
+    fr: [
+      /article 17/,
+      /Toronto/,
+      /Ontario/,
+      /États-Unis/,
+      /Cloudflare/,
+      /évaluation demandée par la loi n'est pas terminée/,
+    ],
   };
   for (const [l, patterns] of Object.entries(expected))
     for (const p of patterns) assert.match(text(l, "outside-quebec"), p, l);
@@ -77,46 +91,65 @@ test("s. 17: where the information goes outside Québec, and the assessment said
   assert.doesNotMatch(text("fr", "outside-quebec"), /évaluation (?:est|a été) (?:faite|terminée|réalisée)/i);
 });
 
-test("the audience paragraph says what the cookieless count keeps and what it never keeps (krizaka-internal#4122)", () => {
-  for (const [l, kept, never] of [
-    [
-      "en",
-      /one to a counter kept per page, per day and per referring website domain/,
-      /does not store a cookie, an identifier, your IP address, your browser's description/,
-    ],
-    [
-      "fr",
-      /ajoute un à un compteur tenu par page, par jour et par domaine/,
-      /ne conserve ni témoin, ni identifiant, ni votre adresse IP, ni la description de votre navigateur/,
-    ],
-  ]) {
-    assert.match(text(l, "technical"), kept, l);
-    assert.match(text(l, "technical"), never, l);
+test("the page says that no visit is counted, as production runs today (krizaka-internal#8625)", () => {
+  const expected = {
+    en: "This website does not count its visits today, and nothing else measures them: no analytics tool, no advertising, no tracking pixel and no social-network widget. The blog (blog.krizaka.com) does not count its visits either.",
+    fr: "Ce site ne compte pas ses visites aujourd'hui, et rien d'autre ne les mesure : ni outil d'analyse, ni publicité, ni pixel de suivi, ni gadget de réseau social. Le blogue (blog.krizaka.com) ne compte pas les siennes non plus.",
+  };
+  // A visit counter that starts changes this text in the same pull request.
+  const counted =
+    /Grafana|visit count|visit totals|comptage|totaux de visites|counter|compteur|counts live|comptes sont dans/i;
+  for (const l of LOCALES) {
+    assert.ok(section(l, "technical").paragraphs.includes(expected[l]), l);
+    assert.doesNotMatch(JSON.stringify(privacy(l)), counted, l);
   }
-  // The text the founder approved on 2026-12-30: the daily totals go to Grafana Cloud, and the blog counts nothing.
-  for (const [l, sent] of [
-    [
-      "en",
-      "Once a day, the visit totals per referring website (last day, last 7 and 30 days) go to Grafana Cloud, our dashboard service, hosted in Canada. That transfer holds no page read, no IP address and no identifier. Nothing is shared with any other third party. The blog (blog.krizaka.com) does not count its visits.",
+});
+
+/* The contact form loads Cloudflare's script: the exception is a note right under the sentence it corrects (krizaka-internal#8625). */
+test("the sentence on scripts carries its note right under it: the bot check comes from Cloudflare", () => {
+  const expected = {
+    en: [
+      "Fonts and scripts are served by krizaka.com itself.*",
+      "* Except the contact form's bot-check script, which comes from Cloudflare.",
     ],
-    [
-      "fr",
-      "Une fois par jour, les totaux de visites par site d'origine (dernier jour, 7 et 30 derniers jours) partent vers Grafana Cloud, notre service de tableaux de bord, hébergé au Canada. Cet envoi ne contient ni page lue, ni adresse IP, ni identifiant. Rien n'est transmis à un autre tiers. Le blogue (blog.krizaka.com) ne compte pas ses visites.",
+    fr: [
+      "Les polices et scripts sont servis par krizaka.com lui-même.*",
+      "* Sauf le script anti-robot du formulaire de contact, qui vient de Cloudflare.",
     ],
-  ]) {
-    assert.ok(text(l, "technical").includes(sent), l);
+  };
+  for (const [l, [sentence, note]] of Object.entries(expected)) {
+    const { paragraphs } = section(l, "technical");
+    const at = paragraphs.findIndex((p) => p.endsWith(sentence));
+    assert.ok(at >= 0, l);
+    assert.equal(paragraphs[at + 1], note, l);
   }
-  assert.match(
-    text("en", "technical"),
-    /This website counts its visits with its own servers, and nothing else measures them:/,
-  );
-  assert.match(
-    text("fr", "technical"),
-    /Ce site compte ses visites avec ses propres serveurs, et rien d'autre ne les mesure :/,
-  );
-  assert.doesNotMatch(text("en", "technical"), /shared with a third party/);
-  assert.doesNotMatch(text("fr", "technical"), /transmis à un tiers/);
-  assert.doesNotMatch(text("en", "technical"), /measures no audience today/);
+});
+
+/* Cloudflare stands in front of the site and sets __cf_bm on every answer (krizaka-internal#8625). */
+test("the page names the security cookie of Cloudflare, and says that the website's traffic goes through it", () => {
+  const expected = {
+    en: {
+      cookie: /__cf_bm, is set by Cloudflare.*expires after 30 minutes of inactivity/,
+      traffic: /^Cloudflare — carries this website's traffic and protects it against bots/,
+      outside: /This website's traffic and the bot check go through Cloudflare/,
+      denied: /no third-party cookie|both items/,
+    },
+    fr: {
+      cookie: /__cf_bm, est déposé par Cloudflare.*expire après 30 minutes d'inactivité/,
+      traffic: /^Cloudflare — achemine le trafic de ce site et le protège contre les robots/,
+      outside: /Le trafic de ce site et la vérification anti-robot passent par Cloudflare/,
+      denied: /aucun témoin tiers|un seul témoin|ces deux éléments/i,
+    },
+  };
+  for (const [l, { cookie, traffic, outside, denied }] of Object.entries(expected)) {
+    assert.match(text(l, "cookies"), cookie, l);
+    assert.ok(
+      section(l, "processors").paragraphs.some((p) => traffic.test(p)),
+      l,
+    );
+    assert.match(text(l, "outside-quebec"), outside, l);
+    assert.doesNotMatch(JSON.stringify(privacy(l)), denied, l);
+  }
 });
 
 test("the privacy page's date follows this change, and the page reads it before the shared date", () => {
@@ -130,13 +163,52 @@ test("the privacy page claims no conformity or certification", () => {
   for (const l of LOCALES) assert.doesNotMatch(JSON.stringify(privacy(l)), /conforme|compliant|compliance|certifi/i, l);
 });
 
-test("the list of providers names Grafana Cloud, which receives the visit totals (krizaka-internal#4794)", () => {
-  assert.match(
-    text("en", "processors"),
-    /Grafana Cloud — receives this website's visit totals once a day \(Canada\)\./,
-  );
-  assert.match(
-    text("fr", "processors"),
-    /Grafana Cloud — reçoit une fois par jour les totaux de visites de ce site \(Canada\)\./,
-  );
+/* The blog has a newsletter: the page once said « there is no mailing list » (krizaka-internal#8625). */
+test("the newsletter section says what is kept, where, who sends and how to leave, and no line denies the list", () => {
+  const expected = {
+    en: [
+      /only when you open the confirmation link/,
+      /your address, the language you chose, and the date and source of your consent/,
+      /kept in our own database, hosted by DigitalOcean in Toronto/,
+      /sent by Mailgun \(Sinch\), whose servers are in the United States/,
+      /Unsubscribing deletes your address from the list/,
+    ],
+    fr: [
+      /seulement quand vous ouvrez le lien de confirmation/,
+      /votre adresse, la langue choisie, et la date et la source de votre consentement/,
+      /gardée dans notre base de données, chez DigitalOcean, à Toronto/,
+      /envoyés par Mailgun \(Sinch\), dont les serveurs sont aux États-Unis/,
+      /Se désinscrire supprime votre adresse de la liste/,
+    ],
+  };
+  for (const [l, patterns] of Object.entries(expected)) {
+    assert.ok(section(l, "newsletter"), `${l}: #newsletter`);
+    for (const p of patterns) assert.match(text(l, "newsletter"), p, l);
+    assert.doesNotMatch(JSON.stringify(privacy(l)), /there is no mailing list|il n'y a aucune liste d'envoi/, l);
+  }
+});
+
+test("the form, the summary, the providers and « Outside Québec » name the newsletter where it is concerned", () => {
+  const expected = {
+    en: {
+      form: /^On krizaka\.com, the only way/,
+      newsletter: /the blog's newsletter/i,
+      assessment: /not finished, neither for this website nor for the newsletter/,
+    },
+    fr: {
+      form: /^Sur krizaka\.com, le formulaire de contact est la seule façon/,
+      newsletter: /l'infolettre du blogue/i,
+      assessment: /n'est pas terminée, ni pour ce site ni pour l'infolettre/,
+    },
+  };
+  for (const [l, { form, newsletter, assessment }] of Object.entries(expected)) {
+    assert.match(text(l, "collected"), form, l);
+    assert.match(privacy(l).metaDescription, newsletter, l);
+    for (const name of ["DigitalOcean", "Mailgun", "Cloudflare"]) {
+      const line = section(l, "processors").paragraphs.find((p) => p.startsWith(`${name} —`));
+      assert.match(line, newsletter, `${l}: ${name}`);
+    }
+    assert.match(text(l, "outside-quebec"), newsletter, l);
+    assert.match(text(l, "outside-quebec"), assessment, l);
+  }
 });

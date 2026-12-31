@@ -43,13 +43,16 @@ test("the terms and the privacy policy share one reading layout", async () => {
       // Every paragraph is there, whole.
       for (const paragraph of sections.flatMap((section) => section.paragraphs))
         assert.ok(
-          html.includes(`<p>${escaped(format(paragraph, COMPANY))}</p>`),
+          html.includes(`${openingOf(paragraph)}${escaped(format(paragraph, COMPANY))}</p>`),
           `${where}: « ${paragraph.slice(0, 40)} »`,
         );
     }
   assert.match(read("app/components/LegalPage.tsx"), /<ReadingPage\b/);
 });
 
+/** A note, « * … », is set in small print under the paragraph it belongs to. */
+const openingOf = (paragraph) =>
+  paragraph.startsWith("* ") ? '<p class="-mt-2! text-body-sm text-fg-secondary">' : "<p>";
 const escaped = (text) =>
   text
     .replaceAll("&", "&amp;")
@@ -60,15 +63,15 @@ const escaped = (text) =>
 
 /* The digests of the title, the date and the sections, taken on `main` (baf5c09) before the new layout. Laying a legal text out
    again changes none of its words: only a ticket that changes the words may change a line here, and it says so.
-   privacy: krizaka-internal#4794, the daily visit totals sent to Grafana Cloud (text approved by the founder, 2026-12-30). */
+   privacy: krizaka-internal#8625, the newsletter of the blog, no visit counted, and the security cookie of Cloudflare. */
 const DIGESTS = {
   fr: {
     terms: "f0361acaaefee841f34547eec7135f6b29721d0713ed61f997f3c9970833a249",
-    privacy: "ec6c42b543b219c59ea2183e5fef86da7dfd39dc81e251f858ed4708b737593f",
+    privacy: "0583ebb9a8d511e83e079ab5d38febebef728cc223578387438b94bb774611bb",
   },
   en: {
     terms: "816041e3f97a7f8e8f26556e250a94d9b232df7bb7063946abfde4ec54e82470",
-    privacy: "1ce360e8f79db01e0805699f120ab1580ef4fa89c44f974c86cb780679c2a087",
+    privacy: "743e57ae3a1d0669c9e724a5934f1094653c8552b1c5b4d849d9a759dfd5eba3",
   },
 };
 
