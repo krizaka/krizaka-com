@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.49.2](https://github.com/krizaka/krizaka-com/compare/v0.49.1...v0.49.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **legal:** the privacy page tells the truth about the blog's newsletter ([#910](https://github.com/krizaka/krizaka-com/issues/910)) ([27c4005](https://github.com/krizaka/krizaka-com/commit/27c4005e909259688791409cbbe40927798c71ab))
+* **measure:** the daily visit push reaches Grafana ([#908](https://github.com/krizaka/krizaka-com/issues/908)) ([c1da540](https://github.com/krizaka/krizaka-com/commit/c1da54022dd989390315f7ba25c566e92a731ffe))
+* **scripts:** services:sign and showcase-add find the vault tool through kz-config, never an old HQ path ([#905](https://github.com/krizaka/krizaka-com/issues/905)) ([b6bfae5](https://github.com/krizaka/krizaka-com/commit/b6bfae5c6137cabf21d71812b0f3cb6d1ae0bf28))
+
 ## [0.49.1](https://github.com/krizaka/krizaka-com/compare/v0.49.0...v0.49.1) (2026-12-27)
 
 
