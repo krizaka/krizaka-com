@@ -276,7 +276,7 @@
               "Comme tout hébergeur, la plateforme qui sert ce site conserve des journaux techniques — adresse IP, heure, page demandée, navigateur — pour la sécurité et la prévention des abus, selon sa propre politique.",
               "Les images, vidéos et enregistrements sont servis par un réseau de diffusion (Bunny). Votre navigateur le contacte directement quand une page les charge ; il voit donc votre adresse IP et la requête, comme tout serveur. Les polices et scripts sont servis par krizaka.com lui-même.*",
               "* Sauf le script anti-robot du formulaire de contact, qui vient de Cloudflare.",
-              "Ce site ne compte pas ses visites aujourd'hui, et rien d'autre ne les mesure : ni outil d'analyse, ni publicité, ni pixel de suivi, ni gadget de réseau social. Le blogue (blog.krizaka.com) ne compte pas les siennes non plus."
+              "Ce site ne compte pas ses visites aujourd'hui, et rien d'autre ne les mesure : ni outil d'analyse, ni publicité, ni pixel de suivi, ni gadget de réseau social. Le blogue et les sites de nos outils comptent leurs visites : voyez « Les visites du blogue et des sites de nos outils »."
             ]
           },
           {
@@ -315,6 +315,21 @@
             "paragraphs": [
               "Les briques (Krizaka UI, Krizaka Java, Krizaka TypeScript) sont ouvertes : elles tournent sur votre infrastructure et traitent les données sous votre contrôle. Elles ne nous envoient aucune télémétrie. Sovkora, Verikora et Folioviv sont en développement, leur inscription est fermée et ils ne collectent rien par ce site ; Kridoc est en conception.",
               "Si vous y branchez des services externes (fournisseurs d'IA, passerelles de paiement, CDN vidéo), les données que vous envoyez vont directement à ces fournisseurs, selon leurs propres politiques."
+            ]
+          },
+          {
+            "id": "kridoc-visits",
+            "title": "Les visites de www.kridoc.com",
+            "paragraphs": [
+              "Nous comptons les arrivées sur www.kridoc.com pour savoir combien de personnes viennent, de quel réseau (LinkedIn, par exemple), de quel pays et sur quel type d’appareil. À votre arrivée, votre navigateur nous envoie le nom du site précédent, l’étiquette du lien suivi, et si c’est votre première visite du jour ou du mois. Pour le savoir, il garde la date de votre dernière visite, qui ne nous est pas envoyée. Nous ne gardons que des totaux par jour, séparés les uns des autres : aucun identifiant, aucune adresse IP et aucune page lue. Cloudflare fait fonctionner ce compteur : comme toute requête, le signal lui parvient avec votre adresse IP, utilisée un instant pour trouver le pays et bloquer les abus, jamais enregistrée par nous, et il peut être traité hors du Québec. Les totaux sont ensuite envoyés à Grafana Cloud, au Canada. Pour ne pas être compté, ouvrez www.kridoc.com/fr?visits=off : votre navigateur retient ce choix.",
+              "Un témoin de sécurité (cookie), __cf_bm, est déposé sur www.kridoc.com par Cloudflare, par qui passe le trafic de ce site, pour le protéger contre les robots ; il expire après 30 minutes d’inactivité. Il ne sert ni à compter les visites, ni à la publicité."
+            ]
+          },
+          {
+            "id": "tools-visits",
+            "title": "Les visites du blogue et des sites de nos outils",
+            "paragraphs": [
+              "Nous comptons les arrivées sur blog.krizaka.com, agents.krizaka.com, ui.krizaka.com, java.krizaka.com, ts.krizaka.com et rust.krizaka.com pour savoir combien de personnes viennent, de quel réseau (LinkedIn, par exemple), de quel pays et sur quel type d’appareil. À votre arrivée, votre navigateur nous envoie le nom du site précédent, l’étiquette du lien suivi, et si c’est votre première visite du jour ou du mois. Pour le savoir, il garde la date de votre dernière visite, qui ne nous est pas envoyée. Nous ne gardons que des totaux par jour, séparés les uns des autres : aucun identifiant, aucune adresse IP et aucune page lue. Cloudflare fait fonctionner ce compteur : comme toute requête, le signal lui parvient avec votre adresse IP, utilisée un instant pour trouver le pays et bloquer les abus, jamais enregistrée par nous, et il peut être traité hors du Québec. Les totaux sont ensuite envoyés à Grafana Cloud, au Canada. Pour ne pas être compté sur l’un de ces sites, ajoutez ?visits=off à la fin de son adresse, par exemple blog.krizaka.com/fr/?visits=off : votre navigateur retient ce choix pour ce site."
             ]
           },
           {

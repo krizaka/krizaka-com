@@ -276,7 +276,7 @@
               "Like any web host, the platform that serves this website keeps technical logs — IP address, time, page requested, browser — for security and abuse prevention, under its own policy.",
               "Images, videos and recordings are served from a content delivery network (Bunny). Your browser contacts it directly when a page loads them, so it sees your IP address and the request, as any server does. Fonts and scripts are served by krizaka.com itself.*",
               "* Except the contact form's bot-check script, which comes from Cloudflare.",
-              "This website does not count its visits today, and nothing else measures them: no analytics tool, no advertising, no tracking pixel and no social-network widget. The blog (blog.krizaka.com) does not count its visits either."
+              "This website does not count its visits today, and nothing else measures them: no analytics tool, no advertising, no tracking pixel and no social-network widget. The blog and the sites of our tools count their visits: see “Visits to the blog and the sites of our tools”."
             ]
           },
           {
@@ -315,6 +315,21 @@
             "paragraphs": [
               "The building blocks (Krizaka UI, Krizaka Java, Krizaka TypeScript) are open source: they run on your infrastructure and process data under your control. They send us no telemetry. Sovkora, Verikora and Folioviv are in development, their sign-up is closed and they collect nothing through this site; Kridoc is in design.",
               "If you connect external services to them (AI providers, payment gateways, video CDN), the data you send goes directly to those providers under their own policies."
+            ]
+          },
+          {
+            "id": "kridoc-visits",
+            "title": "Visits to www.kridoc.com",
+            "paragraphs": [
+              "We count the arrivals on www.kridoc.com to know how many people come, from which network (LinkedIn, for example), from which country and on which type of device. When you arrive, your browser sends us the name of the previous site, the label of the link you followed, and whether this is your first visit of the day or of the month. To know that, it keeps the date of your last visit, which is not sent to us. We keep only totals per day, separate from one another: no identifier, no IP address and no page you read. Cloudflare runs this counter: like any request, the signal reaches it with your IP address, used for a moment to find the country and block abuse, never saved by us, and it may be processed outside Québec. The totals are then sent to Grafana Cloud, in Canada. To not be counted, open www.kridoc.com/en?visits=off: your browser remembers that choice.",
+              "One security cookie, __cf_bm, is set on www.kridoc.com by Cloudflare, which carries this website’s traffic, to protect it against bots; it expires after 30 minutes of inactivity. It serves neither to count visits nor for advertising."
+            ]
+          },
+          {
+            "id": "tools-visits",
+            "title": "Visits to the blog and the sites of our tools",
+            "paragraphs": [
+              "We count the arrivals on blog.krizaka.com, agents.krizaka.com, ui.krizaka.com, java.krizaka.com, ts.krizaka.com and rust.krizaka.com to know how many people come, from which network (LinkedIn, for example), from which country and on which type of device. When you arrive, your browser sends us the name of the previous site, the label of the link you followed, and whether this is your first visit of the day or of the month. To know that, it keeps the date of your last visit, which is not sent to us. We keep only totals per day, separate from one another: no identifier, no IP address and no page you read. Cloudflare runs this counter: like any request, the signal reaches it with your IP address, used for a moment to find the country and block abuse, never saved by us, and it may be processed outside Québec. The totals are then sent to Grafana Cloud, in Canada. To not be counted on one of these sites, add ?visits=off to the end of its address, for example blog.krizaka.com/en/?visits=off: your browser remembers that choice for that site."
             ]
           },
           {
