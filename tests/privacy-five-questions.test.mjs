@@ -125,6 +125,18 @@ test("the sentence on scripts carries its note right under it: the bot check com
   }
 });
 
+/* The footers of these sites lead to this page, and Cloudflare sets its security cookie on the three of them (krizaka-internal#8825). */
+test("the section on cookies names the security cookie of the blog, ui and java sites, and its 30 minutes", () => {
+  const expected = {
+    en: /__cf_bm, is set on blog\.krizaka\.com, ui\.krizaka\.com and java\.krizaka\.com by Cloudflare.*expires after 30 minutes of inactivity.*neither to count visits nor for advertising/,
+    fr: /__cf_bm, est déposé sur blog\.krizaka\.com, ui\.krizaka\.com et java\.krizaka\.com par Cloudflare.*expire après 30 minutes d'inactivité.*ni à compter les visites, ni à la publicité/,
+  };
+  for (const l of LOCALES) {
+    const cookies = privacy(l).sections.find(({ id }) => id === "cookies");
+    assert.ok(cookies.paragraphs.some((paragraph) => expected[l].test(paragraph)), l);
+  }
+});
+
 /* Cloudflare stands in front of the site and sets __cf_bm on every answer (krizaka-internal#8625). */
 test("the page names the security cookie of Cloudflare, and says that the website's traffic goes through it", () => {
   const expected = {
@@ -153,8 +165,8 @@ test("the page names the security cookie of Cloudflare, and says that the websit
 });
 
 test("the privacy page's date follows this change, and the page reads it before the shared date", () => {
-  assert.match(privacy("en").updated, /December 30, 2026/);
-  assert.match(privacy("fr").updated, /30 décembre 2026/);
+  assert.match(privacy("en").updated, /January 1, 2027/);
+  assert.match(privacy("fr").updated, /1er janvier 2027/);
   const page = readFileSync(new URL("../app/components/LegalPage.tsx", import.meta.url), "utf8");
   assert.match(page, /"updated" in doc/, "LegalPage reads site.legal.<page>.updated first");
 });

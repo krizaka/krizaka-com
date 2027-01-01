@@ -232,7 +232,7 @@
         "metaTitle": "Politique de confidentialité de krizaka.com",
         "metaDescription": "Ce que collectent krizaka.com (le formulaire de contact) et l'infolettre du blogue, pourquoi, où cela va, qui le traite, et vos droits selon la Loi 25 du Québec, la LPRPDE et le RGPD.",
         "title": "Politique de confidentialité",
-        "updated": "Dernière mise à jour : 30 décembre 2026",
+        "updated": "Dernière mise à jour : 1er janvier 2027",
         "sections": [
           {
             "id": "responsible",
@@ -284,6 +284,7 @@
             "title": "Témoins et stockage local",
             "paragraphs": [
               "Un témoin fonctionnel, NEXT_LOCALE, retient la langue que vous avez choisie (un an). Un témoin de sécurité, __cf_bm, est déposé par Cloudflare, par qui passe le trafic de ce site, pour le protéger contre les robots ; il expire après 30 minutes d'inactivité. Votre préférence de thème (sombre ou clair) est gardée dans le stockage local de votre navigateur, sous le nom kz-theme.",
+              "Un témoin de sécurité (cookie), __cf_bm, est déposé sur blog.krizaka.com, ui.krizaka.com et java.krizaka.com par Cloudflare, par qui passe le trafic de ces sites, pour les protéger contre les robots ; il expire après 30 minutes d'inactivité. Il ne sert ni à compter les visites, ni à la publicité.",
               "Aucun témoin de mesure, aucun témoin publicitaire. La langue et le thème retiennent seulement un choix que vous avez fait, et le témoin de sécurité sert seulement à protéger le site : aucune bannière de consentement n'est affichée."
             ]
           },
