@@ -17,7 +17,7 @@ export default function SiteFooter() {
   const { t, locale } = useI18n();
   const pathname = usePathname() ?? `/${locale}`;
   const f = t.site.footer;
-  const { legalName, neq, city } = org.company;
+  const { legalName, city } = org.company;
 
   return (
     <LibraryFooter
@@ -30,7 +30,6 @@ export default function SiteFooter() {
         columns: [],
         legal: {
           legalName,
-          neq,
           city,
           showVersion: false,
           links: org.footer.legal.map(({ id, label }) => ({ label: label[locale], href: localized(`/${id}`, locale) })),
