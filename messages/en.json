@@ -280,6 +280,13 @@
             ]
           },
           {
+            "id": "agents-visits",
+            "title": "Visits to agents.krizaka.com",
+            "paragraphs": [
+              "We count the arrivals on agents.krizaka.com to know how many people come, from which network (LinkedIn, for example), from which country and on which type of device. When you arrive, your browser sends us the name of the previous site, the label of the link you followed, and whether this is your first visit of the day or of the month. To know that, it keeps the date of your last visit, which is not sent to us. We keep only totals per day, separate from one another: no identifier, no IP address and no page you read. Cloudflare runs this counter: like any request, the signal reaches it with your IP address, used for a moment to find the country and block abuse, never saved by us, and it may be processed outside Québec. The totals are then sent to Grafana Cloud, in Canada. To not be counted, open agents.krizaka.com/?visits=off: your browser remembers that choice."
+            ]
+          },
+          {
             "id": "cookies",
             "title": "Cookies and local storage",
             "paragraphs": [
@@ -325,7 +332,8 @@
               "DigitalOcean — hosts this website, the list of the blog's newsletter and the development environment (Toronto, Canada).",
               "Bunny.net — serves media (images, videos, recordings) of this website, and videos of the development environment.",
               "Mailgun — delivers the contact-form e-mails, those of the blog's newsletter and those of the development environment.",
-              "Cloudflare — carries this website's traffic and protects it against bots; checks, with Turnstile, that a person sends the contact form and the blog's newsletter form.",
+              "Cloudflare — carries this website's traffic and protects it against bots; checks, with Turnstile, that a person sends the contact form and the blog's newsletter form; runs the visit counter of agents.krizaka.com.",
+              "Grafana Cloud — receives the visit totals of agents.krizaka.com (Canada), with no information about a person.",
               "GitHub and npm — host our code and packages. They are not involved when you read this site; they receive the data you give them if you follow a link and use them, under their own policies.",
               "Where this data is, and the assessment the law requires before it leaves Québec, are in the next section. The list is complete as of the date above."
             ]

@@ -91,7 +91,7 @@ test("s. 17: where the information goes outside Québec, and the assessment said
   assert.doesNotMatch(text("fr", "outside-quebec"), /évaluation (?:est|a été) (?:faite|terminée|réalisée)/i);
 });
 
-test("the page says that no visit is counted, as production runs today (krizaka-internal#8625)", () => {
+test("the page says that krizaka.com and the blog count no visit, and that agents.krizaka.com alone does", () => {
   const expected = {
     en: "This website does not count its visits today, and nothing else measures them: no analytics tool, no advertising, no tracking pixel and no social-network widget. The blog (blog.krizaka.com) does not count its visits either.",
     fr: "Ce site ne compte pas ses visites aujourd'hui, et rien d'autre ne les mesure : ni outil d'analyse, ni publicité, ni pixel de suivi, ni gadget de réseau social. Le blogue (blog.krizaka.com) ne compte pas les siennes non plus.",
@@ -101,7 +101,40 @@ test("the page says that no visit is counted, as production runs today (krizaka-
     /Grafana|visit count|visit totals|comptage|totaux de visites|counter|compteur|counts live|comptes sont dans/i;
   for (const l of LOCALES) {
     assert.ok(section(l, "technical").paragraphs.includes(expected[l]), l);
-    assert.doesNotMatch(JSON.stringify(privacy(l)), counted, l);
+    // Only the section of agents.krizaka.com, and the lines of the two providers that run its counter, may speak of a count.
+    for (const { id, paragraphs } of privacy(l).sections)
+      for (const p of paragraphs)
+        if (counted.test(p)) {
+          assert.ok(["agents-visits", "processors"].includes(id), `${l}: ${id}`);
+          const sites = p.match(/\b(?:www\.)?[a-z]+\.(?:krizaka\.)?com\b/g);
+          assert.deepEqual([...new Set(sites)], ["agents.krizaka.com"], `${l}: ${id}`);
+        }
+  }
+});
+
+/* The footer of agents.krizaka.com leads here, so the section comes online before its visit counter does (krizaka-internal#8724). */
+test("the page says how the visits of agents.krizaka.com are counted, what the browser keeps and how to refuse", () => {
+  const expected = {
+    en: /country.*device.*date of your last visit.*Cloudflare.*Grafana Cloud, in Canada.*agents\.krizaka\.com\/\?visits=off/,
+    fr: /pays.*appareil.*date de votre dernière visite.*Cloudflare.*Grafana Cloud, au Canada.*agents\.krizaka\.com\/fr\/\?visits=off/,
+  };
+  const providers = {
+    en: [
+      /^Cloudflare — .*runs the visit counter of agents\.krizaka\.com\.$/,
+      /^Grafana Cloud — .*no information about a person\.$/,
+    ],
+    fr: [
+      /^Cloudflare — .*fait fonctionner le compteur de visites de agents\.krizaka\.com\.$/,
+      /^Grafana Cloud — .*sans aucun renseignement sur une personne\.$/,
+    ],
+  };
+  for (const l of LOCALES) {
+    assert.match(text(l, "agents-visits"), expected[l], l);
+    for (const line of providers[l])
+      assert.ok(
+        section(l, "processors").paragraphs.some((p) => line.test(p)),
+        `${l}: ${line}`,
+      );
   }
 });
 

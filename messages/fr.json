@@ -280,6 +280,13 @@
             ]
           },
           {
+            "id": "agents-visits",
+            "title": "Les visites sur agents.krizaka.com",
+            "paragraphs": [
+              "Nous comptons les arrivées sur agents.krizaka.com pour savoir combien de personnes viennent, de quel réseau (LinkedIn, par exemple), de quel pays et sur quel type d’appareil. À votre arrivée, votre navigateur nous envoie le nom du site précédent, l’étiquette du lien suivi, et si c’est votre première visite du jour ou du mois. Pour le savoir, il garde la date de votre dernière visite, qui ne nous est pas envoyée. Nous ne gardons que des totaux par jour, séparés les uns des autres : aucun identifiant, aucune adresse IP et aucune page lue. Cloudflare fait fonctionner ce compteur : comme toute requête, le signal lui parvient avec votre adresse IP, utilisée un instant pour trouver le pays et bloquer les abus, jamais enregistrée par nous, et il peut être traité hors du Québec. Les totaux sont ensuite envoyés à Grafana Cloud, au Canada. Pour ne pas être compté, ouvrez agents.krizaka.com/fr/?visits=off : votre navigateur retient ce choix."
+            ]
+          },
+          {
             "id": "cookies",
             "title": "Témoins et stockage local",
             "paragraphs": [
@@ -325,7 +332,8 @@
               "DigitalOcean — héberge ce site, la liste de l'infolettre du blogue et l'environnement de développement (Toronto, Canada).",
               "Bunny.net — sert les médias (images, vidéos, enregistrements) de ce site, et les vidéos de l'environnement de développement.",
               "Mailgun — achemine les courriels du formulaire de contact, ceux de l'infolettre du blogue et ceux de l'environnement de développement.",
-              "Cloudflare — achemine le trafic de ce site et le protège contre les robots ; vérifie, avec Turnstile, que le formulaire de contact et celui de l'infolettre du blogue sont envoyés par une personne.",
+              "Cloudflare — achemine le trafic de ce site et le protège contre les robots ; vérifie, avec Turnstile, que le formulaire de contact et celui de l'infolettre du blogue sont envoyés par une personne ; fait fonctionner le compteur de visites de agents.krizaka.com.",
+              "Grafana Cloud — reçoit les totaux de visites de agents.krizaka.com (Canada), sans aucun renseignement sur une personne.",
               "GitHub et npm — hébergent notre code et nos paquets. Ils n'interviennent pas quand vous lisez ce site ; ils reçoivent ce que vous leur donnez si vous suivez un lien et les utilisez, selon leurs propres politiques.",
               "Où ces données se trouvent, et l'évaluation que la loi demande avant qu'elles quittent le Québec, sont dans la section suivante. La liste est complète à la date ci-dessus."
             ]
