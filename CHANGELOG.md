@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.50.0](https://github.com/krizaka/krizaka-com/compare/v0.49.4...v0.50.0) (2027-01-01)
+
+
+### Features
+
+* **legal:** the privacy page says how the visits of agents.krizaka.com are counted ([ea5bb09](https://github.com/krizaka/krizaka-com/commit/ea5bb099f415ef8698b4bf827deb823c3ed82452))
+
 ## [0.49.4](https://github.com/krizaka/krizaka-com/compare/v0.49.3...v0.49.4) (2027-01-01)
 
 
