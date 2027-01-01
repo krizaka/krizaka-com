@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.49.4](https://github.com/krizaka/krizaka-com/compare/v0.49.3...v0.49.4) (2027-01-01)
+
+
+### Bug Fixes
+
+* **privacy:** the page names the security cookie of the blog, ui and java sites ([#925](https://github.com/krizaka/krizaka-com/issues/925)) ([1b08a46](https://github.com/krizaka/krizaka-com/commit/1b08a46536298ce7e2d60bd5408eae0f7ff72762))
+
 ## [0.49.3](https://github.com/krizaka/krizaka-com/compare/v0.49.2...v0.49.3) (2027-01-01)
 
 
