@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.49.3](https://github.com/krizaka/krizaka-com/compare/v0.49.2...v0.49.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **footer:** the footer names the company without its NEQ ([#920](https://github.com/krizaka/krizaka-com/issues/920)) ([12236e5](https://github.com/krizaka/krizaka-com/commit/12236e54df2683a19db627c82b625d202851590d))
+
 ## [0.49.2](https://github.com/krizaka/krizaka-com/compare/v0.49.1...v0.49.2) (2026-12-31)
 
 
