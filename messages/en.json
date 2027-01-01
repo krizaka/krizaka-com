@@ -232,7 +232,7 @@
         "metaTitle": "Privacy policy of krizaka.com",
         "metaDescription": "What krizaka.com (the contact form) and the blog's newsletter collect, why, where it goes, who processes it, and your rights under Québec's Law 25, PIPEDA and the GDPR.",
         "title": "Privacy Policy",
-        "updated": "Last updated: December 30, 2026",
+        "updated": "Last updated: January 1, 2027",
         "sections": [
           {
             "id": "responsible",
@@ -284,6 +284,7 @@
             "title": "Cookies and local storage",
             "paragraphs": [
               "One functional cookie, NEXT_LOCALE, remembers the language you chose (one year). One security cookie, __cf_bm, is set by Cloudflare, which carries this website's traffic, to protect it against bots; it expires after 30 minutes of inactivity. Your theme preference (dark or light) is kept in your browser's local storage, under the name kz-theme.",
+              "One security cookie, __cf_bm, is set on blog.krizaka.com, ui.krizaka.com and java.krizaka.com by Cloudflare, which carries the traffic of these sites, to protect them against bots; it expires after 30 minutes of inactivity. It serves neither to count visits nor for advertising.",
               "No analytics cookie, no advertising cookie. The language and the theme only remember a choice you made, and the security cookie only protects the website: no consent banner is shown."
             ]
           },
