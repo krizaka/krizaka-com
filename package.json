@@ -25,7 +25,7 @@
     "lint:sg": "krizaka-sg-ratchet",
     "lint:sg:test": "ast-grep test --skip-snapshot-tests",
     "sg:ratchet:update": "krizaka-sg-ratchet --update",
-    "sg:fix": "node scripts/sg-fix.mjs",
+    "sg:fix": "krizaka-sg-fix",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,css}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,mjs,cjs,json,css}\""
   },
