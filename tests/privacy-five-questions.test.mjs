@@ -177,8 +177,8 @@ test("the page names the security cookie of Cloudflare, and says that the websit
 });
 
 test("the privacy page's date follows this change, and the page reads it before the shared date", () => {
-  assert.match(privacy("en").updated, /December 30, 2026/);
-  assert.match(privacy("fr").updated, /30 décembre 2026/);
+  assert.match(privacy("en").updated, /January 1, 2027/);
+  assert.match(privacy("fr").updated, /1er janvier 2027/);
   const page = readFileSync(new URL("../app/components/LegalPage.tsx", import.meta.url), "utf8");
   assert.match(page, /"updated" in doc/, "LegalPage reads site.legal.<page>.updated first");
 });

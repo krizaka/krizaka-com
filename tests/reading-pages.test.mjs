@@ -68,11 +68,11 @@ const escaped = (text) =>
 const DIGESTS = {
   fr: {
     terms: "f0361acaaefee841f34547eec7135f6b29721d0713ed61f997f3c9970833a249",
-    privacy: "2a0c912e52d33485272fabb571b823c475c396ec9113ccb88203c73845ad23ba",
+    privacy: "b8e6e8927f9dabee610b69ac6d686fed119cad3494442f77f54534246ea928d6",
   },
   en: {
     terms: "816041e3f97a7f8e8f26556e250a94d9b232df7bb7063946abfde4ec54e82470",
-    privacy: "04e3f2cec1ee2d1114c3e102cc4a9d51575afd219101b2ee450f598086d15fd3",
+    privacy: "a4264e71b41a279c338826340bc5dcee1423bd4d9d59c0e287822677d9f2bd89",
   },
 };
 
