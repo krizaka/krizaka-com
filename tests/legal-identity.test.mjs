@@ -12,12 +12,13 @@ test("the company is data: its legal name and its NEQ, as the REQ publishes them
   assert.match(site, /neq: "1182652231"/);
 });
 
-test("the footer and both legal pages name the company with its NEQ, in both languages", async () => {
+test("the footer names the company without its NEQ, which both legal pages give, in both languages", async () => {
   const { legalName, neq, city } = org.company;
   assert.match(read("app/components/LegalPage.tsx"), /format\(p, COMPANY\)/);
   for (const l of ["en", "fr"]) {
     const words = textOf(await renderAt("app/components/SiteFooter.tsx", `/${l}`));
-    assert.match(words, new RegExp(`${legalName}.*NEQ.*${neq}.*${city}`, "s"), `${l}: the legal line`);
+    assert.match(words, new RegExp(`${legalName}.*${city}`, "s"), `${l}: the legal line`);
+    assert.ok(!words.includes("NEQ") && !words.includes(neq), `${l}: no number in the footer`);
     assert.equal(words.split(legalName).length, 2, `${l}: the company is named once`);
     const s = JSON.parse(read(`messages/${l}.json`)).site;
     for (const page of ["privacy", "terms"])
