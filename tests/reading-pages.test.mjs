@@ -63,16 +63,17 @@ const escaped = (text) =>
 
 /* The digests of the title, the date and the sections, taken on `main` (baf5c09) before the new layout. Laying a legal text out
    again changes none of its words: only a ticket that changes the words may change a line here, and it says so.
-   privacy: krizaka-internal#8625, the newsletter of the blog, no visit counted, the security cookie of Cloudflare, and
-   the visits of www.kridoc.com, of the blog and of the sites of our tools (approved by the founder, 2026-12-30 and 2026-12-31). */
+   privacy: krizaka-internal#8625, the newsletter of the blog, no visit counted, and the security cookie of Cloudflare;
+   krizaka-internal#8825, the same cookie on the blog, ui and java sites;
+   krizaka-internal#8724, the visits of agents.krizaka.com. */
 const DIGESTS = {
   fr: {
     terms: "f0361acaaefee841f34547eec7135f6b29721d0713ed61f997f3c9970833a249",
-    privacy: "b8e6e8927f9dabee610b69ac6d686fed119cad3494442f77f54534246ea928d6",
+    privacy: "666ab722bb1dbbd393091aa07e8ff43b254379aae35acd53734a977bc924da41",
   },
   en: {
     terms: "816041e3f97a7f8e8f26556e250a94d9b232df7bb7063946abfde4ec54e82470",
-    privacy: "a4264e71b41a279c338826340bc5dcee1423bd4d9d59c0e287822677d9f2bd89",
+    privacy: "2b9af5af103c7203444f45a3ae7f29e57bf17e0abc16552af5a9264b9e7a38c2",
   },
 };
 

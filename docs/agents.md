@@ -461,7 +461,7 @@ with a message and, where safe, a `fix:`; written for Tsx and `.ts` is parsed as
   `sg-ratchet.json` (same idea as `krizaka-ratchet` / `lint-ratchet.json`: the debt only goes down). Fixed some? Lock the gain with
   `npm run sg:ratchet:update` (it never raises a count and records a new rule at its current count). A new rule is
   added with its test in `rule-tests/` and its baseline in the same pull request. The rules of the `core` and `web` sets come from `@krizaka/config` (`sgconfig.yml` `ruleDirs`); only the site's own rules live in `rules/`.
-- **Codemods**: `npm run sg:fix` applies the `fix:` of the rules (`ast-grep scan --update-all`) and adds the date-fns import;
+- **Codemods**: `npm run sg:fix` (`krizaka-sg-fix`, the bin of `@krizaka/config`, no copy here) applies the `fix:` of the rules and adds the import they need;
   behaviour is identical — run `npm run lint && npm test` after, and land the result in a small pull request.
 - A rule is never silenced to get a PR green; fix the code, or (a business parameter that is a technical fact) justify it with `// @fixed:`.
 

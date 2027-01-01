@@ -91,41 +91,50 @@ test("s. 17: where the information goes outside Québec, and the assessment said
   assert.doesNotMatch(text("fr", "outside-quebec"), /évaluation (?:est|a été) (?:faite|terminée|réalisée)/i);
 });
 
-test("the page says that this website counts no visit, and that the blog and the sites of our tools do", () => {
+test("the page says that krizaka.com and the blog count no visit, and that agents.krizaka.com alone does", () => {
   const expected = {
-    en: "This website does not count its visits today, and nothing else measures them: no analytics tool, no advertising, no tracking pixel and no social-network widget. The blog and the sites of our tools count their visits: see “Visits to the blog and the sites of our tools”.",
-    fr: "Ce site ne compte pas ses visites aujourd'hui, et rien d'autre ne les mesure : ni outil d'analyse, ni publicité, ni pixel de suivi, ni gadget de réseau social. Le blogue et les sites de nos outils comptent leurs visites : voyez « Les visites du blogue et des sites de nos outils ».",
+    en: "This website does not count its visits today, and nothing else measures them: no analytics tool, no advertising, no tracking pixel and no social-network widget. The blog (blog.krizaka.com) does not count its visits either.",
+    fr: "Ce site ne compte pas ses visites aujourd'hui, et rien d'autre ne les mesure : ni outil d'analyse, ni publicité, ni pixel de suivi, ni gadget de réseau social. Le blogue (blog.krizaka.com) ne compte pas les siennes non plus.",
   };
   // A visit counter that starts changes this text in the same pull request.
   const counted =
     /Grafana|visit count|visit totals|comptage|totaux de visites|counter|compteur|counts live|comptes sont dans/i;
   for (const l of LOCALES) {
     assert.ok(section(l, "technical").paragraphs.includes(expected[l]), l);
-    // Kridoc's own site, the blog and the sites of our tools count their visits: their two sections are the only ones that may say so.
-    const ours = privacy(l).sections.filter(({ id }) => !["kridoc-visits", "tools-visits"].includes(id));
-    assert.doesNotMatch(JSON.stringify(ours), counted, l);
+    // Only the section of agents.krizaka.com, and the lines of the two providers that run its counter, may speak of a count.
+    for (const { id, paragraphs } of privacy(l).sections)
+      for (const p of paragraphs)
+        if (counted.test(p)) {
+          assert.ok(["agents-visits", "processors"].includes(id), `${l}: ${id}`);
+          const sites = p.match(/\b(?:www\.)?[a-z]+\.(?:krizaka\.)?com\b/g);
+          assert.deepEqual([...new Set(sites)], ["agents.krizaka.com"], `${l}: ${id}`);
+        }
   }
 });
 
-/* The « Confidentialité » link of www.kridoc.com leads here, so the section comes online before its visit counter does. */
-test("the page says how the visits of www.kridoc.com are counted, what the browser keeps and how to refuse", () => {
+/* The footer of agents.krizaka.com leads here, so the section comes online before its visit counter does (krizaka-internal#8724). */
+test("the page says how the visits of agents.krizaka.com are counted, what the browser keeps and how to refuse", () => {
   const expected = {
-    en: /country.*device.*date of your last visit.*Cloudflare.*Grafana Cloud, in Canada.*www\.kridoc\.com\/en\?visits=off.*__cf_bm/,
-    fr: /pays.*appareil.*date de votre dernière visite.*Cloudflare.*Grafana Cloud, au Canada.*www\.kridoc\.com\/fr\?visits=off.*__cf_bm/,
+    en: /country.*device.*date of your last visit.*Cloudflare.*Grafana Cloud, in Canada.*agents\.krizaka\.com\/\?visits=off/,
+    fr: /pays.*appareil.*date de votre dernière visite.*Cloudflare.*Grafana Cloud, au Canada.*agents\.krizaka\.com\/fr\/\?visits=off/,
   };
-  for (const l of LOCALES) assert.match(text(l, "kridoc-visits"), expected[l], l);
-});
-
-/* The footers of these six sites lead here, so the section comes online before their visit counter does. */
-test("the page names the six sites whose visits are counted, what the browser keeps and how to refuse", () => {
-  const expected = {
-    en: /country.*device.*date of your last visit.*Cloudflare.*Grafana Cloud, in Canada.*blog\.krizaka\.com\/en\/\?visits=off/,
-    fr: /pays.*appareil.*date de votre dernière visite.*Cloudflare.*Grafana Cloud, au Canada.*blog\.krizaka\.com\/fr\/\?visits=off/,
+  const providers = {
+    en: [
+      /^Cloudflare — .*runs the visit counter of agents\.krizaka\.com\.$/,
+      /^Grafana Cloud — .*no information about a person\.$/,
+    ],
+    fr: [
+      /^Cloudflare — .*fait fonctionner le compteur de visites de agents\.krizaka\.com\.$/,
+      /^Grafana Cloud — .*sans aucun renseignement sur une personne\.$/,
+    ],
   };
   for (const l of LOCALES) {
-    assert.match(text(l, "tools-visits"), expected[l], l);
-    for (const site of ["blog", "agents", "ui", "java", "ts", "rust"])
-      assert.ok(text(l, "tools-visits").includes(`${site}.krizaka.com`), `${l}: ${site}`);
+    assert.match(text(l, "agents-visits"), expected[l], l);
+    for (const line of providers[l])
+      assert.ok(
+        section(l, "processors").paragraphs.some((p) => line.test(p)),
+        `${l}: ${line}`,
+      );
   }
 });
 
@@ -146,6 +155,21 @@ test("the sentence on scripts carries its note right under it: the bot check com
     const at = paragraphs.findIndex((p) => p.endsWith(sentence));
     assert.ok(at >= 0, l);
     assert.equal(paragraphs[at + 1], note, l);
+  }
+});
+
+/* The footers of these sites lead to this page, and Cloudflare sets its security cookie on the three of them (krizaka-internal#8825). */
+test("the section on cookies names the security cookie of the blog, ui and java sites, and its 30 minutes", () => {
+  const expected = {
+    en: /__cf_bm, is set on blog\.krizaka\.com, ui\.krizaka\.com and java\.krizaka\.com by Cloudflare.*expires after 30 minutes of inactivity.*neither to count visits nor for advertising/,
+    fr: /__cf_bm, est déposé sur blog\.krizaka\.com, ui\.krizaka\.com et java\.krizaka\.com par Cloudflare.*expire après 30 minutes d'inactivité.*ni à compter les visites, ni à la publicité/,
+  };
+  for (const l of LOCALES) {
+    const cookies = privacy(l).sections.find(({ id }) => id === "cookies");
+    assert.ok(
+      cookies.paragraphs.some((paragraph) => expected[l].test(paragraph)),
+      l,
+    );
   }
 });
 
