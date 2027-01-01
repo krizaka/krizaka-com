@@ -133,7 +133,10 @@ test("the section on cookies names the security cookie of the blog, ui and java 
   };
   for (const l of LOCALES) {
     const cookies = privacy(l).sections.find(({ id }) => id === "cookies");
-    assert.ok(cookies.paragraphs.some((paragraph) => expected[l].test(paragraph)), l);
+    assert.ok(
+      cookies.paragraphs.some((paragraph) => expected[l].test(paragraph)),
+      l,
+    );
   }
 });
 
