@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.50.1](https://github.com/krizaka/krizaka-com/compare/v0.50.0...v0.50.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **about:** the founder is named on the page « À propos », on that page only ([#929](https://github.com/krizaka/krizaka-com/issues/929)) ([bd30065](https://github.com/krizaka/krizaka-com/commit/bd300659eec48009594bf11a21f3387c36284226))
+
 ## [0.50.0](https://github.com/krizaka/krizaka-com/compare/v0.49.4...v0.50.0) (2027-01-01)
 
 
