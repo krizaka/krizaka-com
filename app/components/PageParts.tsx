@@ -69,6 +69,7 @@ export function Split({
   aside,
   children,
   spacing,
+  reveal,
 }: Readonly<{
   id: string;
   title: string;
@@ -76,15 +77,18 @@ export function Split({
   aside?: ReactNode;
   children: ReactNode;
   spacing?: "sm" | "md" | "lg";
+  reveal?: "section";
 }>) {
   return (
-    <Section aria-labelledby={id} spacing={spacing}>
+    <Section aria-labelledby={id} spacing={spacing} reveal={reveal}>
       <div className="grid gap-x-16 gap-y-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
         <div className="min-w-0 self-start">
           <SectionHeading id={id} title={title} lead={lead} />
           {aside}
         </div>
-        <div className="min-w-0">{children}</div>
+        <div data-rise={reveal ? "" : undefined} className="min-w-0">
+          {children}
+        </div>
       </div>
     </Section>
   );

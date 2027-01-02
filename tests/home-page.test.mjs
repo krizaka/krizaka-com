@@ -218,9 +218,10 @@ test("Krizaka Entreprise is two parts and one link to /services, with no price",
 });
 
 // krizaka-internal#3243: the home is the company's page, it plays nothing and moves nothing on its own.
-test("the home is static: no film, no carousel, no timer, no script of its own", async () => {
+// Its sections appear softly by the library's motion alone (tests/home-motion.test.mjs).
+test("the home plays nothing: no film, no carousel, no timer, no script of its own", async () => {
   const src = read(PAGE);
-  assert.doesNotMatch(src, /"use client"|useEffect|setInterval|setTimeout|requestAnimationFrame|data-reveal/);
+  assert.doesNotMatch(src, /"use client"|useEffect|setInterval|setTimeout|requestAnimationFrame/);
   assert.doesNotMatch(src, /media-carousel|media-player|video-player|pausable-loop|flock|taped-photo|Mascot/i);
   for (const locale of LOCALES)
     assert.doesNotMatch(await home(locale), /<(?:video|audio|canvas|script|iframe|img|details)\b/, locale);

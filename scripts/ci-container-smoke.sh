@@ -44,6 +44,8 @@ node scripts/check-overflow.mjs --base http://localhost:3000
 node scripts/check-a11y.mjs --base http://localhost:3000
 # A footer link lands at the top of its page, heading focused; one footer landmark per page.
 node scripts/check-arrival.mjs --base http://localhost:3000
+# The home: each section below the first screen appears once, and everything shows without the script or under reduced motion.
+node scripts/check-home-motion.mjs --base http://localhost:3000
 # « Le cadre » in a real browser: no ring on a heading focused by script, the ring for the keyboard on a control
 node scripts/check-focus-ring.mjs
 # The privacy officer's address is not in the HTML; a click (keyboard) reveals it; the contact form is the no-JS fallback (#5222).

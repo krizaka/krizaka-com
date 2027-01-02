@@ -186,11 +186,6 @@ body {
    library, no permanent requestAnimationFrame, no canvas; still under prefers-reduced-motion.
    ═══════════════════════════════════════════════════════════════════ */
 
-/* The first screen is painted still (LCP): its loops wait for the page to settle (MotionObserver sets data-motion). */
-html:not([data-motion="ready"]) :is(main > header, main > section:first-of-type) :is(*, *::before, *::after) {
-  animation-play-state: paused !important;
-}
-
 /* From one page to the next (krizaka-internal#8359): PageTransition fades the content, and here nothing rises with it — a public
    page changes in opacity only. `html` outweighs the library's own rule, which blocks.css brings again after this file.
    Under reduced motion the library cuts every one of these. */
@@ -215,16 +210,5 @@ html::view-transition-new(.kz-page) {
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
-  }
-}
-
-/* Reduced motion: still, and everything readable. */
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal],
-  [data-reveal="soft"] {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
   }
 }
