@@ -67,13 +67,13 @@ test("the home has its five sections in the order of the board", async () => {
 test("the first screen says what Krizaka makes, and that sign-up is closed", async () => {
   const board = {
     fr: {
-      title: ["Des logiciels pour les entreprises d'ici.", "Faits à Montréal."],
-      lead: "Nous créons nos propres produits, et nous bâtissons des logiciels sur mesure pour votre entreprise.",
+      title: ["Des logiciels pour les professionnels.", "Faits à Montréal."],
+      lead: "Vérifier un contrat, créer une vidéo, prendre des réservations. Nous créons aussi des logiciels sur mesure.",
       state: ["Nos produits sont en développement.", "Les inscriptions sont fermées."],
     },
     en: {
-      title: ["Software for local businesses.", "Made in Montréal."],
-      lead: "We make our own products, and we build custom software for your business.",
+      title: ["Software for professionals.", "Made in Montréal."],
+      lead: "Check a contract, make a video, take bookings. We also build custom software.",
       state: ["Our products are in development.", "Sign-up is closed."],
     },
   };
