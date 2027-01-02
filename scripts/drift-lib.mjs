@@ -62,3 +62,10 @@ export function verdict(findings, { strict = false } = {}) {
     missing: missing.length,
   };
 }
+
+/** The repositories the site may claim: the organisation's public ones. A product's repository is private and never listed. */
+export function publicRepositories(members) {
+  return members.flatMap((m) =>
+    m.kind !== "product" && m.visibility === "public" && m.urls.repo ? [m.urls.repo] : [],
+  );
+}

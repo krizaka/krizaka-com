@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { org } from "@krizaka/org";
 import { readProductStatuses } from "./dev-preview-lib.mjs";
 import { objectPath } from "./cdn-assets.mjs";
-import { shopUrls, statusFindings, urlFindings, verdict } from "./drift-lib.mjs";
+import { publicRepositories, shopUrls, statusFindings, urlFindings, verdict } from "./drift-lib.mjs";
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 const status = async (url) => {
@@ -64,7 +64,7 @@ if (!process.argv.includes("--media-only")) {
   const statuses = readProductStatuses();
   const checklists = await readChecklists(Object.keys(statuses));
   findings.push(...statusFindings(statuses, checklists, { today }));
-  const repos = org.members.flatMap((m) => (m.visibility === "public" && m.urls.repo ? [m.urls.repo] : []));
+  const repos = publicRepositories(org.members);
   findings.push(...urlFindings("repositories of the family", await answersOf(repos)));
   const published = ["lib", "app", "messages", "content"].flatMap((d) =>
     readdirSync(new URL(`../${d}/`, import.meta.url), { recursive: true, withFileTypes: true })
