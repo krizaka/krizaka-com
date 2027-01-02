@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.51.0](https://github.com/krizaka/krizaka-com/compare/v0.50.1...v0.51.0) (2027-01-02)
+
+
+### Features
+
+* **home:** each section of the public home appears softly, once ([#933](https://github.com/krizaka/krizaka-com/issues/933)) ([ee54d86](https://github.com/krizaka/krizaka-com/commit/ee54d864b70500985fcc079de7b20c9d03aefba1))
+* **home:** the home says « software for professionals », in its title, its description and its share card ([#932](https://github.com/krizaka/krizaka-com/issues/932)) ([39054ec](https://github.com/krizaka/krizaka-com/commit/39054ec8edb561bfd4161ed2a8356d583894e951))
+
 ## [0.50.1](https://github.com/krizaka/krizaka-com/compare/v0.50.0...v0.50.1) (2027-01-02)
 
 
