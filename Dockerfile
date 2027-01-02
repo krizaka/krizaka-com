@@ -8,7 +8,7 @@
 # Node 24 = the production runtime; Alpine (musl) = sharp's prebuilt linuxmusl binaries, and
 # none of glibc's allocator fragmentation the Next self-hosting guide warns about for image optimisation.
 
-FROM node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS base
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS base
 # The distribution's security fixes land between two digest bumps of the base image (CVE-2026-85091, zlib, krizaka-internal#2773).
 # The build passes the day: a new date re-keys the cached layer (krizaka-internal#7433). The default is the day it was set.
 ARG SECURITY_REFRESH=2026-12-20
@@ -42,7 +42,7 @@ ENV NODE_ENV=production
 RUN npm run build
 
 # 3. Runner — standalone server, unprivileged user.
-FROM node:24-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS runner
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS runner
 # The shipped image takes the distribution's security fixes too (krizaka-internal#2773).
 # The build passes the day: a new date re-keys the cached layer (krizaka-internal#7433). The default is the day it was set.
 ARG SECURITY_REFRESH=2026-12-20
