@@ -12,5 +12,9 @@ export const COMPANY_FACTS = {
   place: `${org.company.city} (${org.company.region})`,
 } as const;
 
+/** Who founded the company: said on « À propos » and nowhere else (founder, 2027-01-01, the one exception to his rule of 2026-11-05).
+    Apart from `COMPANY_FACTS`, which other files repeat (`lib/llms.ts`). */
+export const FOUNDER = "Oussama Abid";
+
 /** Where every product stands while the page says the home's two sentences (site.home.state): a test compares it with the org. */
 export const PRODUCTS_STATE: (typeof org.products)[number]["status"] = "development";

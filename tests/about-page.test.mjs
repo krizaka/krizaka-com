@@ -5,7 +5,7 @@ import { family, org } from "@krizaka/org";
 import { read } from "./helpers/source.mjs";
 import { linksOf, renderAt, textOf } from "./helpers/render.mjs";
 
-const { ABOUT_SECTIONS, COMPANY_FACTS, PRODUCTS_STATE } = await import("@/lib/about");
+const { ABOUT_SECTIONS, COMPANY_FACTS, FOUNDER, PRODUCTS_STATE } = await import("@/lib/about");
 const { getDictionary } = await import("@/lib/i18n");
 
 // « À propos » (krizaka-internal#8103): who publishes the site, where the name comes from, what is next. A test reads the page
@@ -78,6 +78,15 @@ test("the company's facts come from the org", async () => {
   assert.ok(!read("lib/about.ts").includes(org.company.neq));
 });
 
+test("the founder is named in the company's facts", async () => {
+  const terms = { fr: "Fondateur", en: "Founder" };
+  for (const locale of LOCALES) {
+    const html = await about(locale);
+    assert.equal(pairsOf(partOf(html, wordsOf(locale).company.title))[terms[locale]], "Oussama Abid", locale);
+    assert.equal(textOf(html).split(FOUNDER).length, 2, `${locale}: once, in its row`);
+  }
+});
+
 test("the state of the products is the org's", async () => {
   assert.ok(org.products.length > 0);
   for (const product of org.products) assert.equal(product.status, PRODUCTS_STATE, `${product.name} moved on`);
@@ -100,11 +109,11 @@ test("the company is not described by the audience of one product", () => {
   }
 });
 
-test("the page says no person's name, in both languages", async () => {
+test("the page says no person's name outside the founder's row, in both languages", async () => {
   assert.deepEqual(keysOf(messagesOf("en")), keysOf(messagesOf("fr")), "the same lines in both languages");
   for (const locale of LOCALES) {
     for (const line of linesOf(messagesOf(locale))) assert.ok(line.trim(), locale);
-    const said = textOf(await about(locale));
+    const said = textOf(await about(locale)).replace(FOUNDER, "");
     assert.doesNotMatch(said, /\b(?:Oussama|Abid)\b/i, locale);
     assert.doesNotMatch(said, /[—–!]/, `${locale}: a long dash or an exclamation`);
     assert.doesNotMatch(said, /\{\w+\}/, `${locale}: every placeholder is filled`);

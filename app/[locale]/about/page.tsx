@@ -6,7 +6,7 @@ import { Section } from "@krizaka/ui/page";
 import { PageHero } from "@krizaka/ui/page-hero";
 import { JsonLd } from "@/app/components/JsonLd";
 import { Action, INLINE_LINK, READING_PAIRS, Split, TEXT_LINK } from "@/app/components/PageParts";
-import { ABOUT_SECTIONS, COMPANY_FACTS, type AboutSection } from "@/lib/about";
+import { ABOUT_SECTIONS, COMPANY_FACTS, FOUNDER, type AboutSection } from "@/lib/about";
 import { contactHref } from "@/lib/contact";
 import { METHOD } from "@/lib/family";
 import { asLocale, getDictionary, type Locale, type TranslationDictionary } from "@/lib/i18n";
@@ -77,6 +77,7 @@ function Company({ locale, site }: Part) {
         className={READING_PAIRS}
         items={[
           { term: company.legalName, details: COMPANY_FACTS.legalName },
+          { term: company.founder, details: FOUNDER },
           { term: company.neq, details: COMPANY_FACTS.neq },
           { term: company.place, details: COMPANY_FACTS.place },
           { term: company.state, details: site.home.state.join(" ") },
