@@ -1,7 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { PAGES, VIEWPORTS, arrivalProblems, footerProblems } from "../scripts/arrival-lib.mjs";
+import {
+  HEADING_FOCUS_TIMEOUT_MS,
+  PAGES,
+  VIEWPORTS,
+  arrivalProblems,
+  footerProblems,
+  headingFocus,
+  headingHasFocus,
+} from "../scripts/arrival-lib.mjs";
 import { linksOf, renderAt } from "./helpers/render.mjs";
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
@@ -59,6 +67,28 @@ test("a link to an anchor lands on its section, not at the top", () => {
   const a = { ...c, href: "/en#products" };
   assert.deepEqual(arrivalProblems(a, { scrollY: 900, targetInView: true }), []);
   assert.match(arrivalProblems(a, { scrollY: 0, targetInView: false })[0], /section #products is not in view/);
+});
+
+// krizaka-internal#8904: Next.js 16.5 shows the page about 0.3 s after its address, and the check read the page before.
+test("the check waits for the heading's focus, one second at most", async () => {
+  const on = (tagName) => headingHasFocus(undefined, { document: { activeElement: tagName ? { tagName } : null } });
+  assert.deepEqual([on("H1"), on("A"), on("BODY"), on(null)], [true, false, false, false]);
+  assert.ok(HEADING_FOCUS_TIMEOUT_MS <= 1000);
+  const asked = [];
+  await headingFocus({ waitForFunction: async (...args) => asked.push(args) });
+  assert.equal(asked[0][0], headingHasFocus);
+  assert.equal(asked[0][2].timeout, HEADING_FOCUS_TIMEOUT_MS);
+});
+
+test("a focus that never comes is left to the judgement, which fails it; another error is not hidden", async () => {
+  const failing = (name) => ({
+    waitForFunction: async () => {
+      throw Object.assign(new Error(name), { name });
+    },
+  });
+  await headingFocus(failing("TimeoutError"));
+  assert.match(arrivalProblems(c, { ...landed, h1Focused: false, focus: "a" })[0], /focus is not on the h1/);
+  await assert.rejects(headingFocus(failing("TypeError")), /TypeError/);
 });
 
 test("a click that never arrives is a failure, not a pass", () => {

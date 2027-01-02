@@ -23,6 +23,23 @@ export const PAGES = [
 /** A link to an anchor of a page (`/en#products`) lands on that section, not at the top. */
 export const isAnchor = (href) => href.includes("#");
 
+/** Longest wait for the new page's heading to take the focus: Next.js 16.5 shows the page about 0.3 s after its address
+    (krizaka-internal#8904); a focus that comes later than this is a failure. */
+export const HEADING_FOCUS_TIMEOUT_MS = 1000;
+
+/** Runs in the page: true once the focus is on a main heading. */
+export const headingHasFocus = (_arg, win = globalThis) => win.document.activeElement?.tagName === "H1";
+
+/** Waits for the heading to take the focus. Running out of time is no error here: `arrivalProblems` then says where the
+    focus is. Any other error is thrown. */
+export async function headingFocus(page) {
+  try {
+    await page.waitForFunction(headingHasFocus, undefined, { polling: "raf", timeout: HEADING_FOCUS_TIMEOUT_MS });
+  } catch (e) {
+    if (e.name !== "TimeoutError") throw e;
+  }
+}
+
 /** The lines of what is wrong with one arrival: `r` is what the browser read after the click (see check-arrival.mjs). */
 export function arrivalProblems(c, r) {
   const where = `${c.vp} ${c.from} → footer « ${c.label} » (${c.href})`;

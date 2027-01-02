@@ -4,7 +4,7 @@
      node scripts/check-arrival.mjs --base http://localhost:3000
    Exits 1 with one line per arrival that does not behave. */
 
-import { PAGES, VIEWPORTS, arrivalProblems, footerProblems, isAnchor } from "./arrival-lib.mjs";
+import { PAGES, VIEWPORTS, arrivalProblems, footerProblems, headingFocus, isAnchor } from "./arrival-lib.mjs";
 import { settled } from "./page-settle.mjs";
 
 const i = process.argv.indexOf("--base");
@@ -67,12 +67,14 @@ try {
         await footerLink.focus();
         await page.keyboard.press("Enter");
         try {
-          if (!isAnchor(link.href))
+          if (!isAnchor(link.href)) {
             await page.waitForFunction(
               (p) => location.pathname.replace(/^\/(en|fr)(?=\/|$)/, "") === p.replace(/^\/(en|fr)(?=\/|$)/, ""),
               target.pathname,
               { timeout: 30_000 },
             );
+            await headingFocus(page);
+          }
           await settled(page); // the focus and any scroll to the anchor have landed
           const r = await page.evaluate(
             ({ hash }) => {
