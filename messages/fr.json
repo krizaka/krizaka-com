@@ -1,7 +1,7 @@
 {
   "site": {
     "manifest": {
-      "description": "Nous créons nos propres produits, et nous bâtissons des logiciels sur mesure pour votre entreprise."
+      "description": "Vérifier un contrat, créer une vidéo, prendre des réservations. Nous créons aussi des logiciels sur mesure."
     },
     "menu": {
       "skip": "Aller au contenu",
@@ -41,10 +41,10 @@
       "source": "Code source"
     },
     "home": {
-      "metaTitle": "Krizaka : des logiciels pour les entreprises d'ici",
+      "metaTitle": "Krizaka : des logiciels pour les professionnels",
       "hero": {
-        "title": ["Des logiciels pour les entreprises d'ici.", "Faits à Montréal."],
-        "lead": "Nous créons nos propres produits, et nous bâtissons des logiciels sur mesure pour votre entreprise.",
+        "title": ["Des logiciels pour les professionnels.", "Faits à Montréal."],
+        "lead": "Vérifier un contrat, créer une vidéo, prendre des réservations. Nous créons aussi des logiciels sur mesure.",
         "action": "Nous contacter"
       },
       "state": ["Nos produits sont en développement.", "Les inscriptions sont fermées."],

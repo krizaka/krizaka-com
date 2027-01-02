@@ -25,14 +25,14 @@ const props = (locale) => ({ params: Promise.resolve({ locale }) });
     page, « Terms of Service », where the board said « Terms of use ». */
 const BOARDS = {
   fr: {
-    "": "Krizaka : des logiciels pour les entreprises d’ici",
+    "": "Krizaka : des logiciels pour les professionnels",
     "/contact": "Contact : écrire à l’équipe de Krizaka",
     "/services": "Krizaka Entreprise : modules sur mesure et maintenance",
     "/about": "À propos de Krizaka",
     "/terms": "Conditions d’utilisation de krizaka.com",
   },
   en: {
-    "": "Krizaka: software for local businesses",
+    "": "Krizaka: software for professionals",
     "/contact": "Contact: write to the Krizaka team",
     "/services": "Krizaka Entreprise: custom modules and maintenance",
     "/about": "About Krizaka",

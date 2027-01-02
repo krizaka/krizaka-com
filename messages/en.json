@@ -1,7 +1,7 @@
 {
   "site": {
     "manifest": {
-      "description": "We make our own products, and we build custom software for your business."
+      "description": "Check a contract, make a video, take bookings. We also build custom software."
     },
     "menu": {
       "skip": "Skip to content",
@@ -41,10 +41,10 @@
       "source": "Source"
     },
     "home": {
-      "metaTitle": "Krizaka: software for local businesses",
+      "metaTitle": "Krizaka: software for professionals",
       "hero": {
-        "title": ["Software for local businesses.", "Made in Montréal."],
-        "lead": "We make our own products, and we build custom software for your business.",
+        "title": ["Software for professionals.", "Made in Montréal."],
+        "lead": "Check a contract, make a video, take bookings. We also build custom software.",
         "action": "Contact us"
       },
       "state": ["Our products are in development.", "Sign-up is closed."],
