@@ -81,7 +81,7 @@ one schema component for every product (`app/components/diagrams/`, no diagram l
 krizaka.com is the company's showcase. Each product's public address is its commercial www domain (founder, 2026-11-04) —
 [www.sovkora.com](https://www.sovkora.com), [www.verikora.com](https://www.verikora.com) and
 [www.folioviv.com](https://www.folioviv.com), read from `@krizaka/org` (`lib/product-hosts.ts`); each shows a « coming soon »
-page ([krizaka-coming-soon](https://github.com/krizaka/krizaka-coming-soon)) until its product opens there. The apex answers 308
+page, built from its product's own repository, until the product opens there. The apex answers 308
 with www; the code-name hosts (`www.<code>.com`, `dev.<code>.com`) are the products' development addresses and are linked by no page here. The home presents them, each with its site. The old `/products/<product>/…`
 and `/docs/<product>/…` addresses answer **308** with the product's www address (`lib/product-redirects.ts`). The generated `app/data/*.json` are never hand-edited.
 

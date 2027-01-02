@@ -23,7 +23,7 @@
 - **krizaka.com is the company's lightweight showcase.** Each product's **public address is its commercial www domain**
   (founder, 2026-11-04, krizaka-internal#2373; overrides the code-name addresses of krizaka/.github#119): **www.verikora.com**,
   **www.folioviv.com**, **www.sovkora.com**, read from `@krizaka/org` (`brandOf(id).domains.site`, `lib/product-hosts.ts`
-  `siteUrlOf`). Until a product opens there, the domain shows its « coming soon » face (krizaka/krizaka-coming-soon, team
+  `siteUrlOf`). Until a product opens there, the domain shows its « coming soon » face (built from the product's own repository, team
   krizaka-prod); the apex answers 308 with www. **Every public link, `llms.txt` and the JSON-LD use that address, never a code-name host** (`www.<code>.com`, `dev.<code>.com`: the products' development addresses). `dev.<code>.com` is the development host of the code-name deployment: `noindex`, robots `Disallow: /`, every HTML page
   answers 308 to the same path on www, and only what is called keeps serving there (`/api/*`, auth callbacks, webhooks,
   `/.well-known/*`, `/healthz` — the mobile builds and the services' server-to-server calls), with `X-Robots-Tag: noindex`.
