@@ -4,6 +4,8 @@
      node scripts/check-home-motion.mjs --base http://localhost:3000
    Exits 1 with one line per problem. */
 
+import { setTimeout as pause } from "node:timers/promises";
+
 import {
   appearProblems,
   firstScreenProblems,
@@ -44,49 +46,72 @@ const scrollTo = async (page, top) => {
   await settled(page); // the observer has spoken
 };
 
-try {
-  for (const { name, width, height } of VIEWPORTS)
-    for (const path of PATHS) {
-      const where = `${name} ${path}`;
-      const open = async (options = {}) => {
-        const context = await browser.newContext({ viewport: { width, height }, ...options });
-        const page = await context.newPage();
-        await page.addInitScript(() => {
-          globalThis.kzShift = 0;
-          new PerformanceObserver((list) => {
-            for (const e of list.getEntries()) globalThis.kzShift += e.hadRecentInput ? 0 : e.value;
-          }).observe({ type: "layout-shift", buffered: true });
-        });
-        await page.goto(base + path, { waitUntil: "load", timeout: 60_000 });
-        return { context, page };
-      };
-
-      const moving = await open();
-      await moving.page.waitForFunction(() => document.documentElement.dataset.motion, undefined, { timeout: 30_000 });
-      await moving.page.waitForFunction((ms) => performance.now() > ms, MAX_ARRIVAL_MS);
-      const arrival = await read(moving.page);
-      problems.push(...firstScreenProblems(where, arrival));
-      await settled(moving.page);
-      problems.push(...shiftProblems(where, await moving.page.evaluate(() => globalThis.kzShift)));
-      const end = await moving.page.evaluate(() => document.documentElement.scrollHeight);
-      for (let y = 0; y <= end; y += Math.round(height / 2)) await scrollTo(moving.page, y);
-      await moving.page.waitForFunction(() => document.getAnimations().length === 0);
-      const reached = await read(moving.page);
-      await scrollTo(moving.page, 0);
-      problems.push(...appearProblems(where, { arrival, reached, after: await read(moving.page) }));
-      await moving.context.close();
-
-      for (const [how, options] of [
-        ["without the script", { javaScriptEnabled: false }],
-        ["reduced motion", { reducedMotion: "reduce" }],
-      ]) {
-        const { context, page } = await open(options);
-        await page.waitForTimeout(options.javaScriptEnabled === false ? MAX_ARRIVAL_MS : 0); // the arrival has played
-        if (options.javaScriptEnabled !== false) await settled(page);
-        problems.push(...wholeProblems(`${where}, ${how}`, await read(page)));
-        await context.close();
-      }
+/** The sum of the page's layout shifts, kept on the page from its first paint. */
+const countShifts = () => {
+  globalThis.kzShift = 0;
+  const add = (list) => {
+    for (const e of list.getEntries()) {
+      globalThis.kzShift += e.hadRecentInput ? 0 : e.value;
     }
+  };
+  new PerformanceObserver(add).observe({ type: "layout-shift", buffered: true });
+};
+const opener =
+  ({ width, height }, path) =>
+  async (options = {}) => {
+    const context = await browser.newContext({ viewport: { width, height }, ...options });
+    const page = await context.newPage();
+    await page.addInitScript(countShifts);
+    await page.goto(base + path, { waitUntil: "load", timeout: 60_000 });
+    return { context, page };
+  };
+/** The arrival has played: the page is older than the longest one. Asked from here: without the script the page cannot poll. */
+const arrived = async (page) => {
+  while ((await page.evaluate(() => performance.now())) < MAX_ARRIVAL_MS) {
+    await pause(100);
+  }
+};
+
+/** With the script and motion: the first screen arrives, nothing shifts, each section appears once on the way down and stays. */
+async function moving(where, height, open) {
+  const { context, page } = await open();
+  await page.waitForFunction(() => document.documentElement.dataset.motion, undefined, { timeout: 30_000 });
+  await arrived(page);
+  const arrival = await read(page);
+  problems.push(...firstScreenProblems(where, arrival));
+  await settled(page);
+  problems.push(...shiftProblems(where, await page.evaluate(() => globalThis.kzShift)));
+  const end = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y <= end; y += Math.round(height / 2)) {
+    await scrollTo(page, y);
+  }
+  await page.waitForFunction(() => document.getAnimations().length === 0);
+  const reached = await read(page);
+  await scrollTo(page, 0);
+  problems.push(...appearProblems(where, { arrival, reached, after: await read(page) }));
+  await context.close();
+}
+
+/** Without the script, then under reduced motion: everything shows. */
+async function whole(where, open) {
+  const bare = await open({ javaScriptEnabled: false });
+  await arrived(bare.page);
+  problems.push(...wholeProblems(`${where}, without the script`, await read(bare.page)));
+  await bare.context.close();
+  const still = await open({ reducedMotion: "reduce" });
+  await settled(still.page);
+  problems.push(...wholeProblems(`${where}, reduced motion`, await read(still.page)));
+  await still.context.close();
+}
+
+const cases = VIEWPORTS.flatMap((viewport) => PATHS.map((path) => ({ viewport, path })));
+try {
+  for (const { viewport, path } of cases) {
+    const where = `${viewport.name} ${path}`;
+    const open = opener(viewport, path);
+    await moving(where, viewport.height, open);
+    await whole(where, open);
+  }
 } finally {
   await browser.close();
 }
