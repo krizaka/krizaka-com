@@ -44,7 +44,7 @@ test("the mark of the card is the official drawing", () => {
 
 test("a card is a png of the size a shared link expects", async () => {
   const { OG_SIZE, shareImage } = await import("@/lib/og-card");
-  const image = await shareImage({ title: "Des logiciels pour les entreprises d’ici.", address: "www.krizaka.com/fr" });
+  const image = await shareImage({ title: "Des logiciels pour les professionnels.", address: "www.krizaka.com/fr" });
   const png = Buffer.from(await image.arrayBuffer());
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [OG_SIZE.width, OG_SIZE.height]);
 });
