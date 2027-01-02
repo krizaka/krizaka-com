@@ -167,6 +167,7 @@
       "company": {
         "title": "L'entreprise.",
         "legalName": "Nom légal",
+        "founder": "Fondateur",
         "neq": "Numéro d'entreprise du Québec (NEQ)",
         "place": "Lieu",
         "state": "État des produits",
